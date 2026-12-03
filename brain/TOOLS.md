@@ -9,7 +9,8 @@
 
 | Tool | Path | What it does | Use it when | Inputs → outputs | Status | Verified by |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| `h3m` package | `codebase/h3m/` | Read/write `.h3m` (RoE/AB/SoD/HotA 0–10) via one bidirectional layout description; `read_map(path)→dict`, `write_map(dict, path)`, `decode(bytes)`, `encode(dict)` | Any time a map must be read, inspected, modified, or written | `.h3m` ⇄ nested dict (strings kept as latin-1; `codec.text()` for display) | PARTIAL: maps with HotA event scripts (`scripts.events_active`) raise `FormatError` | H4: 331/334 refs + 76/80 VCMI HotA maps byte-exact |
+| `h3m.check` | `codebase/h3m/check.py` | Parse + zero-trailer + byte-exact round-trip check over folders and zip files; per-format pass/fail table | After any change to the codec; to validate any map file | paths / `--zip` → report, exit 0 iff all pass | WORKING | H4 |
 
 Status: `WORKING` · `PARTIAL` (state the gap) · `BROKEN` · `DEPRECATED` (name the replacement).
 

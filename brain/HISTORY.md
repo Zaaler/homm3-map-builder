@@ -69,3 +69,30 @@
   Decision per user policy: implement our own Python reader/writer (S3/S4) using these as
   references; port img2h3m's terrain logic with attribution when we reach S9.
 - **Pruned:** B1 removed from STATE open branches; dead end recorded in KNOWLEDGE.
+
+### H4 — ATTEMPT — S3 Python `.h3m` codec (reader + writer from one description)
+- **When:** 2026-12-02 (after H3)
+- **Step / branch:** S3 (also covers most of S4) / main
+- **Hypothesis / intent:** port VCMI `MapFormatH3M.cpp` field order into a *bidirectional*
+  codec (each section described once; the same code reads and writes), so the S4 writer
+  comes for free and round-trips are exact by construction.
+- **Action:** wrote `codebase/h3m/` — `features.py` (format/subrev feature table),
+  `codec.py` (read/write primitives), `format.py` (header, players, conditions, options,
+  heroes, terrain, templates, events), `objects.py` (all object kinds + dispatch),
+  `__init__.py` (`read_map`/`write_map`), `check.py` (corpus checker).
+- **Check:** `cd codebase; .venv/Scripts/python.exe -m h3m.check ../reference/maps`
+  ```
+  run 1: TOTAL pass 310/334  (15 encode errors, 6 round-trip diffs, 3 scripted maps)
+  fix  : seer-hut quest and reward shared one dict; keys "value"/"art" overwrote each other
+  run 2: AB 56/56  RoE 51/51  SoD 152/152  HotA1 3/3  HotA3 4/4  HotA9 65/68
+         TOTAL pass 331/334; trailer lengths {124: 331} (all zero)
+  unseen corpus (VCMI hota maps mod, --zip officialMaps + famousMaps):
+         HotA1 2/2 HotA3 3/3 HotA5 1/1 HotA6 2/2 HotA7 2/2 HotA8 2/2 HotA9 64/68 → 76/80
+  ```
+- **Outcome:** PARTIAL — every map without HotA event scripts parses to the last byte and
+  re-encodes byte-identically (407/407). All 7 failures are maps with the HotA 1.7+ event
+  script system active, which the codec does not parse yet.
+- **Learned:** VCMI's layout is accurate for every format/subrev we have. Every map ends in
+  exactly 124 zero bytes. Scripted maps: `[HotA] Ice Assault`, `[HotA] Invasion` (the only
+  Bulwark-town examples), `Crapcore_bt_teams`, `[HotA] Valiant Beast Hunting (Allied)`.
+- **Pruned:** nothing stale.
