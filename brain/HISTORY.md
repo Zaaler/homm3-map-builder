@@ -28,3 +28,25 @@
   (not 34 `.h3t`); 6 templates have mixed CRLF/LF line endings.
 - **Pruned:** KNOWLEDGE fact "34 `.h3t` templates" corrected; STATE blocker about the
   uncommitted repo removed.
+
+### H2 — DISCOVERY — S1 HotA 1.8 format coverage established without user maps
+- **When:** 2026-12-02T22:08–22:11
+- **Step / branch:** S1 / main
+- **Hypothesis / intent:** existing sources (reference maps, VCMI source, VCMI `hota` mod)
+  are enough to pin down the HotA 1.8 format, so the user need not make sample maps.
+- **Action:** scanned HotA subrevisions in `reference/maps` and in the VCMI `hota` maps mod
+  (79 more HotA maps: 64 official subrev 9, 15 famous maps subrev 1–9); sparse-cloned VCMI
+  source `scratchpad/ext/vcmi` (sparse clone of github.com/vcmi/vcmi @ b55cc47, 2026-12-02); read `lib/mapping/MapFeaturesH3M.cpp`, `MapFormatH3M.cpp`, `CMapHeader.h`;
+  read `My Games/vcmi/Mods/hota/mods/mapSupport/mod.json` → `settings.mapFormat.hornOfTheAbyss`; grepped town def names in HotA reference maps.
+- **Check:** facts below, each with its source, now in `KNOWLEDGE.md`.
+- **Outcome:** WORKED
+- **Learned:** VCMI accepts HotA subrevisions 0–10. Cove from subrev 0, Factory from 5,
+  Bulwark from 7; subrev 9 adds shared campaign variables in the header; subrev 10 only adds
+  seer-hut names and quest-timeout texts. Newest subrev in any map we have is 9, and the HotA
+  1.8.0 install ships 68 subrev-9 maps, so **writer target = subrev 9**. Sizes 36/72/108/144/
+  180/216/252. Full HotA id table (factions, creatures, terrains, objects, buildings) is in the
+  VCMI `mapSupport` mod. Town defs `avccovf0`, `avcfacf0`, `avcbulf0` occur in reference maps.
+- **Remaining gap:** whether HotA 1.8.0 itself saves subrev 9 or 10 (irrelevant for loading:
+  it ships and loads subrev 9). Checked later only if a load check fails.
+- **Pruned:** STATE requirement "confirm size list in the HotA editor" replaced by the
+  verified list; PLAN S1 marked DONE.

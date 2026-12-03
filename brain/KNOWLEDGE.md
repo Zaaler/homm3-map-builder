@@ -24,6 +24,12 @@
 | HotA ships its own editors: `h3hota_maped.exe` (maps), `h3hota_tmpled.exe` (templates), `h3hota_cmped.exe` (campaigns) | install listing | pre-H1 survey |
 | `random_maps/` is empty | directory listing | pre-H1 survey |
 | Reference `.h3m` formats (first uint32 after gunzip): RoE 0x0E ×51, AB 0x15 ×56, SoD 0x1C ×152, HotA 0x20 ×75 (HotA subrevision: 9 ×68, 3 ×4, 1 ×3) | gzip header scan of `Maps/*.h3m` | pre-H1 survey |
+| VCMI reads HotA subrevisions 0–10 (`hotaVersion > 10` throws). Feature levels: Cove (factions=10) from 0; Factory (factions=11, heroesBytes 25) from 5; Bulwark (factions=12, creatures 200, heroes 215, skills 30 incl. Runes, heroesBytes 27) from 7; subrev 8 adds `forceMatchingVersion` bool; 9 adds shared campaign variables list in header; 10 adds seer-hut name and quest-timeout text | `scratchpad/ext/vcmi` (sparse clone of github.com/vcmi/vcmi @ b55cc47, 2026-12-02) `lib/mapping/MapFeaturesH3M.cpp:131-190`, `MapFormatH3M.cpp:170-198, 2567, 2715` | H2 |
+| **Writer target: HotA subrevision 9.** Newest subrev in all 154 HotA maps we have (75 refs + 79 in VCMI `hota` maps mod); HotA 1.8.0 install ships 68 subrev-9 maps | header scan | H2 |
+| Map sizes: S 36, M 72, L 108, XL 144, H 180, XH 216, G 252 | `scratchpad/ext/vcmi` (sparse clone of github.com/vcmi/vcmi @ b55cc47, 2026-12-02) `lib/mapping/CMapHeader.h:220-227` | H2 |
+| HotA ids: factions Cove 9, Factory 10, Bulwark 11; terrains Highlands 10, Wasteland 11; HotA creatures from 150; HotA objects e.g. type 144 subtypes 0–12, 145 … (full table) | `My Games/vcmi/Mods/hota/mods/mapSupport/mod.json` → `settings.mapFormat.hornOfTheAbyss` | H2 |
+| Town object defs in HotA refs: Cove `avccovf0.def` (22 maps), Factory `avcfacf0.def` (8), Bulwark `avcbulf0.def` (2: `[HotA] Ice Assault`, `[HotA] Invasion`) | regex over gunzipped HotA refs | H2 |
+| VCMI `hota` mod bundles 79 more HotA maps in `Mods/hota/mods/maps/Mods/{officialMaps,famousMaps}/content.zip` (extra test corpus) | zip scan | H2 |
 | `GOG Galaxy/` in the repo is a real 3.2 GB copy (not a link); `Maps/` is ~19 MB | `Get-Item`, size sum | pre-H1 survey |
 | VCMI 1.7.5 installed at `C:\Program Files\VCMI`; user data at `OneDrive\Documents\My Games\vcmi` | `VCMI_Client_log.txt` | pre-H1 survey |
 | VCMI mods installed: `hota` 1.8.005 (has `cove`, `factory`, `bulwark`, `highlandsTerrain` submods), `wake-of-gods` 9.1.82, `tides-of-war` 1.0.49, `vcmi-extras` 3.9.4 | `My Games/vcmi/Mods/*/mod.json` | pre-H1 survey |

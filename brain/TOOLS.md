@@ -17,7 +17,8 @@ Status: `WORKING` · `PARTIAL` (state the gap) · `BROKEN` · `DEPRECATED` (name
 
 | Library | Source / version | License | What we use it for | Known gaps (e.g. HotA support) | Status |
 |---|---|---|---|---|---|
-| | | | | | |
+| VCMI source (C++) | github.com/vcmi/vcmi @ b55cc47 (sparse clone in scratchpad `ext/vcmi`; re-clone if gone) | GPL-2.0 | **Spec reference** for `.h3m` layout per format/HotA subrev (`lib/mapping/MapFormatH3M.cpp`, `MapFeaturesH3M.cpp`) and RMG design (`lib/rmg/`) | Reads only; writes `.vmap`, not `.h3m`. Do not copy code into our MIT/own code without honoring GPL | SPEC-REFERENCE |
+| VCMI `hota` mod data | `My Games/vcmi/Mods/hota` 1.8.005 | VCMI mod (HotA Crew assets) | HotA id table (`mods/mapSupport/mod.json`), object configs, 79 extra HotA test maps | — | DATA-REFERENCE |
 
 Policy: prefer an open-source library. If it fails for our needs (e.g. no HotA 1.8
 support), record the failure in `HISTORY.md`, then implement the missing piece

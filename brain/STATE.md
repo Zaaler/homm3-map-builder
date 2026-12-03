@@ -7,8 +7,8 @@
 | Feature | HotA custom map generator, guided by reference maps |
 | Slug | `hota-mapgen` |
 | Phase | `EXECUTE` (FORMULATE / PLAN / EXECUTE / REFORMULATE / VERIFY / FOLD-IN / ARCHIVED) |
-| Active step | S1 — Establish the HotA 1.8 format coverage |
-| Last result | S0 DONE: first commit `f5822ad`, references byte-exact (H1) |
+| Active step | S2 — Open-source survey (branch B1) |
+| Last result | S1 DONE: HotA format target = subrev 9, ids and sizes sourced (H2) |
 | Last updated | 2026-12-02 |
 
 ## Goal
@@ -22,8 +22,8 @@ a collection of maps, and the generator uses them as preference input when gener
 
 - Output works in HotA 1.8.0.
 - Supports the HotA factions **Cove, Factory, and Bulwark** (plus the 9 classic factions).
-- Supports **all map sizes** HotA offers (confirm the list in the HotA editor; expected
-  S 36, M 72, L 108, XL 144, H 180, XH 216, G 252), with and without underground.
+- Supports **all map sizes** HotA offers: S 36, M 72, L 108, XL 144, H 180, XH 216, G 252
+  (verified, H2), with and without underground.
 - Prefer open-source libraries; implement missing functionality ourselves only after
   a library is shown to fail.
 - All scripts live in `codebase/` and are registered in `brain/TOOLS.md`.
@@ -63,7 +63,7 @@ Extension (after primary passes):
 
 | ID | Parent step | Question | Started | Deadline (start+60m) |
 |---|---|---|---|---|
-| | | | | |
+| B1 | S2 | Which open-source libs read/write `.h3m`/`.h3t` (HotA)? | 2026-12-02T22:08:36 | 2026-12-02T23:08:36 |
 
 ## Decisions (user, 2026-12-02)
 
@@ -93,5 +93,4 @@ Extension (after primary passes):
 
 ## Next action
 
-Do S1: scan the 75 HotA-format references and VCMI's `hota` mod data for the HotA 1.8
-subrevision, map sizes, and new faction/terrain ids. S2 (library survey) can run alongside.
+Finish S2 in branch B1 (deadline 23:08): survey and test open-source `.h3m`/`.h3t` libraries.

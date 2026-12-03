@@ -36,7 +36,7 @@ an automatic done-test.
 - **Done when:** `git status` clean after commit; venv Python runs.
 
 ### S1 — Establish the HotA 1.8 format coverage (agent-sourced, no user maps)
-- **Status:** TODO
+- **Status:** DONE (evidence: H2)
 - **Rule (user, 2026-12-02):** do not ask the user to make sample maps unless absolutely
   necessary. Exhaust every source below first and record why each fell short.
 - **Goal:** know the exact format HotA 1.8.0 writes, including Cove/Factory/Bulwark towns
