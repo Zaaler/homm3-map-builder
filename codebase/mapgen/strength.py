@@ -61,7 +61,7 @@ def treasure_value(m, o, kind):
     if tid in ART_VALUE:
         return ART_VALUE[tid]
     if tid == 79:
-        amt = o.get("amount", 0) or (1000 if sub == 6 else 7)
+        amt = o.get("amount", 0) or (7.5 if sub == 6 else 7)   # random pile: ~750 gold / 7 units
         return amt * RES_UNIT[sub] if sub < len(RES_UNIT) else amt
     if tid == 76:
         return o.get("amount", 0) * 150 or 750

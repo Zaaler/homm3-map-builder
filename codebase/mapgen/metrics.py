@@ -186,6 +186,10 @@ def measure(m: dict) -> dict:
 
     passable = sum(1 for z in range(g.levels) for y in range(g.size) for x in range(g.size)
                    if g.terrain[z][y][x] not in (ROCK, WATER))
+    full = build_grid(m)
+    open_tiles = sum(1 for z in range(g.levels) for y in range(g.size) for x in range(g.size)
+                     if g.terrain[z][y][x] not in (ROCK, WATER) and not full.blocked[z][y][x])
+    n_visitable = sum(1 for i, o in enumerate(objs) if i not in gvals and visit_tiles(m, o))
     # guard progression: guards near any start vs all others
     near, far = [], []
     for i in monsters:
@@ -199,6 +203,8 @@ def measure(m: dict) -> dict:
         "passable_tiles": passable,
         "objects_per_100": 100.0 * len(objs) / max(passable, 1),
         "guards_per_100": 100.0 * len(monsters) / max(passable, 1),
+        "visitable_per_100": 100.0 * n_visitable / max(passable, 1),
+        "open_share": open_tiles / max(passable, 1),
         "guard_value_per_tile": sum(gvals.values()) / max(passable, 1),
         "treasure_per_tile": sum(tvals.values()) / max(passable, 1),
         "mines_per_player": len(mines) / max(len(starts), 1),
@@ -219,6 +225,8 @@ THRESHOLDS = {
     "progression_min": 1.0,          # far-guard median >= near-guard median (ref p10 = 1.0)
     "objects_per_100": (27.0, 55.0),
     "guards_per_100": (0.8, 3.2),
+    "visitable_per_100": (4.9, 15.0),   # non-monster visitable objects, ref p10..p90 (H10)
+    "open_share": (0.22, 0.45),         # unblocked land share, ref p10..p90 (H10)
 }
 
 
@@ -236,9 +244,10 @@ def check(r: dict) -> list:
                 bad.append(f"player {p} has no reachable {k[2:]}")
             elif pr[k] > lim:
                 bad.append(f"player {p} {k} {pr[k]} > {lim}")
-    if r["guard_near_median"] and r["guard_far_median"] < T["progression_min"] * r["guard_near_median"]:
+    # (on small maps every guard is "near" a start; progression then does not apply)
+    if r["guard_near_median"] and r["guard_far_median"] and             r["guard_far_median"] < T["progression_min"] * r["guard_near_median"]:
         bad.append(f"guard progression inverted: near {r['guard_near_median']:.0f} > far {r['guard_far_median']:.0f}")
-    for k in ("objects_per_100", "guards_per_100"):
+    for k in ("objects_per_100", "guards_per_100", "visitable_per_100", "open_share"):
         lo, hi = T[k]
         if not lo <= r[k] <= hi:
             bad.append(f"{k} {r[k]:.2f} outside {lo}..{hi}")

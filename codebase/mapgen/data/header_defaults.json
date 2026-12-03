@@ -1,0 +1,32 @@
+{
+ "header.allowed_heroes": {
+  "value": {
+   "$b": "ffffefffffffffff7fffffffffffffffffff0070ff4ffeffc7ff7b"
+  },
+  "count": 215
+ },
+ "allowed.allowed_artifacts": {
+  "value": {
+   "$b": "010200000000000e00000800000000c0ffff000023"
+  },
+  "count": 166
+ },
+ "allowed.allowed_spells": {
+  "value": {
+   "$b": "000000000000000000"
+  },
+  "count": null
+ },
+ "allowed.allowed_skills": {
+  "value": {
+   "$b": "00000024"
+  },
+  "count": null
+ },
+ "options.combined_arts_disabled": {
+  "value": {
+   "$b": "0200"
+  },
+  "count": null
+ }
+}

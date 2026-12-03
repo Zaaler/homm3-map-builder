@@ -203,3 +203,30 @@
 - **Outcome:** WORKED
 - **Learned:** the reference set hardly uses the HotA factions/terrains, so the generator
   must not copy faction/terrain weights blindly — new factions need a floor (S10/S11).
+
+### H10 — ATTEMPT — S9 generator MVP (size M, surface)
+- **When:** 2026-12-02 22:50–23:20 (clock)
+- **Step / branch:** S9 / main
+- **Hypothesis / intent:** harvest objects and tile sprites from references instead of
+  hand-coding them; build maps as zone graph → shapes → terrain → passages → objects →
+  path tree → obstacles → encode; accept a seed only if validate + metrics pass.
+- **Action:** `mapgen/library.py` (865 object types / 2296 templates + sample bodies from 148
+  subrev-9 maps incl. the VCMI hota map zips; header defaults), `mapgen/tiles.py` (13,779
+  neighbour patterns → sprite + mirror bits from 334 refs), `mapgen/generate.py`,
+  `tools/batch_check.py`, `tools/minimap.py`.
+- **Check:**
+  ```
+  first map: validate 7/7, VCMI editor loads (0 errors), only guards/100 3.45 > 3.2
+  batch 1-20: 18/20 (progression inverted s9, d_ore 2.83 s10) -> stronger far guards +
+              generate-and-test (up to 8 sub-seeds) -> 20/20 (2 needed attempt 2)
+  minimap vs Carpe Jugulum: far too many pickups, too few obstacles; refs keep ~30% of land
+              open (p10..p90 .22-.43), ~9 visitable objects/100 tiles -> new gates
+              visitable_per_100, open_share; fill target = profile obstacle share
+  open share stuck at .52: hub->object shortest paths reserved 41% of tiles
+              -> sparse path tree (join nearest tree tile): reserved drops, 6/6 pass
+  bug: random gold pile valued 100,000 (amount 0 * 1000 * 100) -> 7.5 * 100
+  acceptance (output/s9/final, seeds 1-20, M 2p): 20/20 validate + balance + VCMI load
+  ```
+- **Outcome:** WORKED (manual HotA check queued as M3)
+- **Learned:** data-driven sprites/objects avoid porting img2h3m; reserving full shortest
+  paths starves obstacle placement — a tree is enough for reachability.

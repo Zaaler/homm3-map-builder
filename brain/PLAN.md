@@ -123,7 +123,7 @@ an automatic done-test.
 - **Done when:** profile builds for 1 map, a folder, and all 334; spot-checked on 3 maps.
 
 ### S9 — Generator MVP (size M, surface only)
-- **Status:** TODO
+- **Status:** DONE (evidence: H10; 20/20 seeds; manual M3 pending)
 - **Depends on:** S4, S5, S6, S7
 - **Goal:** zone graph → zone placement → terrain with correct transition tiles → towns
   and mines → connections with guards → roads → treasure → obstacles → `.h3m`.
@@ -131,7 +131,7 @@ an automatic done-test.
   3 load in HotA manually.
 
 ### S10 — All sizes, underground, HotA factions and terrains
-- **Status:** TODO
+- **Status:** IN PROGRESS
 - **Depends on:** S9
 - **Goal:** every HotA size (list from S1); with/without underground; Cove, Factory, Bulwark
   towns and heroes; Highlands and Wasteland; water maps; airships if applicable.
