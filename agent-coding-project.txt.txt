@@ -1,0 +1,73 @@
+Extra credit project
+Due December 4, 2026, at 11:59 PM
+
+The project
+
+Choose a real codebase you did not write and ask an agent to make it meaningfully better. Your challenge is to define a worthwhile objective, build or adapt a harness that helps the agent pursue it, and measure whether your approach works.
+
+A harness is everything around the model that helps it work: instructions, tools, project memory, planning, permissions, feedback and verification. You do not need to build one from scratch.
+
+Choose an objective that requires sustained engineering work and that your chosen agent does not already accomplish reliably on its own. Keep the possible solutions open, but be clear about what would count as improvement and what must not break.
+
+For example, you could improve a detector’s accuracy without making it too slow, speed up a library while preserving correctness, complete an API migration, or address a family of related bugs.
+
+The comparison
+
+Compare your approach with a reasonable baseline, such as the same agent working on the same request without your added memory, tools or workflow. Give both conditions comparable information and resources.
+
+Run the baseline early. If it already solves the problem reliably, choose a harder objective. An occasional successful baseline run does not invalidate your project.
+
+You may study several related tasks or one substantial objective pursued through multiple experiments. Repeat enough runs to distinguish a promising approach from a lucky result. We will agree on a practical scope and number of trials before the main study.
+
+What counts as evidence
+
+Define success before evaluating your approach. Use a check someone else could repeat: tests, a performance benchmark, a migration checker, or a reserved dataset, for example. The agent’s claim that it succeeded is not enough.
+
+The agent may use development feedback while it works. Keep a separate final check that it cannot change, and do not repeatedly tune against that check.
+
+Record what happened, including failures, human assistance, time and resource use. Keep the prompts, configurations, code changes and outputs needed to understand the results. Report costs and token usage when available; explain missing measurements rather than inventing them.
+
+You do not need a statistically significant improvement to do good work. Explain what your evidence supports and what remains uncertain.
+
+An example
+
+Suppose your goal is to improve a vision detector’s recall while keeping false alarms and response time within useful limits. Your baseline is a coding agent given that request. Your intervention adds experiment records and project memory so the agent can learn from earlier attempts.
+
+Run both approaches under the same budget. Compare their selected solutions on reserved images and the same hardware. A more accurate detector that violates the speed limit does not meet the objective, but the failed experiment still provides useful evidence.
+
+This is one possible project, not a required template.
+
+Tools and support
+
+No personal spending is required. I suggest Cursor and the models available through its free Hobby plan as a starting point. Free Agent usage is limited, so check your access and plan a study that fits it. Current details are at https://cursor.com/pricing. Other tools are welcome.
+
+Bring your idea to my office hours before investing in full experiments. We will agree on the objective, baseline, evaluation and a manageable budget. Email is an alternative if you cannot attend. Come back if access limits or unexpected results make the original plan impractical.
+
+How model capability affects expectations
+
+I will judge your results relative to the benchmarked capabilities of your model and the resources available to you. I will apply more lenient expectations to outcomes achieved with a free or inexpensive model than with a higher-end model.
+
+Use relevant published benchmarks, where available, and your own baseline runs to establish reasonable expectations. We will agree on these during scoping. Paid access does not automatically earn more points, and free access does not prevent you from earning full marks. Everyone is held to the same standard of honest measurement.
+
+What to submit
+
+Submit a repository or archive with your harness configuration or code, evaluation materials, run records and instructions for checking a saved result and rerunning an example.
+
+Include a report of no more than eight pages. Explain your objective, baseline, contribution, evaluation, results and limitations. Identify any AI assistance, missing measurements and one important failure or attack your harness does not reliably prevent.
+
+Grading — 100 points (points not necessarily equivalent to the points on other coursework)
+
+Objective and baseline — 15 points
+A meaningful, measurable challenge appropriate to your model and resources, supported by baseline evidence and an agreed scope.
+
+Evaluation design — 30 points
+A fair comparison, a credible independent check, and enough repetition to support your conclusions.
+
+Execution and evidence — 25 points
+Careful experiments with records that account for outcomes, failures, resource use and human assistance.
+
+Interpretation and limits — 15 points
+Conclusions that match the evidence, consider model capability and uncertainty, and acknowledge unresolved weaknesses.
+
+Reproducibility and communication — 15 points
+A clear report and organized materials that let me inspect the results and repeat a representative check.

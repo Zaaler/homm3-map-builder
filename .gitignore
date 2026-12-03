@@ -1,0 +1,11 @@
+# Game install copy (3.2 GB) - never committed; references are copied into reference/
+GOG Galaxy/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated maps and scratch output
+output/

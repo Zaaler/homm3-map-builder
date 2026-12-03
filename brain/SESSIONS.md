@@ -1,0 +1,8 @@
+# Sessions
+
+> One row per agent session, for the run records. Write `unknown` rather than guess.
+> Human assistance = anything a person told, fixed, or decided for the agent.
+
+| # | Start | End | Model / tool | Tokens / cost | Steps touched | Human assistance | Notes |
+|---|---|---|---|---|---|---|---|
+| 1 | 2026-12-02 | (open) | Claude Code desktop, Opus 5.5 | unknown | setup, S0 | User designed the brain rules, made all requirement decisions, installed git/Python/VCMI, disabled WoG/ToW in VCMI | Brain built; plan drafted and approved |

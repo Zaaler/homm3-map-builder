@@ -1,0 +1,4 @@
+# Game data must stay byte-exact (round-trip tests compare bytes)
+reference/** -text
+*.h3m binary
+*.h3t -text

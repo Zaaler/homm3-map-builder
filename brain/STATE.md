@@ -1,0 +1,96 @@
+# Feature State
+
+> Always current. Overwrite stale lines; never leave an outdated status here.
+
+| Field | Value |
+|---|---|
+| Feature | HotA custom map generator, guided by reference maps |
+| Slug | `hota-mapgen` |
+| Phase | `EXECUTE` (FORMULATE / PLAN / EXECUTE / REFORMULATE / VERIFY / FOLD-IN / ARCHIVED) |
+| Active step | S0 — Repo and environment setup |
+| Last result | Plan approved by user (2026-12-02) |
+| Last updated | 2026-12-02 |
+
+## Goal
+
+Build a custom map generator for Heroes of Might and Magic III: Horn of the Abyss
+(installed version 1.8.0). Use the HoMM3 Complete maps (`GOG Galaxy/Games/HoMM 3 Complete/Maps/`)
+as references for map structure and usability. End state: the user selects one map or
+a collection of maps, and the generator uses them as preference input when generating.
+
+## Requirements (agreed with user)
+
+- Output works in HotA 1.8.0.
+- Supports the HotA factions **Cove, Factory, and Bulwark** (plus the 9 classic factions).
+- Supports **all map sizes** HotA offers (confirm the list in the HotA editor; expected
+  S 36, M 72, L 108, XL 144, H 180, XH 216, G 252), with and without underground.
+- Prefer open-source libraries; implement missing functionality ourselves only after
+  a library is shown to fail.
+- All scripts live in `codebase/` and are registered in `brain/TOOLS.md`.
+- Repo is private; game maps may be used and stored here.
+- No budget limit.
+
+## Success criteria
+
+Primary (must pass):
+- [ ] Generated output is **valid**: parses with a strict reader, legal size/players/terrain,
+      every player town and hero reachable. Command: _tbd (validator in `codebase/`)_
+- [ ] Generated output **loads in the game** (HotA editor and/or game, for each map size
+      and for each of Cove, Factory, Bulwark). Command/procedure: _tbd_
+
+- [ ] Generated maps are **reasonably playable and balanced** (user, 2026-12-02: the goal is
+      an end product). Measured by the S6 metrics in `PLAN.md` (reachability, start
+      fairness, start-zone resources, guard progression, densities within reference ranges,
+      AI playtest), plus a manual playtest by the user.
+
+Extension (after primary passes):
+- [ ] Generated maps measurably reflect the selected reference maps (features such as
+      terrain mix, water share, object density, town count, guard strength).
+
+## Must not break
+
+- [ ] The game install under `GOG Galaxy/` is never modified (generated files go to a
+      separate output folder; copy into the game's `Maps/` only for load tests).
+- [ ] Original reference maps are never modified.
+
+## Development checks (allowed during work)
+
+| Check | Command | Last result |
+|---|---|---|
+| | | |
+
+## Open branches
+
+| ID | Parent step | Question | Started | Deadline (start+60m) |
+|---|---|---|---|---|
+| | | | | |
+
+## Decisions (user, 2026-12-02)
+
+- Final deliverable is a generated `.h3m`. Generating `.h3t` templates first is allowed as
+  a stage if it moves toward that goal.
+- Interface: CLI.
+- Do not ask the user to make sample maps unless absolutely necessary (see PLAN S1).
+- Manual HotA checks are **non-blocking**: the user may be away. Steps pass on their
+  automatic checks; manual checks go into the queue below and work continues
+  (PROTOCOL §3, "Manual checks").
+
+## Environment
+
+- Tooling verified 2026-12-02: git 2.56.1, Python 3.12.10 + pip, VCMI 1.7.5.
+- VCMI mod preset `default` = vcmi, core, vcmi-extras, hota (WoG and Tides of War disabled
+  by the user; confirmed in `modSettings.json`). Use this preset for load checks.
+
+## Manual check queue (for the user, whenever available)
+
+| ID | Step | File(s) | What to check | Result |
+|---|---|---|---|---|
+| | | | | |
+
+## Blockers / open questions
+
+- _none_
+
+## Next action
+
+Do S0: `.gitignore`, copy references into `reference/`, create venv, first commit.
