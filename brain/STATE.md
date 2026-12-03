@@ -7,8 +7,8 @@
 | Feature | HotA custom map generator, guided by reference maps |
 | Slug | `hota-mapgen` |
 | Phase | `EXECUTE` (FORMULATE / PLAN / EXECUTE / REFORMULATE / VERIFY / FOLD-IN / ARCHIVED) |
-| Active step | S8 — Reference analysis → preference profile |
-| Last result | S7 DONE: `.h3t` codec + zone-graph model, 34/34 round-trip (H8) |
+| Active step | S9 — Generator MVP (size M, surface) |
+| Last result | S8 DONE: preference profiles for map/folder/list (H9) |
 | Last updated | 2026-12-02 |
 
 ## Goal
@@ -99,4 +99,4 @@ Extension (after primary passes):
 
 ## Next action
 
-Start S8: `codebase/mapgen/profile.py` — per-map features → profile JSON for a map/folder/list.
+Start S9: generator MVP `codebase/mapgen/generate.py` (zone graph → terrain → objects → .h3m).

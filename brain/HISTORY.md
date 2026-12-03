@@ -185,3 +185,21 @@
   ```
 - **Outcome:** WORKED (manual editor/RMG check queued as M2)
 - **Learned:** template packs hold many maps (Default Random Map: 56); quoted cells can span lines.
+
+### H9 — ATTEMPT — S8 preference profile
+- **When:** 2026-12-02 (clock, late evening)
+- **Step / branch:** S8 / main
+- **Action:** `codebase/mapgen/profile.py`: per-map features (size, levels, players, land
+  terrain mix, water/obstacle/road share, town factions, all S6 metrics) aggregated by
+  median / normalised weights. Inputs: a map, a folder, or a `.txt` list.
+- **Check:**
+  ```
+  1 map  (Bay of Broken Ships): size 72, water 0.40, dirt .52 swamp .24 sand .18, necro/cove
+  list (Arrogance, World War): 2 sources, terrain incl. subterranean .31, 9 factions
+  folder (334 refs, 90 s): size mode 72; grass .28 dirt .16 sub .12; objects/100 37.5;
+         water .16; obstacles .58 of land; cove .023 factory .005 bulwark .0015
+  first list run: relative paths resolved against the list's folder only -> now cwd first
+  ```
+- **Outcome:** WORKED
+- **Learned:** the reference set hardly uses the HotA factions/terrains, so the generator
+  must not copy faction/terrain weights blindly — new factions need a floor (S10/S11).

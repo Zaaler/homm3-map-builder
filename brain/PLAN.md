@@ -115,7 +115,7 @@ an automatic done-test.
   `h3hota_tmpled.exe` and HotA's random-map screen produces a map from it (manual).
 
 ### S8 — Reference analysis → preference profile
-- **Status:** TODO
+- **Status:** DONE (evidence: H9)
 - **Depends on:** S3, S6
 - **Goal:** per-map features (size, levels, players, factions, terrain mix, water share,
   town/mine counts, guard strength, treasure density, region graph) aggregated into a
