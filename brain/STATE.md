@@ -90,7 +90,7 @@ Extension (after primary passes):
 
 | ID | Step | File(s) | What to check | Result |
 |---|---|---|---|---|
-| | M2 | S7 | `output/s7/gen_2p.h3t` (regenerate per H8) | Opens in `h3hota_tmpled.exe`; HotA random-map screen can generate from it | pending |
+| M2 | S7 | `output/s7/gen_2p.h3t` (regenerate per H8) | Opens in `h3hota_tmpled.exe`; HotA random-map screen can generate from it | pending |
 | M1 | S4 | `output/s5/writer_roundtrip.h3m` (not committed; regenerate per H6) | Opens in `h3hota_maped.exe` without errors (VCMI editor already loads it) | pending |
 
 ## Blockers / open questions
