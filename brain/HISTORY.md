@@ -142,3 +142,29 @@
 - **Pruned:** PLAN S5 done-criterion "validator passes all references" restated as above
   (story maps legitimately split players); M1 manual check is now partly covered by the
   automated editor load of `output/s5/writer_roundtrip.h3m`.
+
+### H7 — ATTEMPT — S6 balance metrics and calibrated thresholds
+- **When:** 2026-12-02 (clock, late evening)
+- **Step / branch:** S6 / main
+- **Hypothesis / intent:** movement-cost distances from each start + guard/treasure value
+  estimates give fairness and density numbers whose reference distribution sets thresholds.
+- **Action:** `codebase/tools/lod.py` (read-only LOD reader), `codebase/tools/build_creature_table.py`
+  → `codebase/mapgen/data/creatures.json` (199 creatures: CRTRAITS.TXT AI values for 0-149,
+  hota mod json for 150-199, id map from `mapSupport/mod.json`), `mapgen/strength.py`,
+  `mapgen/metrics.py` (Dijkstra with H3 terrain/road costs, teleports, gates→nearest gate).
+- **Check:**
+  ```
+  run 1: 38% of players "could not reach wood" -> guards/pickups/own heroes blocked paths
+         fix: build_grid(skip_removable=True) for pathing
+  run 2: d_town median 0 -> `dist or 1<<30` treated distance 0 as unreachable -> fixed
+  run 3 (330 refs with >=2 players, 76 s): fairness medians wood 2.68 ore 2.62 gold 2.43
+         town 1.75 mines_near 2.43; objects/100 tiles p10..p90 27..55; guards/100 0.8..3.1;
+         guard far/near median p10 1.0; abs p90 d_wood 26 tiles, d_ore 28.5, d_town 64
+  --check with thresholds = ref medians: 23/334 refs pass (strict on purpose)
+  hand-checked: Bay of Broken Ships (start sealed by own hero/pickups before fix),
+  Arrogance (own town counted as nearest town before fix), World War (8 players, sane values)
+  ```
+- **Outcome:** WORKED
+- **Learned:** hand-made maps are far less symmetric than RMG maps; a generator gate should
+  sit at the reference median, not the tail. Gold resource amounts are stored /100.
+- **Pruned:** PLAN S6 "AI playtest" left as optional signal (no headless VCMI client, B3).

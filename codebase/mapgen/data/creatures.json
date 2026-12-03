@@ -1,0 +1,1395 @@
+{
+"0": {
+"name": "Pikeman",
+"ai": 80,
+"level": 1,
+"faction": "castle",
+"key": "pikeman"
+},
+"1": {
+"name": "Halberdier",
+"ai": 115,
+"level": 1,
+"faction": "castle",
+"key": "halberdier"
+},
+"2": {
+"name": "Archer",
+"ai": 126,
+"level": 2,
+"faction": "castle",
+"key": "archer"
+},
+"3": {
+"name": "Marksman",
+"ai": 184,
+"level": 2,
+"faction": "castle",
+"key": "marksman"
+},
+"4": {
+"name": "Griffin",
+"ai": 351,
+"level": 3,
+"faction": "castle",
+"key": "griffin"
+},
+"5": {
+"name": "Royal Griffin",
+"ai": 448,
+"level": 3,
+"faction": "castle",
+"key": "royalGriffin"
+},
+"6": {
+"name": "Swordsman",
+"ai": 445,
+"level": 4,
+"faction": "castle",
+"key": "swordsman"
+},
+"7": {
+"name": "Crusader",
+"ai": 588,
+"level": 4,
+"faction": "castle",
+"key": "crusader"
+},
+"8": {
+"name": "Monk",
+"ai": 485,
+"level": 5,
+"faction": "castle",
+"key": "monk"
+},
+"9": {
+"name": "Zealot",
+"ai": 750,
+"level": 5,
+"faction": "castle",
+"key": "zealot"
+},
+"10": {
+"name": "Cavalier",
+"ai": 1946,
+"level": 6,
+"faction": "castle",
+"key": "cavalier"
+},
+"11": {
+"name": "Champion",
+"ai": 2100,
+"level": 6,
+"faction": "castle",
+"key": "champion"
+},
+"12": {
+"name": "Angel",
+"ai": 5019,
+"level": 7,
+"faction": "castle",
+"key": "angel"
+},
+"13": {
+"name": "Archangel",
+"ai": 8776,
+"level": 7,
+"faction": "castle",
+"key": "archangel"
+},
+"14": {
+"name": "Centaur",
+"ai": 100,
+"level": 1,
+"faction": "rampart",
+"key": "centaur"
+},
+"15": {
+"name": "Centaur Captain",
+"ai": 138,
+"level": 1,
+"faction": "rampart",
+"key": "centaurCaptain"
+},
+"16": {
+"name": "Dwarf",
+"ai": 138,
+"level": 2,
+"faction": "rampart",
+"key": "dwarf"
+},
+"17": {
+"name": "Battle Dwarf",
+"ai": 209,
+"level": 2,
+"faction": "rampart",
+"key": "battleDwarf"
+},
+"18": {
+"name": "Wood Elf",
+"ai": 234,
+"level": 3,
+"faction": "rampart",
+"key": "woodElf"
+},
+"19": {
+"name": "Grand Elf",
+"ai": 331,
+"level": 3,
+"faction": "rampart",
+"key": "grandElf"
+},
+"20": {
+"name": "Pegasus",
+"ai": 518,
+"level": 4,
+"faction": "rampart",
+"key": "pegasus"
+},
+"21": {
+"name": "Silver Pegasus",
+"ai": 532,
+"level": 4,
+"faction": "rampart",
+"key": "silverPegasus"
+},
+"22": {
+"name": "Dendroid Guard",
+"ai": 517,
+"level": 5,
+"faction": "rampart",
+"key": "dendroidGuard"
+},
+"23": {
+"name": "Dendroid Soldier",
+"ai": 803,
+"level": 5,
+"faction": "rampart",
+"key": "dendroidSoldier"
+},
+"24": {
+"name": "Unicorn",
+"ai": 1806,
+"level": 6,
+"faction": "rampart",
+"key": "unicorn"
+},
+"25": {
+"name": "War Unicorn",
+"ai": 2030,
+"level": 6,
+"faction": "rampart",
+"key": "warUnicorn"
+},
+"26": {
+"name": "Green Dragon",
+"ai": 4872,
+"level": 7,
+"faction": "rampart",
+"key": "greenDragon"
+},
+"27": {
+"name": "Gold Dragon",
+"ai": 8613,
+"level": 7,
+"faction": "rampart",
+"key": "goldDragon"
+},
+"28": {
+"name": "Gremlin",
+"ai": 44,
+"level": 1,
+"faction": "tower",
+"key": "gremlin"
+},
+"29": {
+"name": "Master Gremlin",
+"ai": 66,
+"level": 1,
+"faction": "tower",
+"key": "masterGremlin"
+},
+"30": {
+"name": "Stone Gargoyle",
+"ai": 165,
+"level": 2,
+"faction": "tower",
+"key": "stoneGargoyle"
+},
+"31": {
+"name": "Obsidian Gargoyle",
+"ai": 201,
+"level": 2,
+"faction": "tower",
+"key": "obsidianGargoyle"
+},
+"32": {
+"name": "Stone Golem",
+"ai": 250,
+"level": 3,
+"faction": "tower",
+"key": "ironGolem"
+},
+"33": {
+"name": "Iron Golem",
+"ai": 412,
+"level": 3,
+"faction": "tower",
+"key": "stoneGolem"
+},
+"34": {
+"name": "Mage",
+"ai": 570,
+"level": 4,
+"faction": "tower",
+"key": "mage"
+},
+"35": {
+"name": "Arch Mage",
+"ai": 680,
+"level": 4,
+"faction": "tower",
+"key": "archMage"
+},
+"36": {
+"name": "Genie",
+"ai": 884,
+"level": 5,
+"faction": "tower",
+"key": "genie"
+},
+"37": {
+"name": "Master Genie",
+"ai": 942,
+"level": 5,
+"faction": "tower",
+"key": "masterGenie"
+},
+"38": {
+"name": "Naga",
+"ai": 2016,
+"level": 6,
+"faction": "tower",
+"key": "naga"
+},
+"39": {
+"name": "Naga Queen",
+"ai": 2840,
+"level": 6,
+"faction": "tower",
+"key": "nagaQueen"
+},
+"40": {
+"name": "Giant",
+"ai": 3718,
+"level": 7,
+"faction": "tower",
+"key": "giant"
+},
+"41": {
+"name": "Titan",
+"ai": 7500,
+"level": 7,
+"faction": "tower",
+"key": "titan"
+},
+"42": {
+"name": "Imp",
+"ai": 50,
+"level": 1,
+"faction": "inferno",
+"key": "imp"
+},
+"43": {
+"name": "Familiar",
+"ai": 60,
+"level": 1,
+"faction": "inferno",
+"key": "familiar"
+},
+"44": {
+"name": "Gog",
+"ai": 159,
+"level": 2,
+"faction": "inferno",
+"key": "gog"
+},
+"45": {
+"name": "Magog",
+"ai": 240,
+"level": 2,
+"faction": "inferno",
+"key": "magog"
+},
+"46": {
+"name": "Hell Hound",
+"ai": 357,
+"level": 3,
+"faction": "inferno",
+"key": "hellHound"
+},
+"47": {
+"name": "Cerberus",
+"ai": 392,
+"level": 3,
+"faction": "inferno",
+"key": "cerberus"
+},
+"48": {
+"name": "Demon",
+"ai": 445,
+"level": 4,
+"faction": "inferno",
+"key": "demon"
+},
+"49": {
+"name": "Horned Demon",
+"ai": 480,
+"level": 4,
+"faction": "inferno",
+"key": "hornedDemon"
+},
+"50": {
+"name": "Pit Fiend",
+"ai": 765,
+"level": 5,
+"faction": "inferno",
+"key": "pitFiend"
+},
+"51": {
+"name": "Pit Lord",
+"ai": 1224,
+"level": 5,
+"faction": "inferno",
+"key": "pitLord"
+},
+"52": {
+"name": "Efreeti",
+"ai": 1670,
+"level": 6,
+"faction": "inferno",
+"key": "efreet"
+},
+"53": {
+"name": "Efreet Sultan",
+"ai": 1848,
+"level": 6,
+"faction": "inferno",
+"key": "efreetSultan"
+},
+"54": {
+"name": "Devil",
+"ai": 5101,
+"level": 7,
+"faction": "inferno",
+"key": "devil"
+},
+"55": {
+"name": "Arch Devil",
+"ai": 7115,
+"level": 7,
+"faction": "inferno",
+"key": "archDevil"
+},
+"56": {
+"name": "Skeleton",
+"ai": 60,
+"level": 1,
+"faction": "necropolis",
+"key": "skeleton"
+},
+"57": {
+"name": "Skeleton Warrior",
+"ai": 85,
+"level": 1,
+"faction": "necropolis",
+"key": "skeletonWarrior"
+},
+"58": {
+"name": "Walking Dead",
+"ai": 98,
+"level": 2,
+"faction": "necropolis",
+"key": "walkingDead"
+},
+"59": {
+"name": "Zombie",
+"ai": 128,
+"level": 2,
+"faction": "necropolis",
+"key": "zombieLord"
+},
+"60": {
+"name": "Wight",
+"ai": 252,
+"level": 3,
+"faction": "necropolis",
+"key": "wight"
+},
+"61": {
+"name": "Wraith",
+"ai": 315,
+"level": 3,
+"faction": "necropolis",
+"key": "wraith"
+},
+"62": {
+"name": "Vampire",
+"ai": 555,
+"level": 4,
+"faction": "necropolis",
+"key": "vampire"
+},
+"63": {
+"name": "Vampire Lord",
+"ai": 783,
+"level": 4,
+"faction": "necropolis",
+"key": "vampireLord"
+},
+"64": {
+"name": "Lich",
+"ai": 848,
+"level": 5,
+"faction": "necropolis",
+"key": "lich"
+},
+"65": {
+"name": "Power Lich",
+"ai": 1079,
+"level": 5,
+"faction": "necropolis",
+"key": "powerLich"
+},
+"66": {
+"name": "Black Knight",
+"ai": 2087,
+"level": 6,
+"faction": "necropolis",
+"key": "blackKnight"
+},
+"67": {
+"name": "Dread Knight",
+"ai": 2382,
+"level": 6,
+"faction": "necropolis",
+"key": "dreadKnight"
+},
+"68": {
+"name": "Bone Dragon",
+"ai": 3388,
+"level": 7,
+"faction": "necropolis",
+"key": "boneDragon"
+},
+"69": {
+"name": "Ghost Dragon",
+"ai": 4696,
+"level": 7,
+"faction": "necropolis",
+"key": "ghostDragon"
+},
+"70": {
+"name": "Troglodyte",
+"ai": 59,
+"level": 1,
+"faction": "dungeon",
+"key": "troglodyte"
+},
+"71": {
+"name": "Infernal Troglodyte",
+"ai": 84,
+"level": 1,
+"faction": "dungeon",
+"key": "infernalTroglodyte"
+},
+"72": {
+"name": "Harpy",
+"ai": 154,
+"level": 2,
+"faction": "dungeon",
+"key": "harpy"
+},
+"73": {
+"name": "Harpy Hag",
+"ai": 238,
+"level": 2,
+"faction": "dungeon",
+"key": "harpyHag"
+},
+"74": {
+"name": "Beholder",
+"ai": 336,
+"level": 3,
+"faction": "dungeon",
+"key": "beholder"
+},
+"75": {
+"name": "Evil Eye",
+"ai": 367,
+"level": 3,
+"faction": "dungeon",
+"key": "evilEye"
+},
+"76": {
+"name": "Medusa",
+"ai": 517,
+"level": 4,
+"faction": "dungeon",
+"key": "medusa"
+},
+"77": {
+"name": "Medusa Queen",
+"ai": 577,
+"level": 4,
+"faction": "dungeon",
+"key": "medusaQueen"
+},
+"78": {
+"name": "Minotaur",
+"ai": 835,
+"level": 5,
+"faction": "dungeon",
+"key": "minotaur"
+},
+"79": {
+"name": "Minotaur King",
+"ai": 1068,
+"level": 5,
+"faction": "dungeon",
+"key": "minotaurKing"
+},
+"80": {
+"name": "Manticore",
+"ai": 1547,
+"level": 6,
+"faction": "dungeon",
+"key": "manticore"
+},
+"81": {
+"name": "Scorpicore",
+"ai": 1589,
+"level": 6,
+"faction": "dungeon",
+"key": "scorpicore"
+},
+"82": {
+"name": "Red Dragon",
+"ai": 4702,
+"level": 7,
+"faction": "dungeon",
+"key": "redDragon"
+},
+"83": {
+"name": "Black Dragon",
+"ai": 8721,
+"level": 7,
+"faction": "dungeon",
+"key": "blackDragon"
+},
+"84": {
+"name": "Goblin",
+"ai": 60,
+"level": 1,
+"faction": "stronghold",
+"key": "goblin"
+},
+"85": {
+"name": "Hobgoblin",
+"ai": 78,
+"level": 1,
+"faction": "stronghold",
+"key": "hobgoblin"
+},
+"86": {
+"name": "Wolf Rider",
+"ai": 130,
+"level": 2,
+"faction": "stronghold",
+"key": "goblinWolfRider"
+},
+"87": {
+"name": "Wolf Raider",
+"ai": 203,
+"level": 2,
+"faction": "stronghold",
+"key": "hobgoblinWolfRider"
+},
+"88": {
+"name": "Orc",
+"ai": 192,
+"level": 3,
+"faction": "stronghold",
+"key": "orc"
+},
+"89": {
+"name": "Orc Chieftain",
+"ai": 240,
+"level": 3,
+"faction": "stronghold",
+"key": "orcChieftain"
+},
+"90": {
+"name": "Ogre",
+"ai": 416,
+"level": 4,
+"faction": "stronghold",
+"key": "ogre"
+},
+"91": {
+"name": "Ogre Mage",
+"ai": 672,
+"level": 4,
+"faction": "stronghold",
+"key": "ogreMage"
+},
+"92": {
+"name": "Roc",
+"ai": 1027,
+"level": 5,
+"faction": "stronghold",
+"key": "roc"
+},
+"93": {
+"name": "Thunderbird",
+"ai": 1106,
+"level": 5,
+"faction": "stronghold",
+"key": "thunderbird"
+},
+"94": {
+"name": "Cyclops",
+"ai": 1266,
+"level": 6,
+"faction": "stronghold",
+"key": "cyclop"
+},
+"95": {
+"name": "Cyclops King",
+"ai": 1443,
+"level": 6,
+"faction": "stronghold",
+"key": "cyclopKing"
+},
+"96": {
+"name": "Behemoth",
+"ai": 3162,
+"level": 7,
+"faction": "stronghold",
+"key": "behemoth"
+},
+"97": {
+"name": "Ancient Behemoth",
+"ai": 6168,
+"level": 7,
+"faction": "stronghold",
+"key": "ancientBehemoth"
+},
+"98": {
+"name": "Gnoll",
+"ai": 56,
+"level": 1,
+"faction": "fortress",
+"key": "gnoll"
+},
+"99": {
+"name": "Gnoll Marauder",
+"ai": 90,
+"level": 1,
+"faction": "fortress",
+"key": "gnollMarauder"
+},
+"100": {
+"name": "Lizardman",
+"ai": 126,
+"level": 2,
+"faction": "fortress",
+"key": "lizardman"
+},
+"101": {
+"name": "Lizard Warrior",
+"ai": 156,
+"level": 2,
+"faction": "fortress",
+"key": "lizardWarrior"
+},
+"102": {
+"name": "Gorgon",
+"ai": 890,
+"level": 5,
+"faction": "fortress",
+"key": "gorgon"
+},
+"103": {
+"name": "Mighty Gorgon",
+"ai": 1028,
+"level": 5,
+"faction": "fortress",
+"key": "mightyGorgon"
+},
+"104": {
+"name": "Serpent Fly",
+"ai": 268,
+"level": 3,
+"faction": "fortress",
+"key": "serpentFly"
+},
+"105": {
+"name": "Dragon Fly",
+"ai": 312,
+"level": 3,
+"faction": "fortress",
+"key": "fireDragonFly"
+},
+"106": {
+"name": "Basilisk",
+"ai": 552,
+"level": 4,
+"faction": "fortress",
+"key": "basilisk"
+},
+"107": {
+"name": "Greater Basilisk",
+"ai": 714,
+"level": 4,
+"faction": "fortress",
+"key": "greaterBasilisk"
+},
+"108": {
+"name": "Wyvern",
+"ai": 1350,
+"level": 6,
+"faction": "fortress",
+"key": "wyvern"
+},
+"109": {
+"name": "Wyvern Monarch",
+"ai": 1518,
+"level": 6,
+"faction": "fortress",
+"key": "wyvernMonarch"
+},
+"110": {
+"name": "Hydra",
+"ai": 4120,
+"level": 7,
+"faction": "fortress",
+"key": "hydra"
+},
+"111": {
+"name": "Chaos Hydra",
+"ai": 5931,
+"level": 7,
+"faction": "fortress",
+"key": "chaosHydra"
+},
+"112": {
+"name": "Air Elemental",
+"ai": 356,
+"level": 2,
+"faction": "conflux",
+"key": "airElemental"
+},
+"113": {
+"name": "Earth Elemental",
+"ai": 330,
+"level": 5,
+"faction": "conflux",
+"key": "earthElemental"
+},
+"114": {
+"name": "Fire Elemental",
+"ai": 345,
+"level": 4,
+"faction": "conflux",
+"key": "fireElemental"
+},
+"115": {
+"name": "Water Elemental",
+"ai": 315,
+"level": 3,
+"faction": "conflux",
+"key": "waterElemental"
+},
+"116": {
+"name": "Gold Golem",
+"ai": 600,
+"level": 5,
+"faction": "neutral",
+"key": "goldGolem"
+},
+"117": {
+"name": "Diamond Golem",
+"ai": 775,
+"level": 6,
+"faction": "neutral",
+"key": "diamondGolem"
+},
+"118": {
+"name": "Pixie",
+"ai": 55,
+"level": 1,
+"faction": "conflux",
+"key": "pixie"
+},
+"119": {
+"name": "Sprite",
+"ai": 95,
+"level": 1,
+"faction": "conflux",
+"key": "sprite"
+},
+"120": {
+"name": "Psychic Elemental",
+"ai": 1669,
+"level": 6,
+"faction": "conflux",
+"key": "psychicElemental"
+},
+"121": {
+"name": "Magic Elemental",
+"ai": 2012,
+"level": 6,
+"faction": "conflux",
+"key": "magicElemental"
+},
+"122": {
+"name": "NOT USED (1)",
+"ai": 0,
+"level": 0,
+"faction": "neutral",
+"key": "unused122"
+},
+"123": {
+"name": "Ice Elemental",
+"ai": 380,
+"level": 3,
+"faction": "conflux",
+"key": "iceElemental"
+},
+"124": {
+"name": "NOT USED (2) ",
+"ai": 0,
+"level": 0,
+"faction": "neutral",
+"key": "unused124"
+},
+"125": {
+"name": "Magma Elemental",
+"ai": 490,
+"level": 5,
+"faction": "conflux",
+"key": "magmaElemental"
+},
+"126": {
+"name": "NOT USED (3)",
+"ai": 0,
+"level": 0,
+"faction": "neutral",
+"key": "unused126"
+},
+"127": {
+"name": "Storm Elemental",
+"ai": 486,
+"level": 2,
+"faction": "conflux",
+"key": "stormElemental"
+},
+"128": {
+"name": "NOT USED (4)",
+"ai": 0,
+"level": 0,
+"faction": "neutral",
+"key": "unused128"
+},
+"129": {
+"name": "Energy Elemental",
+"ai": 470,
+"level": 4,
+"faction": "conflux",
+"key": "energyElemental"
+},
+"130": {
+"name": "Firebird",
+"ai": 4547,
+"level": 7,
+"faction": "conflux",
+"key": "firebird"
+},
+"131": {
+"name": "Phoenix",
+"ai": 6721,
+"level": 7,
+"faction": "conflux",
+"key": "phoenix"
+},
+"132": {
+"name": "Azure Dragon",
+"ai": 78845,
+"level": 10,
+"faction": "neutral",
+"key": "azureDragon"
+},
+"133": {
+"name": "Crystal Dragon",
+"ai": 39338,
+"level": 10,
+"faction": "neutral",
+"key": "crystalDragon"
+},
+"134": {
+"name": "Faerie Dragon",
+"ai": 19580,
+"level": 8,
+"faction": "neutral",
+"key": "fairieDragon"
+},
+"135": {
+"name": "Rust Dragon",
+"ai": 26433,
+"level": 10,
+"faction": "neutral",
+"key": "rustDragon"
+},
+"136": {
+"name": "Enchanter",
+"ai": 1210,
+"level": 6,
+"faction": "neutral",
+"key": "enchanter"
+},
+"137": {
+"name": "Sharpshooter",
+"ai": 585,
+"level": 4,
+"faction": "neutral",
+"key": "sharpshooter"
+},
+"138": {
+"name": "Halfling",
+"ai": 75,
+"level": 1,
+"faction": "neutral",
+"key": "halfling"
+},
+"139": {
+"name": "Peasant",
+"ai": 15,
+"level": 1,
+"faction": "neutral",
+"key": "peasant"
+},
+"140": {
+"name": "Boar",
+"ai": 145,
+"level": 2,
+"faction": "neutral",
+"key": "boar"
+},
+"141": {
+"name": "Mummy",
+"ai": 270,
+"level": 3,
+"faction": "neutral",
+"key": "mummy"
+},
+"142": {
+"name": "Nomad",
+"ai": 345,
+"level": 3,
+"faction": "neutral",
+"key": "nomad"
+},
+"143": {
+"name": "Rogue",
+"ai": 135,
+"level": 2,
+"faction": "neutral",
+"key": "rogue"
+},
+"144": {
+"name": "Troll",
+"ai": 1024,
+"level": 5,
+"faction": "neutral",
+"key": "troll"
+},
+"145": {
+"name": "Catapult",
+"ai": 500,
+"level": 0,
+"faction": "neutral",
+"key": "catapult"
+},
+"146": {
+"name": "Ballista",
+"ai": 600,
+"level": 5,
+"faction": "neutral",
+"key": "ballista"
+},
+"147": {
+"name": "First Aid Tent",
+"ai": 300,
+"level": 0,
+"faction": "neutral",
+"key": "firstAidTent"
+},
+"148": {
+"name": "Ammo Cart",
+"ai": 400,
+"level": 0,
+"faction": "neutral",
+"key": "ammoCart"
+},
+"149": {
+"name": "Arrow Tower",
+"ai": 400,
+"level": 0,
+"faction": "neutral",
+"key": "arrowTower"
+},
+"150": {
+"name": "Cannon",
+"ai": 1637,
+"level": 6,
+"faction": "neutral",
+"key": "cannon"
+},
+"151": {
+"name": "Sea Dog",
+"ai": 370,
+"level": 3,
+"faction": "cove",
+"key": "seadog"
+},
+"153": {
+"name": "Nymph",
+"ai": 57,
+"level": 1,
+"faction": "cove",
+"key": "nymph"
+},
+"154": {
+"name": "Oceanid",
+"ai": 75,
+"level": 1,
+"faction": "cove",
+"key": "oceanid"
+},
+"155": {
+"name": "Crew Mate",
+"ai": 155,
+"level": 2,
+"faction": "cove",
+"key": "crewmate"
+},
+"156": {
+"name": "Seaman",
+"ai": 174,
+"level": 2,
+"faction": "cove",
+"key": "seaman"
+},
+"157": {
+"name": "Pirate",
+"ai": 299,
+"level": 3,
+"faction": "cove",
+"key": "pirate"
+},
+"158": {
+"name": "Corsair",
+"ai": 336,
+"level": 3,
+"faction": "cove",
+"key": "corsair"
+},
+"159": {
+"name": "Stormbird",
+"ai": 502,
+"level": 4,
+"faction": "cove",
+"key": "stormbird"
+},
+"160": {
+"name": "Ayssid",
+"ai": 645,
+"level": 4,
+"faction": "cove",
+"key": "ayssid"
+},
+"161": {
+"name": "Sea Witch",
+"ai": 790,
+"level": 5,
+"faction": "cove",
+"key": "seaWitch"
+},
+"162": {
+"name": "Sorceress",
+"ai": 852,
+"level": 5,
+"faction": "cove",
+"key": "sorceress"
+},
+"163": {
+"name": "Nix",
+"ai": 1415,
+"level": 6,
+"faction": "cove",
+"key": "nix"
+},
+"164": {
+"name": "Nix Warrior",
+"ai": 1719,
+"level": 6,
+"faction": "cove",
+"key": "nixWarrior"
+},
+"165": {
+"name": "Sea Serpent",
+"ai": 3953,
+"level": 7,
+"faction": "cove",
+"key": "seaserpent"
+},
+"166": {
+"name": "Haspid",
+"ai": 7220,
+"level": 7,
+"faction": "cove",
+"key": "haspid"
+},
+"167": {
+"name": "Satyr",
+"ai": 518,
+"level": 4,
+"faction": "neutral",
+"key": "satyr"
+},
+"168": {
+"name": "Fangarm",
+"ai": 929,
+"level": 5,
+"faction": "neutral",
+"key": "fangarm"
+},
+"169": {
+"name": "Leprechaun",
+"ai": 190,
+"level": 2,
+"faction": "neutral",
+"key": "leprechaun"
+},
+"170": {
+"name": "Steel Golem",
+"ai": 597,
+"level": 4,
+"faction": "neutral",
+"key": "steelGolem"
+},
+"171": {
+"name": "Halfling Grenadier",
+"ai": 95,
+"level": 1,
+"faction": "factory",
+"key": "halflingGrenadier"
+},
+"172": {
+"name": "Mechanic",
+"ai": 186,
+"level": 2,
+"faction": "factory",
+"key": "hotaMechanic"
+},
+"173": {
+"name": "Engineer",
+"ai": 278,
+"level": 2,
+"faction": "factory",
+"key": "hotaEngineer"
+},
+"174": {
+"name": "Armadillo",
+"ai": 198,
+"level": 3,
+"faction": "factory",
+"key": "armadillo"
+},
+"175": {
+"name": "Bellwether Armadillo",
+"ai": 256,
+"level": 3,
+"faction": "factory",
+"key": "bellwetherArmadillo"
+},
+"176": {
+"name": "Automaton",
+"ai": 574,
+"level": 4,
+"faction": "factory",
+"key": "automaton"
+},
+"177": {
+"name": "Sentinel Automaton",
+"ai": 709,
+"level": 4,
+"faction": "factory",
+"key": "sentinelAutomaton"
+},
+"178": {
+"name": "Sandworm",
+"ai": 991,
+"level": 5,
+"faction": "factory",
+"key": "sandworm"
+},
+"179": {
+"name": "Olgoi-Khorkhoi",
+"ai": 1220,
+"level": 5,
+"faction": "factory",
+"key": "olgoiKhorkhoi"
+},
+"180": {
+"name": "Gunslinger",
+"ai": 1351,
+"level": 6,
+"faction": "factory",
+"key": "gunslinger"
+},
+"181": {
+"name": "Bounty Hunter",
+"ai": 1454,
+"level": 6,
+"faction": "factory",
+"key": "bountyHunter"
+},
+"182": {
+"name": "Couatl",
+"ai": 3574,
+"level": 7,
+"faction": "factory",
+"key": "hotaCouatl"
+},
+"183": {
+"name": "Crimson Couatl",
+"ai": 5341,
+"level": 7,
+"faction": "factory",
+"key": "crimsonCouatl"
+},
+"184": {
+"name": "Dreadnought",
+"ai": 3879,
+"level": 7,
+"faction": "factory",
+"key": "hotaDreadnought"
+},
+"185": {
+"name": "Juggernaut",
+"ai": 6433,
+"level": 7,
+"faction": "factory",
+"key": "hotaJuggernaut"
+},
+"186": {
+"name": "Kobold",
+"ai": 54,
+"level": 1,
+"faction": "bulwark",
+"key": "kobold"
+},
+"187": {
+"name": "Kobold Foreman",
+"ai": 84,
+"level": 1,
+"faction": "bulwark",
+"key": "koboldForeman"
+},
+"188": {
+"name": "Mountain Ram",
+"ai": 228,
+"level": 2,
+"faction": "bulwark",
+"key": "mountainRam"
+},
+"189": {
+"name": "Argali",
+"ai": 250,
+"level": 2,
+"faction": "bulwark",
+"key": "argali"
+},
+"190": {
+"name": "Snow Elf",
+"ai": 370,
+"level": 3,
+"faction": "bulwark",
+"key": "snowElf"
+},
+"191": {
+"name": "Steel Elf",
+"ai": 526,
+"level": 3,
+"faction": "bulwark",
+"key": "steelElf"
+},
+"192": {
+"name": "Yeti",
+"ai": 504,
+"level": 4,
+"faction": "bulwark",
+"key": "yeti"
+},
+"193": {
+"name": "Yeti Runemaster",
+"ai": 751,
+"level": 4,
+"faction": "bulwark",
+"key": "yetiRunemaster"
+},
+"194": {
+"name": "Shaman",
+"ai": 685,
+"level": 5,
+"faction": "bulwark",
+"key": "shaman"
+},
+"195": {
+"name": "Great Shaman",
+"ai": 818,
+"level": 5,
+"faction": "bulwark",
+"key": "greatShaman"
+},
+"196": {
+"name": "Mammoth",
+"ai": 1359,
+"level": 6,
+"faction": "bulwark",
+"key": "mammoth"
+},
+"197": {
+"name": "War Mammoth",
+"ai": 1672,
+"level": 6,
+"faction": "bulwark",
+"key": "warMammoth"
+},
+"198": {
+"name": "Jotunn",
+"ai": 4180,
+"level": 7,
+"faction": "bulwark",
+"key": "jotunn"
+},
+"199": {
+"name": "Jotunn Warlord",
+"ai": 6694,
+"level": 7,
+"faction": "bulwark",
+"key": "jotunnWarlord"
+}
+}

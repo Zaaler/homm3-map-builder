@@ -91,7 +91,7 @@ an automatic done-test.
  and exits cleanly; a deliberately broken map is rejected.
 
 ### S6 — Playability and balance metrics
-- **Status:** TODO
+- **Status:** DONE (evidence: H7; AI playtest dropped — no headless client, B3)
 - **Depends on:** S3
 - **Goal:** measure, for any map, whether it is playable and fair. Metrics (thresholds
   calibrated on the hand-made references, recorded in `KNOWLEDGE.md`):

@@ -7,8 +7,8 @@
 | Feature | HotA custom map generator, guided by reference maps |
 | Slug | `hota-mapgen` |
 | Phase | `EXECUTE` (FORMULATE / PLAN / EXECUTE / REFORMULATE / VERIFY / FOLD-IN / ARCHIVED) |
-| Active step | S6 — Playability and balance metrics |
-| Last result | S5 DONE: editor load check + validator V1–V7 (315/334 refs; rest by design) (H6) |
+| Active step | S7 — `.h3t` read/write and zone graph |
+| Last result | S6 DONE: balance metrics + thresholds calibrated on 330 refs (H7) |
 | Last updated | 2026-12-02 |
 
 ## Goal
@@ -59,6 +59,7 @@ Extension (after primary passes):
 |---|---|---|
 | Repo clean | `git status --short` | empty (H1) |
 | Validator | `cd codebase; .venv/Scripts/python.exe -m mapgen.validate <maps> --generated` | refs 315/334 (H6) |
+| Balance | `cd codebase; .venv/Scripts/python.exe -m mapgen.metrics <maps> --check` | 23/334 refs meet the strict gate (H7) |
 | Engine load | `cd codebase; .venv/Scripts/python.exe tools/vcmi_load.py <maps>` | refs 12/12 (H6) |
 | Codec corpus | `cd codebase; .venv/Scripts/python.exe -m h3m.check ../reference/maps` | 334/334 byte-exact (H5) |
 
@@ -96,4 +97,4 @@ Extension (after primary passes):
 
 ## Next action
 
-Start S6: playability/balance metrics in `codebase/mapgen/metrics.py`, calibrated on refs.
+Start S7: `.h3t` parser/writer (`codebase/mapgen/template.py`), round-trip 34 templates.

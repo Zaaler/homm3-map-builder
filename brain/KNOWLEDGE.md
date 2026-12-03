@@ -29,6 +29,9 @@
 | Map sizes: S 36, M 72, L 108, XL 144, H 180, XH 216, G 252 | `scratchpad/ext/vcmi` (sparse clone of github.com/vcmi/vcmi @ b55cc47, 2026-12-02) `lib/mapping/CMapHeader.h:220-227` | H2 |
 | HotA ids: factions Cove 9, Factory 10, Bulwark 11; terrains Highlands 10, Wasteland 11; HotA creatures from 150; HotA objects e.g. type 144 subtypes 0–12, 145 … (full table) | `My Games/vcmi/Mods/hota/mods/mapSupport/mod.json` → `settings.mapFormat.hornOfTheAbyss` | H2 |
 | Town object defs in HotA refs: Cove `avccovf0.def` (22 maps), Factory `avcfacf0.def` (8), Bulwark `avcbulf0.def` (2: `[HotA] Ice Assault`, `[HotA] Invasion`) | regex over gunzipped HotA refs | H2 |
+| Balance thresholds (generator gate): fairness max/min ≤ ref median (wood 2.7, ore 2.6, gold 2.5, town 1.8, mines-near 2.5); per-player wood ≤26 tiles, ore ≤28.5, other town ≤64 (ref p90); objects/100 passable tiles 27–55; guards/100 0.8–3.2; guard far/near median ≥ 1 | `mapgen.metrics` on 330 refs | H7 |
+| HotA h3m creature ids 150–199 (cannon 150, Cove 151–166, neutrals 167–170, Factory 171–185, Bulwark 186–199) | `hota/mods/mapSupport/mod.json` settings.mapFormat | H7 |
+| Gold amounts of resource objects are stored /100 in the file | VCMI map loader; ref values | H7 |
 | Header `main_town_pos` = town entrance = town anchor − (2,0,0) | 210/210 player main towns in 60 refs | H6 |
 | Object footprint: mask byte i, bit j → tile anchor − (7−j, 5−i); block bit 0 = blocked, visit bit 1 = visitable | VCMI `lib/mapObjects/ObjectTemplate.cpp:113-140` | H6 |
 | VCMI editor logs "Making object rects" after a map is fully loaded; benign errors on valid maps: empty animation, empty localization, `faction.core.random.name` | `VCMI_Editor_log.txt` on 12 refs | H6 |

@@ -20,6 +20,9 @@ MINE_ID, ABANDONED_MINE_ID = 53, 220
 TWO_WAY_MONOLITH, ONE_WAY_ENTRANCE, ONE_WAY_EXIT = 45, 43, 44
 SUBTERRANEAN_GATE, WHIRLPOOL = 103, 111
 SHIPYARD, BOAT = 87, 8
+# objects that disappear when visited (fought / picked up) or that a hero can walk off
+REMOVABLE_IDS = frozenset((5, 65, 66, 67, 68, 69, 76, 79, 93, 101, 12, 29, 82, 86) +
+                          MONSTER_IDS + HERO_IDS)
 BORDER_GUARD, BORDER_GATE, KEYMASTER, QUEST_GUARD, GARRISON, GARRISON2 = 9, 212, 10, 215, 33, 219
 
 
@@ -53,7 +56,8 @@ class Grid:
         return (not self.blocked[z][y][x]) or self.visitable[z][y][x] >= 0
 
 
-def build_grid(m: dict) -> Grid:
+def build_grid(m: dict, skip_removable: bool = False) -> Grid:
+    """skip_removable: leave out guards, pickups and heroes (the map after they are cleared)."""
     size = m["header"]["size"]
     levels = 2 if m["header"]["underground"] else 1
     tiles = m["terrain"]["tiles"]
@@ -67,6 +71,8 @@ def build_grid(m: dict) -> Grid:
         if az >= levels:
             continue
         t = templates[o["template"]]
+        if skip_removable and t["id"] in REMOVABLE_IDS:
+            continue
         for dx, dy, bl, vi in footprint(t):
             x, y = ax - dx, ay - dy
             if 0 <= x < size and 0 <= y < size:
