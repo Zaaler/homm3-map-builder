@@ -54,7 +54,7 @@ an automatic done-test.
   that no other source covers them.
 
 ### S2 — Open-source survey (branch, 60-minute timebox)
-- **Status:** TODO
+- **Status:** DONE (evidence: H3, branch B1 merged)
 - **Goal:** pick libraries for `.h3m` reading/writing and record the verdicts.
 - **Candidates:** VCMI source (`lib/mapping/MapFormatH3M.cpp`, reference for HotA fields;
   VCMI also has an RMG whose zone/treasure/guard logic is a design reference); Python/JS

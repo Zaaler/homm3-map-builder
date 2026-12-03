@@ -7,8 +7,8 @@
 | Feature | HotA custom map generator, guided by reference maps |
 | Slug | `hota-mapgen` |
 | Phase | `EXECUTE` (FORMULATE / PLAN / EXECUTE / REFORMULATE / VERIFY / FOLD-IN / ARCHIVED) |
-| Active step | S2 — Open-source survey (branch B1) |
-| Last result | S1 DONE: HotA format target = subrev 9, ids and sizes sourced (H2) |
+| Active step | S3 — `.h3m` reader for every format |
+| Last result | S2 DONE: no usable library; build own Python reader/writer from VCMI spec (H3) |
 | Last updated | 2026-12-02 |
 
 ## Goal
@@ -63,7 +63,7 @@ Extension (after primary passes):
 
 | ID | Parent step | Question | Started | Deadline (start+60m) |
 |---|---|---|---|---|
-| B1 | S2 | Which open-source libs read/write `.h3m`/`.h3t` (HotA)? | 2026-12-02T22:08:36 | 2026-12-02T23:08:36 |
+| | | | | |
 
 ## Decisions (user, 2026-12-02)
 
@@ -93,4 +93,5 @@ Extension (after primary passes):
 
 ## Next action
 
-Finish S2 in branch B1 (deadline 23:08): survey and test open-source `.h3m`/`.h3t` libraries.
+Start S3: Python `.h3m` reader in `codebase/h3m/`, following VCMI `MapFormatH3M.cpp`;
+target 334/334 references + 79 VCMI-mod HotA maps parsed to the last byte.

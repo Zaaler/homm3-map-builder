@@ -18,6 +18,11 @@ Status: `WORKING` · `PARTIAL` (state the gap) · `BROKEN` · `DEPRECATED` (name
 | Library | Source / version | License | What we use it for | Known gaps (e.g. HotA support) | Status |
 |---|---|---|---|---|---|
 | VCMI source (C++) | github.com/vcmi/vcmi @ b55cc47 (sparse clone in scratchpad `ext/vcmi`; re-clone if gone) | GPL-2.0 | **Spec reference** for `.h3m` layout per format/HotA subrev (`lib/mapping/MapFormatH3M.cpp`, `MapFeaturesH3M.cpp`) and RMG design (`lib/rmg/`) | Reads only; writes `.vmap`, not `.h3m`. Do not copy code into our MIT/own code without honoring GPL | SPEC-REFERENCE |
+| h3m2json (PHP) | github.com/HeroWO-js/h3m2json (pushed 2023-05; cloned to scratchpad `ext/`) | Unlicense | **Spec reference** for RoE/AB/SoD layout: `references/h3m*.txt` full format docs; parser + compiler | HotA only up to subrev ~3 (`format1` "typically 1 or 3"); no Factory/Bulwark; PHP not installed | SPEC-REFERENCE |
+| img2h3m (Rust) | github.com/sn-blg/img2h3m (pushed 2026-07; cloned to scratchpad `ext/`) | MIT | **Algorithm reference**: terrain tile-variant/transition code (`src/h3m/terrain_map/`) and obstacle placement (`src/h3m/obstacle_generator/`); header byte counts per HotA subrev 1/3/6/7/8/9 | Not a library: patches terrain+obstacles into an existing editor-made HotA map; partial parser; Rust not installed. MIT → may port logic with attribution | ALGORITHM-REFERENCE |
+| h3m-resize (JS) | github.com/phts/h3m-resize (pushed 2026-10) | none (all rights reserved) | — | 38-line offset-based parser; no license | REJECT |
+| homm3-parsers (npm) | 0.8.11, 2019-12 | MIT | — | Pre-dates Cove/Factory/Bulwark; no HotA mention | REJECT |
+| Others seen, not tested | H3M Sharp (C#), Makt (Swift, 2023), h3_go (Go, 2024), h3mextractor (Python; repo not reachable) | — | — | No evidence of HotA subrev ≥5 support | NOT-TESTED |
 | VCMI `hota` mod data | `My Games/vcmi/Mods/hota` 1.8.005 | VCMI mod (HotA Crew assets) | HotA id table (`mods/mapSupport/mod.json`), object configs, 79 extra HotA test maps | — | DATA-REFERENCE |
 
 Policy: prefer an open-source library. If it fails for our needs (e.g. no HotA 1.8

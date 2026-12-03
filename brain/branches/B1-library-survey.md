@@ -2,12 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Status | OPEN |
+| Status | MERGED |
 | Parent step | S2 |
 | Git branch | none (read-only survey; results land in `brain/TOOLS.md`) |
 | Started | 2026-12-02T22:08:36-07:00 |
 | Deadline | 2026-12-02T23:08:36-07:00 |
-| Worker | subagent (general-purpose), results relayed in the main thread |
+| Worker | main thread (subagent launch was refused by the permission classifier) |
 
 ## Question / goal
 
@@ -25,15 +25,19 @@ Which one should the codebase build on?
 
 | Time | Elapsed | Attempt | New information? |
 |---|---|---|---|
-| 22:08 | 0 | launch worker | — |
+| 22:08 | 0 | subagent launch refused | no |
+| 22:09 | ~1 min | web search + repo metadata | yes |
+| 22:11 | ~3 min | clone + read img2h3m, h3m-resize, h3m2json, homm3-parsers | yes |
 
 ## Attempts
 
+- H3 — survey and source reading — WORKED
+
 ## Exit
 
-- **Closed at:**  **Elapsed:**
-- **Result:**
-- **What was learned:**
-- **Why the route is dead (if unfruitful):**
+- **Closed at:** 2026-12-02T22:12  **Elapsed:** ~4 min (clock)
+- **Result:** MERGED
+- **What was learned:** no off-the-shelf HotA subrev-9 reader+writer exists; see TOOLS.md verdicts.
+- **Why the route is dead (if unfruitful):** n/a
 - **Code changes:** none (survey)
-- **Follow-up:**
+- **Follow-up:** S3/S4 implement our own reader/writer; S9 ports img2h3m terrain logic.

@@ -41,4 +41,4 @@
 
 | Route | Why it failed | Branch / entry |
 |---|---|---|
-| | | |
+| Use an off-the-shelf `.h3m` library for HotA subrev 9 | None supports read+write past HotA subrev ~3 (h3m2json) or they are partial/patch-only (img2h3m) or unlicensed (h3m-resize). Re-check only if a new HotA-1.8-capable library appears | B1 / H3 |

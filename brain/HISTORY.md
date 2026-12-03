@@ -50,3 +50,22 @@
   it ships and loads subrev 9). Checked later only if a load check fails.
 - **Pruned:** STATE requirement "confirm size list in the HotA editor" replaced by the
   verified list; PLAN S1 marked DONE.
+
+### H3 — BRANCH-CLOSED — B1 library survey (MERGED)
+- **When:** 2026-12-02T22:08–22:12 (clock); well inside the 60-minute box
+- **Step / branch:** S2 / B1
+- **Hypothesis / intent:** an existing open-source library can read and write HotA subrev-9
+  `.h3m` so we do not have to.
+- **Action:** web search (2 queries); GitHub/npm metadata for 7 candidates; shallow-cloned
+  img2h3m, h3m-resize, h3m2json into scratchpad `ext/` and read their HotA handling. Note: a background
+  subagent for this survey was refused by the permission classifier, so the survey ran in the
+  main thread.
+- **Check:** source reading (no candidate was runnable: PHP, Node, Rust are not installed, and
+  none claims subrev-9 read+write, so installing runtimes to test them was not worth it).
+- **Outcome:** WORKED (question answered; the answer is "no off-the-shelf library")
+- **Learned:** no library in any language reads **and** writes full HotA subrev-9 maps.
+  Best inputs: VCMI `MapFormatH3M.cpp` (all subrevs 0–10, read side), h3m2json docs (base
+  formats, Unlicense), img2h3m (MIT) terrain-transition and obstacle algorithms.
+  Decision per user policy: implement our own Python reader/writer (S3/S4) using these as
+  references; port img2h3m's terrain logic with attribution when we reach S9.
+- **Pruned:** B1 removed from STATE open branches; dead end recorded in KNOWLEDGE.
