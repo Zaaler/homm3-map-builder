@@ -41,6 +41,8 @@ FACTIONS = ["castle", "rampart", "tower", "inferno", "necropolis", "dungeon", "s
             "fortress", "conflux", "cove", "factory", "bulwark"]
 NATIVE = {"castle": 2, "rampart": 2, "tower": 3, "inferno": 7, "necropolis": 0, "dungeon": 6,
           "stronghold": 5, "fortress": 4, "conflux": 2, "cove": 4, "factory": 11, "bulwark": 3}
+# most players a size can hold with this layout (zones need room for towns + treasure)
+MAX_PLAYERS = {36: 3, 72: 5, 108: 6, 144: 8, 180: 8, 216: 8, 252: 8}
 SURFACE_TERRAINS = [0, 1, 2, 3, 4, 5, 7, 10, 11]          # no water/rock/subterranean
 UNDER_TERRAINS = [6, 6, 6, 0, 7, 5]                        # underground mostly subterranean
 
@@ -62,16 +64,17 @@ class GenError(Exception):
 # ======================================================================= settings
 class Settings:
     def __init__(self, size=72, players=2, underground=False, seed=1, profile=None, factions=None,
-                 name=None):
+                 name=None, water=None):
         if size not in SIZES:
             raise GenError(f"size must be one of {SIZES}")
-        if not 2 <= players <= 8:
-            raise GenError("players must be 2..8")
+        if not 2 <= players <= MAX_PLAYERS[size]:
+            raise GenError(f"players must be 2..{MAX_PLAYERS[size]} for size {size}")
         self.size, self.players, self.underground, self.seed = size, players, underground, seed
         self.profile = profile or {}
         self.factions = factions
         self.name = name or f"mapgen {size} {players}p s{seed}"
         self.levels = 2 if underground else 1
+        self.water = water          # None = take the profile's water share
 
 
 # ======================================================================= 1. zone graph
@@ -231,6 +234,7 @@ def assign_terrain(w: World, tm: TemplateMap, layout, town_faction, rng):
         else:
             ks = list(weights)
             zt[zn.id] = rng.choices(ks, [weights[k] for k in ks])[0]
+    w.zone_terrain = zt
     for z in range(w.levels):
         for y in range(w.S):
             for x in range(w.S):
@@ -262,6 +266,52 @@ def smooth_terrain(w: World, z):
                     changed += 1
         if not changed:
             break
+
+
+def add_lakes(w: World, tm: TemplateMap, layout, rng, share):
+    """Grow water blobs inside zones (not on walls, passages or near the zone hub) until
+    `share` of the land is water. Start zones get half the share."""
+    if share < 0.03:
+        return 0
+    made = 0
+    for zn in tm.zones:
+        z = layout[zn.id][0]
+        if z != 0:
+            continue
+        tiles = [p for p in w.zone_tiles[zn.id]]
+        want = len(tiles) * share * (0.5 if zn.kind == "human" else 1.0)
+        cx, cy = centroid(w, zn.id)
+        ok = lambda x, y: (w.inside(x, y) and w.zone[z][y][x] == zn.id and not w.border[z][y][x]
+                           and not w.reserved[z][y][x] and math.hypot(x - cx, y - cy) > 7
+                           and all(w.inside(x + dx, y + dy) and not w.border[z][y + dy][x + dx]
+                                   for dx, dy in TL.NB8))
+        got, tries = 0, 0
+        while got < want and tries < 40:
+            tries += 1
+            sx, sy, _ = rng.choice(tiles)
+            if not ok(sx, sy):
+                continue
+            blob = min(want - got, rng.randint(20, 90))
+            q, seen = [(sx, sy)], {(sx, sy)}
+            while q and blob > 0:
+                x, y = q.pop(rng.randrange(len(q)))
+                if w.terrain[z][y][x] != WATER:
+                    w.terrain[z][y][x] = WATER
+                    got += 1
+                    blob -= 1
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    n = (x + dx, y + dy)
+                    if n not in seen and ok(*n):
+                        seen.add(n)
+                        q.append(n)
+        made += got
+    smooth_terrain(w, 0)
+    # smoothing may have flooded a reserved corridor or wall: restore land there
+    for y in range(w.S):
+        for x in range(w.S):
+            if w.terrain[0][y][x] == WATER and (w.reserved[0][y][x] or w.border[0][y][x]):
+                w.terrain[0][y][x] = w.zone_terrain[w.zone[0][y][x]]
+    return made
 
 
 # ======================================================================= placement core
@@ -604,8 +654,8 @@ def populate(w: World, tm: TemplateMap, layout, factions, rng):
             place_town(w, zn.id, town_faction[zn.id], zn.owner - 1, z, rng)
             _, ent = w.towns[zn.id][0], w.towns[zn.id][1]
             around = (ent[0], ent[1])
-            place_mine(w, zn.id, WOOD, z, around, rng, 5, 9)
-            place_mine(w, zn.id, ORE, z, around, rng, 5, 9)
+            place_mine(w, zn.id, WOOD, z, around, rng, 5, 8)
+            place_mine(w, zn.id, ORE, z, around, rng, 5, 8)
             place_mine(w, zn.id, rng.choice([MERCURY, SULFUR, CRYSTAL, GEMS]), z, around, rng, 9, 14, guard=2500)
             strength = 0.5
         else:
@@ -639,22 +689,27 @@ def populate(w: World, tm: TemplateMap, layout, factions, rng):
 
 # ======================================================================= 6. underground gates
 def place_gates(w: World, tm: TemplateMap, layout, rng):
+    """One subterranean gate pair per underground connection. Prefer the same (x, y) on
+    both levels; otherwise the lower gate takes the nearest free spot in its zone (the
+    game links a gate to the nearest gate on the other level)."""
+    t = pick_template(GATE, 0)
     for con in tm.connections:
         if con.type != "underground":
             continue
         top, bottom = (con.a, con.b) if layout[con.a][0] == 0 else (con.b, con.a)
-        t = pick_template(GATE, 0)
-        ct = centroid(w, top)
+        cb = centroid(w, bottom)
+        tops = sorted(w.zone_tiles[top], key=lambda p: math.hypot(p[0] - cb[0], p[1] - cb[1]) + rng.random())
+        bottoms = w.zone_tiles[bottom]
         placed = False
-        for r in range(0, w.S):
-            cands = [(x, y) for (x, y, z) in w.zone_tiles[top] if abs(math.hypot(x - ct[0], y - ct[1]) - r) < 1]
-            rng.shuffle(cands)
-            for (x, y) in cands:
-                f0 = can_place(w, t, x, y, 0, top)
-                f1 = can_place(w, t, x, y, 1, bottom)
-                if f0 and f1:
+        for (x, y, _) in tops[:400]:
+            f0 = can_place(w, t, x, y, 0, top)
+            if not f0:
+                continue
+            for (bx, by, _) in sorted(bottoms, key=lambda p: math.hypot(p[0] - x, p[1] - y))[:400]:
+                f1 = can_place(w, t, bx, by, 1, bottom)
+                if f1:
                     i0 = put(w, GATE, 0, t, x, y, 0, simple_body(GATE, 0), f0)
-                    put(w, GATE, 0, t, x, y, 1, simple_body(GATE, 0), f1)
+                    put(w, GATE, 0, t, bx, by, 1, simple_body(GATE, 0), f1)
                     guard_object(w, i0, con.value, rng)
                     placed = True
                     break
@@ -719,6 +774,15 @@ def bfs_to_tree(w, z, src, tree):
     return None
 
 
+def remove_object(w: World, idx):
+    tid, sub, t, (ax, ay, z), body = w.objects[idx]
+    bl, vi = tmpl_tiles(t, ax, ay)
+    for (x, y) in bl + vi:
+        if w.inside(x, y) and w.occ[z][y][x] == idx:
+            w.occ[z][y][x] = -1
+    w.objects[idx] = None
+
+
 def connect_everything(w: World, rng):
     """Reserve a sparse path tree per level: hubs -> passages (roads), then every object's
     approach tile joins the nearest tile already on the tree. Returns #unreachable."""
@@ -757,6 +821,24 @@ def connect_everything(w: World, rng):
         # the opened corridor itself is walkable and part of the tree
         for (x, y) in (ta, tb):
             trees[z].add((x, y))
+    # roads from each town to the mines of its zone (equalises terrain movement costs)
+    for idx, (tid, sub, t, (ax, ay, z), body) in enumerate(w.objects):
+        if tid != MINE:
+            continue
+        _, visit = tmpl_tiles(t, ax, ay)
+        a = (visit[0][0], visit[0][1] + 1) if visit else None
+        if a is None or not w.inside(*a):
+            continue
+        zone = w.zone[z][a[1]][a[0]]
+        if zone not in w.towns:
+            continue
+        path = bfs_path(w, z, hubs[zone][:2], [a])
+        if path is None:
+            continue
+        for (x, y) in path:
+            w.reserved[z][y][x] = True
+            trees[z].add((x, y))
+            w.road[z][y][x] = 2
     # every visitable object's approach tile joins the tree (nearest objects first)
     jobs = []
     for idx, (tid, sub, t, (ax, ay, z), body) in enumerate(w.objects):
@@ -771,13 +853,14 @@ def connect_everything(w: World, rng):
         zone = w.zone[z][a[1]][a[0]]
         hub = hubs.get(zone)
         d = math.hypot(a[0] - hub[0], a[1] - hub[1]) if hub else 0
-        jobs.append((d, a, z))
-    for _, a, z in sorted(jobs):
+        jobs.append((d, a, z, idx))
+    for _, a, z, idx in sorted(jobs):
         if a in trees[z]:
             continue
         path = bfs_to_tree(w, z, a, trees[z])
         if path is None:
             unreachable += 1
+            remove_object(w, idx)            # cut off (e.g. by a lake): drop it
             continue
         for (x, y) in path:
             w.reserved[z][y][x] = True
@@ -982,7 +1065,8 @@ def build_map(w: World, st: Settings, town_faction, tm, rng):
     m["terrain"] = {"tiles": bytes(tiles)}
     # templates + objects (H3 editors list objects top-to-bottom; keep that order)
     tindex, templates, objects = {}, [], []
-    order = sorted(range(len(w.objects)), key=lambda i: (w.objects[i][3][2], w.objects[i][3][1], w.objects[i][3][0]))
+    order = sorted((i for i in range(len(w.objects)) if w.objects[i] is not None),
+                   key=lambda i: (w.objects[i][3][2], w.objects[i][3][1], w.objects[i][3][0]))
     for i in order:
         tid, sub, t, pos, body = w.objects[i]
         key = (t["def"].lower(), bytes(t["block"]), bytes(t["visit"]), t["id"], t["subid"])
@@ -1038,6 +1122,8 @@ def generate_once(st: Settings, seed):
     town_faction = {zn.id: factions[zn.owner - 1] for zn in tm.zones if zn.kind == "human"}
     assign_terrain(w, tm, layout, town_faction, rng)
     carve_passages(w, tm, layout, rng)
+    water = min(st.profile.get("water_share", 0.0), 0.35) if st.water is None else st.water
+    add_lakes(w, tm, layout, rng, water)
     if st.underground:
         place_gates(w, tm, layout, rng)          # before treasure fills the zones
     town_faction = populate(w, tm, layout, factions, rng)
@@ -1054,12 +1140,28 @@ def generate_once(st: Settings, seed):
     return m, pack, info
 
 
+def settings_from(profile, size=None, players=None, underground=None, seed=1, factions=None, water=None):
+    """CLI values win; otherwise the preference profile decides; otherwise defaults."""
+    if size is None:
+        size = int(profile.get("size", 72))
+        size = min(SIZES, key=lambda v: abs(v - size))
+    if players is None:
+        players = max(2, min(MAX_PLAYERS[size], int(profile.get("players", 2))))
+    if underground is None:
+        underground = profile.get("underground", 0.0) >= 0.5
+    if water is None and not profile:
+        water = 0.0
+    return Settings(size, players, underground, seed, profile, factions, water=water)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", required=True)
-    ap.add_argument("--size", type=int, default=72)
-    ap.add_argument("--players", type=int, default=2)
-    ap.add_argument("--underground", action="store_true")
+    ap.add_argument("--size", type=int, help="36..252 (default: from --from, else 72)")
+    ap.add_argument("--players", type=int, help="2..8 (default: from --from, else 2)")
+    ap.add_argument("--underground", action="store_true", default=None)
+    ap.add_argument("--no-underground", dest="underground", action="store_false")
+    ap.add_argument("--water", type=float, help="water share 0..0.35 (default: from --from, else 0)")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--from", dest="src", nargs="*", help="maps / folders / list files used as preference")
     ap.add_argument("--profile", help="precomputed profile JSON")
@@ -1072,9 +1174,10 @@ def main(argv=None):
     elif a.src:
         from .profile import build_profile, expand
         profile = build_profile(expand(a.src))
-    st = Settings(a.size, a.players, a.underground, a.seed, profile,
-                  a.factions.split(",") if a.factions else None)
+    st = settings_from(profile, a.size, a.players, a.underground, a.seed,
+                       a.factions.split(",") if a.factions else None, a.water)
     m, pack, info = generate(st)
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     write_map(m, a.out)
     if a.template_out:
         skel = Path(__file__).resolve().parents[2] / "reference" / "templates" / "Jebus Cross.h3t"

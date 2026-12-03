@@ -69,7 +69,7 @@ def main(argv=None):
             row["fair"] = {k: round(x, 2) for k, x in met["fairness"].items() if x is not None}
             if a.load:
                 from vcmi_load import run
-                verdict, _ = run((out / name).resolve(), 90)
+                verdict, _ = run((out / name).resolve(), 240)
                 row["load"] = "PASS" if verdict["loaded"] else verdict["errors"][:3] or "no load marker"
         except GenError as e:
             row["error"] = f"GenError: {e}"

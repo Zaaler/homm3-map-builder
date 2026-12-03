@@ -1,0 +1,6 @@
+../../reference/maps/[HotA] Terra Incognita.h3m
+../../reference/maps/Pirates of the Caribbean.h3m
+../../reference/maps/[HotA] Carpe Jugulum.h3m
+../../reference/maps/Thousand Islands (allies).h3m
+../../reference/maps/Thousand Islands.h3m
+../../reference/maps/[HotA] Claws.h3m

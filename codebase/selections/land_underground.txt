@@ -1,0 +1,6 @@
+../../reference/maps/The Dragon Shadow.h3m
+../../reference/maps/A Warm and Familiar Place.h3m
+../../reference/maps/Seek and Destroy.h3m
+../../reference/maps/Shadow Valleys.h3m
+../../reference/maps/Audaciousness.h3m
+../../reference/maps/[HotA] King of the Hill.h3m

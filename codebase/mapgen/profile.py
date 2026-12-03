@@ -109,7 +109,7 @@ def build_profile(files, per_map_out=None) -> dict:
     prof = {
         "sources": sorted(feats),
         "n_maps": len(F),
-        "size": Counter(str(f["size"]) for f in F).most_common(1)[0][0],
+        "size": statistics.median_low(f["size"] for f in F),     # median: no ties
         "size_weights": _weights(Counter(str(f["size"]) for f in F)),
         "players": int(statistics.median(f["players"] for f in F)) or 2,
         "terrain_mix": _weights(terrain),
