@@ -7,8 +7,8 @@
 | Feature | HotA custom map generator, guided by reference maps |
 | Slug | `hota-mapgen` |
 | Phase | `EXECUTE` (FORMULATE / PLAN / EXECUTE / REFORMULATE / VERIFY / FOLD-IN / ARCHIVED) |
-| Active step | S3 — `.h3m` reader for every format |
-| Last result | S2 DONE: no usable library; build own Python reader/writer from VCMI spec (H3) |
+| Active step | S5 — Validity and load-check harness |
+| Last result | S3+S4 DONE: `h3m` codec reads and writes 414/414 maps byte-exact (H4, H5) |
 | Last updated | 2026-12-02 |
 
 ## Goal
@@ -58,6 +58,7 @@ Extension (after primary passes):
 | Check | Command | Last result |
 |---|---|---|
 | Repo clean | `git status --short` | empty (H1) |
+| Codec corpus | `cd codebase; .venv/Scripts/python.exe -m h3m.check ../reference/maps` | 334/334 byte-exact (H5) |
 
 ## Open branches
 
@@ -85,7 +86,7 @@ Extension (after primary passes):
 
 | ID | Step | File(s) | What to check | Result |
 |---|---|---|---|---|
-| | | | | |
+| | M1 | S4 | a writer-made map (S5 will produce one) | Opens in `h3hota_maped.exe` without errors | pending |
 
 ## Blockers / open questions
 
@@ -93,5 +94,5 @@ Extension (after primary passes):
 
 ## Next action
 
-Start S3: Python `.h3m` reader in `codebase/h3m/`, following VCMI `MapFormatH3M.cpp`;
-target 334/334 references + 79 VCMI-mod HotA maps parsed to the last byte.
+Start S5: structural validator + VCMI headless load check (`VCMI_client.exe --testmap`).
+First confirm the headless flags actually load a map and exit.

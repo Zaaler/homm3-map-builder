@@ -63,14 +63,15 @@ an automatic done-test.
   newest HotA subrevision from S1? can it write?).
 
 ### S3 — `.h3m` reader for every format
-- **Status:** TODO
+- **Status:** DONE (evidence: H4, H5 — 414/414 incl. scripted maps)
 - **Depends on:** S1, S2
 - **Goal:** fully parse header, players, victory/loss, heroes, terrain tiles (both levels),
   object definitions, and all object instances.
 - **Done when:** 334/334 references parse **to the last byte**, including the newest HotA subrevision found in S1.
 
 ### S4 — `.h3m` writer (HotA 1.8 format)
-- **Status:** TODO
+- **Status:** DONE for byte-exact round-trip (H5; same codec writes). HotA load of a
+  writer-made map is queued as manual check M1 and also covered by S5's VCMI check.
 - **Depends on:** S3
 - **Goal:** write maps in the format the installed HotA 1.8.0 saves.
 - **Done when:** read→write→read is identical (and byte-identical) for all HotA references

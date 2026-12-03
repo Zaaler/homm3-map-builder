@@ -191,7 +191,8 @@ def hota_scripts(c, d):
     if not c.f.h(9):
         return
     if c.bool(d, "events_active"):
-        raise FormatError("HotA event scripts are not supported yet")
+        from .scripts import script_block
+        c.sub(d, "block", script_block)
 
 
 def allowed_content(c, d):
