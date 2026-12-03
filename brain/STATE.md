@@ -7,15 +7,15 @@
 | Feature | HotA custom map generator, guided by reference maps |
 | Slug | `hota-mapgen` |
 | Phase | `EXECUTE` (FORMULATE / PLAN / EXECUTE / REFORMULATE / VERIFY / FOLD-IN / ARCHIVED) |
-| Active step | S0 — Repo and environment setup |
-| Last result | Plan approved by user (2026-12-02) |
+| Active step | S1 — Establish the HotA 1.8 format coverage |
+| Last result | S0 DONE: first commit `f5822ad`, references byte-exact (H1) |
 | Last updated | 2026-12-02 |
 
 ## Goal
 
 Build a custom map generator for Heroes of Might and Magic III: Horn of the Abyss
 (installed version 1.8.0). Use the HoMM3 Complete maps (`GOG Galaxy/Games/HoMM 3 Complete/Maps/`)
-as references for map structure and usability. End state: the user selects one map or
+as references for map structure and usability (copied byte-exact into `reference/`). End state: the user selects one map or
 a collection of maps, and the generator uses them as preference input when generating.
 
 ## Requirements (agreed with user)
@@ -57,7 +57,7 @@ Extension (after primary passes):
 
 | Check | Command | Last result |
 |---|---|---|
-| | | |
+| Repo clean | `git status --short` | empty (H1) |
 
 ## Open branches
 
@@ -93,4 +93,5 @@ Extension (after primary passes):
 
 ## Next action
 
-Do S0: `.gitignore`, copy references into `reference/`, create venv, first commit.
+Do S1: scan the 75 HotA-format references and VCMI's `hota` mod data for the HotA 1.8
+subrevision, map sizes, and new faction/terrain ids. S2 (library survey) can run alongside.

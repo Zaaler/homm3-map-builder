@@ -8,7 +8,9 @@
 ## Codebase map
 
 - Game install: `GOG Galaxy/Games/HoMM 3 Complete/` (inside the repo).
-- Our tools: `codebase/` (registered in `brain/TOOLS.md`).
+- Our tools: `codebase/` (registered in `brain/TOOLS.md`); Python venv `codebase/.venv`.
+- References (byte-exact copies, use these, not the game folder): `reference/maps/` (334 `.h3m`), `reference/templates/`.
+- `.gitattributes` keeps `reference/**` byte-exact; never let git convert line endings there.
 
 ## Facts
 
@@ -16,7 +18,7 @@
 |---|---|---|
 | Installed HotA version is 1.8.0 | `HoMM 3 Complete/HotA_Setup.ini` `[Version] Main Version=1.8.0` | pre-H1 survey |
 | `Maps/` holds 334 `.h3m` reference maps | directory listing | pre-H1 survey |
-| `HotA_RMGTemplates/` holds 34 `.h3t` templates (some in subfolders `Duel/`, `Jebus Outcast/`) | directory listing | pre-H1 survey |
+| Templates: 32 `.h3t` + `Duel/RMG.txt` + `Jebus Outcast/RMG.txt`, copied to `reference/templates/`; 6 `.h3t` have mixed CRLF/LF line endings (LF inside quoted multi-line cells) | `find`, `git ls-files --eol` | H1 |
 | `.h3t` templates are **tab-separated text**, not binary. Row 1 = sections (Pack, Map, Zone, Connections); rows 2–3 = column headers; data rows follow | first lines of `HotA_RMGTemplates/1deaL.h3t` | pre-H1 survey |
 | `.h3t` columns include per-faction town flags for **Cove, Factory, Bulwark**, terrains incl. Highlands and Wasteland, and airship shipyard settings | header row 3 of `1deaL.h3t` | pre-H1 survey |
 | HotA ships its own editors: `h3hota_maped.exe` (maps), `h3hota_tmpled.exe` (templates), `h3hota_cmped.exe` (campaigns) | install listing | pre-H1 survey |
