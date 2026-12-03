@@ -32,7 +32,7 @@ from pathlib import Path
 from h3m import write_map, encode, decode
 from . import library as L
 from . import tiles as TL
-from .grid import footprint, WATER, ROCK, SUBTERRANEAN, TERRAIN_NAMES
+from .grid import footprint, WATER, ROCK, TERRAIN_NAMES
 from .strength import creatures
 from .template import Pack, TemplateMap, Zone, Connection, render as render_template
 
@@ -81,7 +81,8 @@ class Settings:
 def zone_graph(st: Settings, rng):
     """Return (TemplateMap, layout) where layout maps zone id -> (level, cx, cy, weight)."""
     S, P = st.size, st.players
-    tm = TemplateMap(st.name, 1, 49)
+    code = (S // 36) ** 2 * st.levels          # template size code: S=1, M=4 ... G=49, x2 underground
+    tm = TemplateMap(st.name, code, code)
     layout = {}
     rot = rng.random() * 2 * math.pi
     c = S / 2
@@ -474,7 +475,7 @@ def monster_choices():
     return _mon_cache
 
 
-def place_guard(w, tile, z, value, rng, zone=None, allow_border=True):
+def place_guard(w, tile, z, value, rng):
     """Put a monster stack worth ~value on tile (which must be free)."""
     x, y = tile
     if not w.inside(x, y) or w.occ[z][y][x] != -1:
@@ -783,7 +784,7 @@ def remove_object(w: World, idx):
     w.objects[idx] = None
 
 
-def connect_everything(w: World, rng):
+def connect_everything(w: World):
     """Reserve a sparse path tree per level: hubs -> passages (roads), then every object's
     approach tile joins the nearest tile already on the tree. Returns #unreachable."""
     hubs = {}
@@ -913,7 +914,7 @@ def place_obstacles(w: World, rng, target_share):
                 # choose an anchor so that one of the blocked tiles lands on (x, y)
                 for (bx, by) in rng.sample(bl, len(bl)):
                     ax, ay = x - bx, y - by
-                    if obstacle_fits(w, t, ax, ay, z, allow_border=True):
+                    if obstacle_fits(w, t, ax, ay, z):
                         put_obstacle(w, t, ax, ay, z)
                         done = True
                         break
@@ -936,7 +937,7 @@ def place_obstacles(w: World, rng, target_share):
             t = rng.choices([o[0] for o in obs], [o[1] for o in obs])[0]
             bl, _ = tmpl_tiles(t, 0, 0)
             bx, by = rng.choice(bl)
-            if obstacle_fits(w, t, x - bx, y - by, z, allow_border=True):
+            if obstacle_fits(w, t, x - bx, y - by, z):
                 put_obstacle(w, t, x - bx, y - by, z)
     # anything still open in a wall becomes rock (impassable) so guards cannot be bypassed
     holes = 0
@@ -952,7 +953,7 @@ def _obstacle_share(w, z, land):
     return w.obstacle_tiles.get(z, 0) / max(land, 1)
 
 
-def obstacle_fits(w, t, ax, ay, z, allow_border):
+def obstacle_fits(w, t, ax, ay, z):
     bl, vi = tmpl_tiles(t, ax, ay)
     for (x, y) in bl:
         if not w.inside(x, y) or w.occ[z][y][x] != -1 or w.reserved[z][y][x]:
@@ -982,7 +983,7 @@ def plug_holes(w: World):
                     for t, _, n in sorted(obstacles_for(w.terrain[z][y][x]), key=lambda o: o[2]):
                         bl, _ = tmpl_tiles(t, 0, 0)
                         for (bx, by) in bl:
-                            if obstacle_fits(w, t, x - bx, y - by, z, True):
+                            if obstacle_fits(w, t, x - bx, y - by, z):
                                 put_obstacle(w, t, x - bx, y - by, z)
                                 done = True
                                 break
@@ -1127,7 +1128,7 @@ def generate_once(st: Settings, seed):
     if st.underground:
         place_gates(w, tm, layout, rng)          # before treasure fills the zones
     town_faction = populate(w, tm, layout, factions, rng)
-    unreachable = connect_everything(w, rng)
+    unreachable = connect_everything(w)
     share = st.profile.get("obstacle_share", 0.55)
     place_obstacles(w, rng, min(max(share, 0.35), 0.62))
     left = plug_holes(w)
@@ -1174,9 +1175,17 @@ def main(argv=None):
     elif a.src:
         from .profile import build_profile, expand
         profile = build_profile(expand(a.src))
-    st = settings_from(profile, a.size, a.players, a.underground, a.seed,
-                       a.factions.split(",") if a.factions else None, a.water)
-    m, pack, info = generate(st)
+    try:
+        st = settings_from(profile, a.size, a.players, a.underground, a.seed,
+                           a.factions.split(",") if a.factions else None, a.water)
+    except GenError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    try:
+        m, pack, info = generate(st)
+    except GenError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     write_map(m, a.out)
     if a.template_out:

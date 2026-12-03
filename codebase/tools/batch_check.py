@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from h3m import read_map  # noqa: E402
-from mapgen.generate import Settings, generate, write_map, GenError  # noqa: E402
+from mapgen.generate import settings_from, generate, write_map, GenError  # noqa: E402
 from mapgen.validate import validate  # noqa: E402
 from mapgen.metrics import measure, check  # noqa: E402
 
@@ -35,9 +35,9 @@ def seeds(spec):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", default="1-20")
-    ap.add_argument("--size", type=int, default=72)
-    ap.add_argument("--players", type=int, default=2)
-    ap.add_argument("--underground", action="store_true")
+    ap.add_argument("--size", type=int)
+    ap.add_argument("--players", type=int)
+    ap.add_argument("--underground", action="store_true", default=None)
     ap.add_argument("--factions")
     ap.add_argument("--from", dest="src", nargs="*")
     ap.add_argument("--load", action="store_true")
@@ -52,11 +52,12 @@ def main(argv=None):
     rows, ok_all = [], True
     for s in seeds(a.seeds):
         t0 = time.time()
-        name = f"g{a.size}_{a.players}p{'_u' if a.underground else ''}_s{s}.h3m"
-        row = {"seed": s, "map": name}
+        row = {"seed": s}
         try:
-            st = Settings(a.size, a.players, a.underground, s, profile,
-                          a.factions.split(",") if a.factions else None)
+            st = settings_from(profile, a.size, a.players, a.underground, s,
+                               a.factions.split(",") if a.factions else None)
+            name = f"g{st.size}_{st.players}p{'_u' if st.underground else ''}{'_from' if a.src else ''}_s{s}.h3m"
+            row["map"] = name
             m, pack, info = generate(st)
             write_map(m, out / name)
             row.update(info)

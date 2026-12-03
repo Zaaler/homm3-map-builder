@@ -11,7 +11,6 @@ The GUI window appears briefly; nothing in the game or VCMI install is modified.
 """
 import argparse
 import json
-import os
 import re
 import subprocess
 import sys

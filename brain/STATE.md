@@ -7,8 +7,8 @@
 | Feature | HotA custom map generator, guided by reference maps |
 | Slug | `hota-mapgen` |
 | Phase | `EXECUTE` (FORMULATE / PLAN / EXECUTE / REFORMULATE / VERIFY / FOLD-IN / ARCHIVED) |
-| Active step | S10 — All sizes, underground, HotA factions/terrains |
-| Last result | S9 DONE: generator MVP, 20/20 seeds pass validate + balance + VCMI load (H10) |
+| Active step | S12 — Verify |
+| Last result | S10+S11 DONE: 16/16 size×underground matrix passes all gates; preferences move output toward selections (H11, H12) |
 | Last updated | 2026-12-02 |
 
 ## Goal
@@ -92,6 +92,7 @@ Extension (after primary passes):
 | ID | Step | File(s) | What to check | Result |
 |---|---|---|---|---|
 | M3 | S9 | `output/s9/final/g72_2p_s1.h3m`, `_s6`, `_s17` (regenerate: `tools/batch_check.py --seeds 1-20 --out-dir ../output/s9/final`) | Open in HotA 1.8, start a game, walk around a few days: no crash, start hero exists, towns/mines/guards look normal | pending |
+| M4 | S10 | `samples/*.h3m` (committed; one per size class S/M/L/XL, HotA towns, underground, two `--from` maps) | Each opens in HotA 1.8 and a game starts | pending |
 | M2 | S7 | `output/s7/gen_2p.h3t` (regenerate per H8) | Opens in `h3hota_tmpled.exe`; HotA random-map screen can generate from it | pending |
 | M1 | S4 | `output/s5/writer_roundtrip.h3m` (not committed; regenerate per H6) | Opens in `h3hota_maped.exe` without errors (VCMI editor already loads it) | pending |
 
@@ -101,4 +102,4 @@ Extension (after primary passes):
 
 ## Next action
 
-S10: run the size × underground × faction matrix with `tools/batch_check.py --load`; fix failures (G 8p d_ore fairness seen).
+S12: run `output/s12_verify.sh` (untuned seeds 9001+, all sizes, --from selections) then fold-in.

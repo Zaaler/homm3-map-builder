@@ -12,7 +12,6 @@ Stored in mapgen/data/library.json (bytes as {"$b": hex}).
 """
 import argparse
 import copy
-import io
 import json
 import sys
 import zipfile

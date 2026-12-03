@@ -24,6 +24,8 @@
 | `mapgen.generate` | `codebase/mapgen/generate.py` | The generator (zone graph → .h3m HotA sub 9), generate-and-test against validate + metrics | Making maps | `--out --size --players --underground --seed --from --factions --template-out` | WORKING | H10 |
 | `batch_check` | `codebase/tools/batch_check.py` | Generate seed ranges and run validate + metrics (+ `--load` VCMI) with summary.json | Acceptance runs for S9-S12 | seeds/size/players/... → table, exit 0 iff all pass | WORKING | H10 |
 | `minimap` | `codebase/tools/minimap.py` | PNG minimap (terrain, obstacles, towns/mines/monsters/objects, roads) | Eyeballing layouts; docs | map → PNG | WORKING | H10 |
+| `mapgen` CLI | `codebase/mapgen/__main__.py` | `python -m mapgen generate|profile|validate|metrics|template` front door | What a user runs | subcommand + its args | WORKING | H12 |
+| `preference_check` | `codebase/tools/preference_check.py` | Generates from two selections + a no-preference baseline; reports feature distances | Proving preference input moves output (S11/S12) | 2 selections → table + report.json; exit 0 iff both move toward | WORKING | H12: sea 1.25 vs 2.59/1.76, land 0.82 vs 2.51/2.38 |
 | `h3m.check` | `codebase/h3m/check.py` | Parse + zero-trailer + byte-exact round-trip check over folders and zip files; per-format pass/fail table | After any change to the codec; to validate any map file | paths / `--zip` → report, exit 0 iff all pass | WORKING | H4 |
 
 Status: `WORKING` · `PARTIAL` (state the gap) · `BROKEN` · `DEPRECATED` (name the replacement).

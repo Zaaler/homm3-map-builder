@@ -131,7 +131,7 @@ an automatic done-test.
   3 load in HotA manually.
 
 ### S10 — All sizes, underground, HotA factions and terrains
-- **Status:** IN PROGRESS
+- **Status:** DONE (evidence: H11; 16/16 matrix; manual one-per-size check = M3/M4)
 - **Depends on:** S9
 - **Goal:** every HotA size (list from S1); with/without underground; Cove, Factory, Bulwark
   towns and heroes; Highlands and Wasteland; water maps; airships if applicable.
@@ -139,7 +139,7 @@ an automatic done-test.
   VCMI headless, and S6 thresholds; one map per size loads in HotA manually.
 
 ### S11 — Preference input and CLI
-- **Status:** TODO
+- **Status:** DONE (evidence: H12)
 - **Depends on:** S8, S10
 - **Goal:** `mapgen generate --from <map|folder|list> [--size] [--players] [--underground]
   [--seed] [--out]` uses the profile to choose zone graph, terrain, factions, densities.

@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 from h3m import read_map
-from .grid import (build_grid, connectivity, object_type, visit_tiles, ROCK, WATER,
+from .grid import (build_grid, object_type, visit_tiles, ROCK, WATER,
                    TOWN_IDS, MINE_ID, ABANDONED_MINE_ID, MONSTER_IDS,
                    TWO_WAY_MONOLITH, ONE_WAY_ENTRANCE, ONE_WAY_EXIT, SUBTERRANEAN_GATE, WHIRLPOOL)
 from .strength import guard_value, treasure_value

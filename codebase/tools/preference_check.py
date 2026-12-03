@@ -13,8 +13,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from h3m import read_map, write_map  # noqa: E402
-from mapgen.profile import build_profile, expand, map_features  # noqa: E402
+from h3m import write_map  # noqa: E402
+from mapgen.profile import build_profile, expand  # noqa: E402
 from mapgen.generate import generate, settings_from  # noqa: E402
 
 

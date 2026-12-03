@@ -4,8 +4,8 @@ The field order follows VCMI's loader (lib/mapping/MapFormatH3M.cpp, commit b55c
 used as a specification reference. Every byte is kept so that read->write is
 byte-identical. Section functions take (c, d) where c is a Codec (c.f = Features).
 """
-from .codec import Codec, FormatError
-from .features import features_for, HOTA
+from .codec import FormatError
+
 from . import objects as O
 
 PLAYERS = 8

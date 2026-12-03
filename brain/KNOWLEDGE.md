@@ -36,6 +36,8 @@
 | Reference density (80 sampled refs): unblocked share of land p10..p90 0.22–0.43 (median 0.30); non-monster visitable objects 4.9–15 per 100 land tiles (median 9.2); obstacle objects 17–45 per 100 | measured in H10 | H10 |
 | Native terrains: castle/rampart/conflux grass, tower/bulwark snow, inferno lava, necropolis dirt, dungeon subterranean, stronghold rough, fortress/cove swamp, factory wasteland | VCMI faction configs + hota mod faction json | H10 |
 | `player_info.generate_hero=1` + main town makes the game create the starting hero (no hero object needed); VCMI warns "block hiring of defeated heroes / ban combined artifacts not implemented" on every HotA map (benign) | generated maps load | H10 |
+| Generator capacity: players per size S 3, M 5, L 6, XL+ 8 (zones need room for town + mines + treasure); lakes ≤ 0.35 of land | H11/H12 sweeps | H12 |
+| Movement-cost fairness needs roads to start mines (native terrains differ: swamp 175, snow/sand/wasteland 150, rough/highlands 125, others 100) | G 8p fairness fix | H11 |
 | Header `main_town_pos` = town entrance = town anchor − (2,0,0) | 210/210 player main towns in 60 refs | H6 |
 | Object footprint: mask byte i, bit j → tile anchor − (7−j, 5−i); block bit 0 = blocked, visit bit 1 = visitable | VCMI `lib/mapObjects/ObjectTemplate.cpp:113-140` | H6 |
 | VCMI editor logs "Making object rects" after a map is fully loaded; benign errors on valid maps: empty animation, empty localization, `faction.core.random.name` | `VCMI_Editor_log.txt` on 12 refs | H6 |

@@ -230,3 +230,46 @@
 - **Outcome:** WORKED (manual HotA check queued as M3)
 - **Learned:** data-driven sprites/objects avoid porting img2h3m; reserving full shortest
   paths starves obstacle placement — a tree is enough for reachability.
+
+### H11 — ATTEMPT — S10 all sizes, underground, HotA factions
+- **When:** 2026-12-02 23:20–23:55 (clock)
+- **Step / branch:** S10 / main
+- **Action:** generation sweep over sizes/players/underground, then the matrix script
+  `output/s10_matrix.sh` (7 sizes × surface/underground, Cove/Factory/Bulwark forced in
+  half the configs, `batch_check --load`).
+- **Check / fixes (in order):**
+  ```
+  S 36: "guard progression inverted: far 0" -> all guards are "near" on S; skip check when no far guards
+  M underground: "no room for a subterranean gate" -> place gates before treasure;
+                 later also allow the lower gate at the nearest free tile (not same x,y)
+  H/XH/G 6-8p: "zones 7 and 13 are not adjacent" -> ring geometry per player count
+                 (treasure ring 0.30S, centre weight 1.1 for P>4) + drop a connection if the
+                 zone graph stays connected without it
+  G 8p: fairness d_ore 3.34 -> native terrains have different move costs (swamp 175 vs
+                 grass 100); added town->mine roads (RMG practice) -> d_ore 1.48, first attempt
+  matrix: S..H surface+underground and XH surface: every config PASS validate+balance+load
+  ```
+- **Final matrix (seed 101, `output/s10_matrix.log`):** 16/16 configs PASS validate + balance +
+  VCMI load: 36-2p, 72-2p, 72-4p, 108-4p, 144-4p, 180-6p, 216-8p, 252-8p, each surface and
+  underground; Cove/Factory/Bulwark forced in 8 configs (S, M-4p, XL, XH).
+- **Outcome:** WORKED
+- **Learned:** balance must account for movement cost, not tile distance; roads fix it.
+
+### H12 — ATTEMPT — S11 preference input and CLI
+- **When:** 2026-12-02 23:35–23:55 (clock)
+- **Step / branch:** S11 / main
+- **Action:** `mapgen/__main__.py` (generate/profile/validate/metrics/template),
+  `settings_from()` (CLI > profile > defaults for size/players/underground/water),
+  lakes (`add_lakes`, profile water share, ≤ 0.35), unreachable objects dropped,
+  `tools/preference_check.py`, `codebase/selections/{sea,land_underground}.txt`.
+- **Check:**
+  ```
+  sea (6 maps, water .60-.68) vs land (6 maps, no water, underground, snow/lava/rough):
+  first run: land profile chose size 36 (tied mode) with 6 players -> gate placement failed
+     -> profile size = median; per-size player cap (S 3, M 5, L 6, XL+ 8)
+  selection A (sea):  distance own 1.25 | other selection's maps 2.59 | no-pref baseline 1.76
+  selection B (land): distance own 0.82 | other 2.51 | baseline 2.38   -> both MOVE TOWARD
+  ```
+- **Outcome:** WORKED
+- **Learned:** water share is the hardest preference to match (lakes capped at 0.35 to
+  keep land routes; sea maps would need boats/shipyards — future work).

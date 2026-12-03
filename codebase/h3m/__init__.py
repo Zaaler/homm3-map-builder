@@ -11,7 +11,7 @@ import gzip
 from pathlib import Path
 
 from .codec import Codec, FormatError
-from .features import features_for, HOTA, FORMAT_NAMES, MAP_SIZES
+from .features import features_for, HOTA, MAP_SIZES
 from .format import h3m_body
 
 __all__ = ["read_map", "write_map", "decode", "encode", "FormatError", "MAP_SIZES"]

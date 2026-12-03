@@ -8,7 +8,6 @@ Exit code 0 only if every map passes.
 """
 import argparse
 import collections
-import io
 import sys
 import zipfile
 from pathlib import Path
