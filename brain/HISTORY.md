@@ -96,3 +96,22 @@
   exactly 124 zero bytes. Scripted maps: `[HotA] Ice Assault`, `[HotA] Invasion` (the only
   Bulwark-town examples), `Crapcore_bt_teams`, `[HotA] Valiant Beast Hunting (Allied)`.
 - **Pruned:** nothing stale.
+
+### H5 — BRANCH-CLOSED — B2 HotA event scripts (MERGED)
+- **When:** 2026-12-02T22:18–22:20 (clock)
+- **Step / branch:** S3 / B2 (`brain/hota-mapgen/B2-hota-scripts`)
+- **Hypothesis / intent:** the HotA script block (VCMI `HotaScriptConverter.cpp`) has a fully
+  determinable byte layout (no length prefixes needed), so it can be described in the same
+  bidirectional codec.
+- **Action:** `codebase/h3m/scripts.py` — event lists, actions (29 kinds), conditions (23),
+  expressions (18), fixed 13-byte message images, variables, event maps; hooked into
+  `format.hota_scripts`.
+- **Check:** `cd codebase; .venv/Scripts/python.exe -m h3m.check ../reference/maps --zip <officialMaps> --zip <famousMaps>`
+  ```
+  AB 56/56  RoE 51/51  SoD 152/152  HotA1 5/5  HotA3 7/7  HotA5 1/1  HotA6 2/2
+  HotA7 2/2  HotA8 2/2  HotA9 136/136   TOTAL pass 414/414; trailer lengths {124: 414}
+  ```
+- **Outcome:** WORKED (first run, all 7 scripted maps byte-exact)
+- **Learned:** script grammar as in `scripts.py`; question action reads a fixed 2 images unless
+  mode is 0/3; resource expression uses a u8 player.
+- **Pruned:** TOOLS `h3m` status PARTIAL → WORKING; STATE open branch B2 removed.
