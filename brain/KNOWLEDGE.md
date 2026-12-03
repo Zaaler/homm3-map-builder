@@ -29,6 +29,9 @@
 | Map sizes: S 36, M 72, L 108, XL 144, H 180, XH 216, G 252 | `scratchpad/ext/vcmi` (sparse clone of github.com/vcmi/vcmi @ b55cc47, 2026-12-02) `lib/mapping/CMapHeader.h:220-227` | H2 |
 | HotA ids: factions Cove 9, Factory 10, Bulwark 11; terrains Highlands 10, Wasteland 11; HotA creatures from 150; HotA objects e.g. type 144 subtypes 0–12, 145 … (full table) | `My Games/vcmi/Mods/hota/mods/mapSupport/mod.json` → `settings.mapFormat.hornOfTheAbyss` | H2 |
 | Town object defs in HotA refs: Cove `avccovf0.def` (22 maps), Factory `avcfacf0.def` (8), Bulwark `avcbulf0.def` (2: `[HotA] Ice Assault`, `[HotA] Invasion`) | regex over gunzipped HotA refs | H2 |
+| Header `main_town_pos` = town entrance = town anchor − (2,0,0) | 210/210 player main towns in 60 refs | H6 |
+| Object footprint: mask byte i, bit j → tile anchor − (7−j, 5−i); block bit 0 = blocked, visit bit 1 = visitable | VCMI `lib/mapObjects/ObjectTemplate.cpp:113-140` | H6 |
+| VCMI editor logs "Making object rects" after a map is fully loaded; benign errors on valid maps: empty animation, empty localization, `faction.core.random.name` | `VCMI_Editor_log.txt` on 12 refs | H6 |
 | VCMI `hota` mod bundles 79 more HotA maps in `Mods/hota/mods/maps/Mods/{officialMaps,famousMaps}/content.zip` (extra test corpus) | zip scan | H2 |
 | `GOG Galaxy/` in the repo is a real 3.2 GB copy (not a link); `Maps/` is ~19 MB | `Get-Item`, size sum | pre-H1 survey |
 | VCMI 1.7.5 installed at `C:\Program Files\VCMI`; user data at `OneDrive\Documents\My Games\vcmi` | `VCMI_Client_log.txt` | pre-H1 survey |
@@ -41,4 +44,5 @@
 
 | Route | Why it failed | Branch / entry |
 |---|---|---|
+| `VCMI_client --testmap Maps/<name> --headless --onlyAI` for automated load checks | Crashes in runNetwork (null read) on valid reference maps | B3 / H6 |
 | Use an off-the-shelf `.h3m` library for HotA subrev 9 | None supports read+write past HotA subrev ~3 (h3m2json) or they are partial/patch-only (img2h3m) or unlicensed (h3m-resize). Re-check only if a new HotA-1.8-capable library appears | B1 / H3 |

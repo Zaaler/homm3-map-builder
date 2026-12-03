@@ -78,7 +78,7 @@ an automatic done-test.
   of the newest subrevision; a writer-made map passes S5 checks and loads in HotA.
 
 ### S5 — Validity and load-check harness
-- **Status:** TODO
+- **Status:** DONE (evidence: H6; branch B3)
 - **Depends on:** S3
 - **Parts:**
   - Structural validator: legal size/levels/players, object ids valid for HotA 1.8,

@@ -7,8 +7,8 @@
 | Feature | HotA custom map generator, guided by reference maps |
 | Slug | `hota-mapgen` |
 | Phase | `EXECUTE` (FORMULATE / PLAN / EXECUTE / REFORMULATE / VERIFY / FOLD-IN / ARCHIVED) |
-| Active step | S5 — Validity and load-check harness |
-| Last result | S3+S4 DONE: `h3m` codec reads and writes 414/414 maps byte-exact (H4, H5) |
+| Active step | S6 — Playability and balance metrics |
+| Last result | S5 DONE: editor load check + validator V1–V7 (315/334 refs; rest by design) (H6) |
 | Last updated | 2026-12-02 |
 
 ## Goal
@@ -58,6 +58,8 @@ Extension (after primary passes):
 | Check | Command | Last result |
 |---|---|---|
 | Repo clean | `git status --short` | empty (H1) |
+| Validator | `cd codebase; .venv/Scripts/python.exe -m mapgen.validate <maps> --generated` | refs 315/334 (H6) |
+| Engine load | `cd codebase; .venv/Scripts/python.exe tools/vcmi_load.py <maps>` | refs 12/12 (H6) |
 | Codec corpus | `cd codebase; .venv/Scripts/python.exe -m h3m.check ../reference/maps` | 334/334 byte-exact (H5) |
 
 ## Open branches
@@ -86,7 +88,7 @@ Extension (after primary passes):
 
 | ID | Step | File(s) | What to check | Result |
 |---|---|---|---|---|
-| | M1 | S4 | a writer-made map (S5 will produce one) | Opens in `h3hota_maped.exe` without errors | pending |
+| | M1 | S4 | `output/s5/writer_roundtrip.h3m` (not committed; regenerate per H6) | Opens in `h3hota_maped.exe` without errors (VCMI editor already loads it) | pending |
 
 ## Blockers / open questions
 
@@ -94,5 +96,4 @@ Extension (after primary passes):
 
 ## Next action
 
-Start S5: structural validator + VCMI headless load check (`VCMI_client.exe --testmap`).
-First confirm the headless flags actually load a map and exit.
+Start S6: playability/balance metrics in `codebase/mapgen/metrics.py`, calibrated on refs.

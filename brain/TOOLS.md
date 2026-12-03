@@ -10,6 +10,9 @@
 | Tool | Path | What it does | Use it when | Inputs → outputs | Status | Verified by |
 |---|---|---|---|---|---|---|
 | `h3m` package | `codebase/h3m/` | Read/write `.h3m` (RoE/AB/SoD/HotA 0–10) via one bidirectional layout description; `read_map(path)→dict`, `write_map(dict, path)`, `decode(bytes)`, `encode(dict)` | Any time a map must be read, inspected, modified, or written | `.h3m` ⇄ nested dict (strings kept as latin-1; `codec.text()` for display) | WORKING (incl. HotA event scripts, `scripts.py`) | H5: 414/414 maps byte-exact (334 refs + 80 VCMI HotA maps, subrevs 1–9) |
+| `vcmi_load` | `codebase/tools/vcmi_load.py` | Opens a map in `VCMI_mapeditor.exe`, waits for "Making object rects" in the editor log, closes it; JSON verdict | Automated "loads in an engine" check for any generated map (~8 s/map, GUI flashes) | `.h3m` paths → JSON, exit 0 iff all loaded with no non-benign errors | WORKING | H6: 12/12 refs, 2/2 broken rejected |
+| `mapgen.grid` | `codebase/mapgen/grid.py` | Terrain/footprint/passability grid, region labelling, connectivity via teleports/gates/water | Any spatial analysis of a map (validator, metrics, generator self-check) | map dict → `Grid` | WORKING | H6 |
+| `mapgen.validate` | `codebase/mapgen/validate.py` | Structural checks V1–V7 (format, size, terrain, object bounds, players/main towns, visit tiles, reachability) | Gate every generated map (`--generated` also requires HotA sub 9) | paths → report, exit 0 iff no FAIL | WORKING | H6: 315/334 refs (rest are by-design scenario maps) |
 | `h3m.check` | `codebase/h3m/check.py` | Parse + zero-trailer + byte-exact round-trip check over folders and zip files; per-format pass/fail table | After any change to the codec; to validate any map file | paths / `--zip` → report, exit 0 iff all pass | WORKING | H4 |
 
 Status: `WORKING` · `PARTIAL` (state the gap) · `BROKEN` · `DEPRECATED` (name the replacement).

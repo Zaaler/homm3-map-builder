@@ -115,3 +115,30 @@
 - **Learned:** script grammar as in `scripts.py`; question action reads a fixed 2 images unless
   mode is 0/3; resource expression uses a u8 player.
 - **Pruned:** TOOLS `h3m` status PARTIAL → WORKING; STATE open branch B2 removed.
+
+### H6 — ATTEMPT — S5 load-check harness (B3) and structural validator
+- **When:** 2026-12-02T22:24–22:35 (clock)
+- **Step / branch:** S5 / B3 (load check), main (validator)
+- **Hypothesis / intent:** VCMI can load maps unattended; a grid model of terrain + object
+  footprints gives a structural validator that accepts hand-made maps and catches broken ones.
+- **Action:** (B3) tried `VCMI_client --testmap --headless` → crash; built
+  `codebase/tools/vcmi_load.py` driving `VCMI_mapeditor.exe` and reading
+  `My Games/vcmi/logs/VCMI_Editor_log.txt` (marker "Making object rects"; 3 benign error kinds
+  whitelisted). Built `codebase/mapgen/grid.py` (terrain, footprints, passability, regions,
+  teleport/water connectivity) and `codebase/mapgen/validate.py` (V1–V7).
+- **Check:**
+  ```
+  vcmi_load: 12/12 random+HotA refs load (marker seen; only benign errors);
+             broken_truncated.h3m → not loaded; broken_badtemplate.h3m → not loaded;
+             writer_roundtrip.h3m (renamed via our encoder) → loaded
+  validate run 1: 75/334 OK — V5 failed 250: header main-town pos ≠ town anchor
+  measured: header pos = town anchor − (2,0,0) in 210/210 cases → fixed
+  validate run 2: 315/334 OK; V1–V4 334/334; V5 330 (4 single-player scenarios);
+                  V6 2 WARN; V7 319 (15 story maps split by design / script teleports)
+  ```
+- **Outcome:** WORKED
+- **Learned:** header `main_town_pos` is the town entrance = anchor − 2 in x. VCMI client test
+  mode crashes; the editor works as an automated loader (GUI window flashes ~8 s per map).
+- **Pruned:** PLAN S5 done-criterion "validator passes all references" restated as above
+  (story maps legitimately split players); M1 manual check is now partly covered by the
+  automated editor load of `output/s5/writer_roundtrip.h3m`.
