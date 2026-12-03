@@ -168,3 +168,20 @@
 - **Learned:** hand-made maps are far less symmetric than RMG maps; a generator gate should
   sit at the reference median, not the tail. Gold resource amounts are stored /100.
 - **Pruned:** PLAN S6 "AI playtest" left as optional signal (no headless VCMI client, B3).
+
+### H8 — ATTEMPT — S7 `.h3t` codec and zone-graph model
+- **When:** 2026-12-02 (clock, late evening)
+- **Step / branch:** S7 / main
+- **Hypothesis / intent:** HotA templates are tab-separated text with 3 header rows; a cell
+  codec gives exact bytes and a column-index model gives zones/connections.
+- **Action:** `codebase/mapgen/template.py` (read_cells/write_cells, parse → Pack/TemplateMap/
+  Zone/Connection, render with a reference file's headers).
+- **Check:**
+  ```
+  run 1: bytes 34/34, model 30/34 — "Maximum Size" cell holds "x" in 4 packs -> raw cells win
+  run 2: still 30/34 — 1deaL/Duel descriptions are quoted multi-line cells -> csv-quoted reader/writer
+  run 3: 34/34 bytes exact and model parse(render(parse(f))) == parse(f)
+  generated 2-player pack written to output/s7/gen_2p.h3t and re-parsed: zones/connections equal
+  ```
+- **Outcome:** WORKED (manual editor/RMG check queued as M2)
+- **Learned:** template packs hold many maps (Default Random Map: 56); quoted cells can span lines.

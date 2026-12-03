@@ -17,6 +17,7 @@
 | `build_creature_table` | `codebase/tools/build_creature_table.py` | Rebuilds `mapgen/data/creatures.json` (id → name, AI value, level, faction) | Only if game/mod data changes | game Data dir, VCMI src, hota mods dir | WORKING | H7 |
 | `mapgen.strength` | `codebase/mapgen/strength.py` | Guard value (AI value × count) and treasure value estimates | Metrics; generator guard/treasure budgets | object → number | WORKING | H7 |
 | `mapgen.metrics` | `codebase/mapgen/metrics.py` | Per-player distances to mines/towns/enemies, fairness ratios, densities, guard progression; `--check` applies calibrated thresholds | Gate every generated map for balance; profile features | paths → table/JSON, exit 1 on violations | WORKING | H7: 334 refs in 76 s |
+| `mapgen.template` | `codebase/mapgen/template.py` | `.h3t` / `RMG.txt` cell codec (byte-exact) + Pack/TemplateMap/Zone/Connection model, `render` writes packs | Read reference templates as zone graphs; write a generated template | bytes ↔ model; CLI `--roundtrip`, `--show` | WORKING | H8: 34/34 |
 | `h3m.check` | `codebase/h3m/check.py` | Parse + zero-trailer + byte-exact round-trip check over folders and zip files; per-format pass/fail table | After any change to the codec; to validate any map file | paths / `--zip` → report, exit 0 iff all pass | WORKING | H4 |
 
 Status: `WORKING` · `PARTIAL` (state the gap) · `BROKEN` · `DEPRECATED` (name the replacement).

@@ -7,8 +7,8 @@
 | Feature | HotA custom map generator, guided by reference maps |
 | Slug | `hota-mapgen` |
 | Phase | `EXECUTE` (FORMULATE / PLAN / EXECUTE / REFORMULATE / VERIFY / FOLD-IN / ARCHIVED) |
-| Active step | S7 — `.h3t` read/write and zone graph |
-| Last result | S6 DONE: balance metrics + thresholds calibrated on 330 refs (H7) |
+| Active step | S8 — Reference analysis → preference profile |
+| Last result | S7 DONE: `.h3t` codec + zone-graph model, 34/34 round-trip (H8) |
 | Last updated | 2026-12-02 |
 
 ## Goal
@@ -60,6 +60,7 @@ Extension (after primary passes):
 | Repo clean | `git status --short` | empty (H1) |
 | Validator | `cd codebase; .venv/Scripts/python.exe -m mapgen.validate <maps> --generated` | refs 315/334 (H6) |
 | Balance | `cd codebase; .venv/Scripts/python.exe -m mapgen.metrics <maps> --check` | 23/334 refs meet the strict gate (H7) |
+| Templates | `cd codebase; .venv/Scripts/python.exe -m mapgen.template ../reference/templates` | 34/34 (H8) |
 | Engine load | `cd codebase; .venv/Scripts/python.exe tools/vcmi_load.py <maps>` | refs 12/12 (H6) |
 | Codec corpus | `cd codebase; .venv/Scripts/python.exe -m h3m.check ../reference/maps` | 334/334 byte-exact (H5) |
 
@@ -89,7 +90,8 @@ Extension (after primary passes):
 
 | ID | Step | File(s) | What to check | Result |
 |---|---|---|---|---|
-| | M1 | S4 | `output/s5/writer_roundtrip.h3m` (not committed; regenerate per H6) | Opens in `h3hota_maped.exe` without errors (VCMI editor already loads it) | pending |
+| | M2 | S7 | `output/s7/gen_2p.h3t` (regenerate per H8) | Opens in `h3hota_tmpled.exe`; HotA random-map screen can generate from it | pending |
+| M1 | S4 | `output/s5/writer_roundtrip.h3m` (not committed; regenerate per H6) | Opens in `h3hota_maped.exe` without errors (VCMI editor already loads it) | pending |
 
 ## Blockers / open questions
 
@@ -97,4 +99,4 @@ Extension (after primary passes):
 
 ## Next action
 
-Start S7: `.h3t` parser/writer (`codebase/mapgen/template.py`), round-trip 34 templates.
+Start S8: `codebase/mapgen/profile.py` — per-map features → profile JSON for a map/folder/list.

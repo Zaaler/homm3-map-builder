@@ -108,7 +108,7 @@ an automatic done-test.
 - **Done when:** metrics run on all references; 3 maps hand-checked; thresholds written down.
 
 ### S7 — Template stage: `.h3t` read/write and zone graph
-- **Status:** TODO
+- **Status:** DONE (evidence: H8; manual M2 pending)
 - **Depends on:** S0
 - **Goal:** parse all 34 `.h3t` into a zone-graph model and write them back.
 - **Done when:** 34/34 round-trip with identical cell values; a generated `.h3t` opens in

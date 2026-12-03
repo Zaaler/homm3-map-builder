@@ -32,6 +32,7 @@
 | Balance thresholds (generator gate): fairness max/min ≤ ref median (wood 2.7, ore 2.6, gold 2.5, town 1.8, mines-near 2.5); per-player wood ≤26 tiles, ore ≤28.5, other town ≤64 (ref p90); objects/100 passable tiles 27–55; guards/100 0.8–3.2; guard far/near median ≥ 1 | `mapgen.metrics` on 330 refs | H7 |
 | HotA h3m creature ids 150–199 (cannon 150, Cove 151–166, neutrals 167–170, Factory 171–185, Bulwark 186–199) | `hota/mods/mapSupport/mod.json` settings.mapFormat | H7 |
 | Gold amounts of resource objects are stored /100 in the file | VCMI map loader; ref values | H7 |
+| `.h3t` layout: latin-1, tabs, 3 header rows; column groups Pack 0-14, Map 15-27, Zone 28-126, Connections 127-139; a filled Map/Name cell starts a new map; quoted cells may contain newlines; Map size cells use (size/36)² (S=1 … G=49) and may be "x" | 34 reference templates | H8 |
 | Header `main_town_pos` = town entrance = town anchor − (2,0,0) | 210/210 player main towns in 60 refs | H6 |
 | Object footprint: mask byte i, bit j → tile anchor − (7−j, 5−i); block bit 0 = blocked, visit bit 1 = visitable | VCMI `lib/mapObjects/ObjectTemplate.cpp:113-140` | H6 |
 | VCMI editor logs "Making object rects" after a map is fully loaded; benign errors on valid maps: empty animation, empty localization, `faction.core.random.name` | `VCMI_Editor_log.txt` on 12 refs | H6 |
