@@ -1192,6 +1192,10 @@ def main(argv=None):
         skel = Path(__file__).resolve().parents[2] / "reference" / "templates" / "Jebus Cross.h3t"
         Path(a.template_out).write_bytes(render_template(pack, skel.read_bytes()))
     print(json.dumps({"out": a.out, **info}))
+    if info.get("violations"):
+        print("warning: no variant of this seed met every balance threshold; the map is valid but "
+              "check: " + "; ".join(map(str, info["violations"])) + " (try another --seed)", file=sys.stderr)
+        return 3
     return 0
 
 
