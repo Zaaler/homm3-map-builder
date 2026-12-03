@@ -28,7 +28,7 @@ an automatic done-test.
 ## Steps
 
 ### S0 — Repo and environment setup
-- **Status:** TODO
+- **Status:** DONE (evidence: H1)
 - **Goal:** working repo and Python environment.
 - **Files:** `.gitignore`, `codebase/.venv`, `codebase/requirements.txt`, `reference/`
 - **Work:** ignore the 3.2 GB `GOG Galaxy/` copy, `.venv`, and `output/`; copy the 334 maps
