@@ -119,7 +119,7 @@ references, it is learned, not hand-tuned.
 - **Done when:** `design_gap` puts obstacle clustering inside p10–p90, while open share stays in band.
 
 ### S6 — Object mix and placement learned from references
-- **Status:** IN-PROGRESS
+- **Status:** DONE (evidence: H9)
 - **Goal:**
   - Category mix learned per map size and treasure level: creature dwellings, creature
     banks, utility buildings, Seer Huts / quest guards, border guards with keymaster tents,
@@ -136,7 +136,7 @@ references, it is learned, not hand-tuned.
   - and balance `--check --teams` still passes.
 
 ### S7 — Scenario layer
-- **Status:** TODO
+- **Status:** DONE (evidence: H10)
 - **Goal:**
   - Map name and description, plus an intro event (addressed to the team when `--allies` is used).
   - Victory and loss conditions drawn from the reference distribution: defeat all enemies
@@ -151,7 +151,7 @@ references, it is learned, not hand-tuned.
   - and the map loads in VCMI showing name, description and conditions (log check).
 
 ### S8 — Verify
-- **Status:** TODO
+- **Status:** IN-PROGRESS
 - **Goal:** run every success criterion in `STATE.md` on the 12-map matrix with untuned
   seeds. Produce sample maps with minimaps (free-for-all and allied 2 vs AI splits) so the user can judge
   them (M5 depends on their quality).

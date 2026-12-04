@@ -42,7 +42,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from h3m import decode, load_bytes  # noqa: E402
-from mapgen.grid import build_grid, object_type, WATER, ROCK, MONSTER_IDS  # noqa: E402
+from mapgen.grid import build_grid, object_type, WATER, ROCK  # noqa: E402
 from mapgen.profile import expand  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -50,32 +50,8 @@ REF_DIR = ROOT / "reference" / "maps"
 CACHE = Path(__file__).resolve().parents[1] / "mapgen" / "data" / "design_ref.json"
 ZIP_SUFFIX = Path("My Games/vcmi/Mods/hota/mods/maps/Mods")
 
-# ---- object categories (HoMM3 + HotA object ids) -------------------------------------------
-PICKUP = {5, 6, 12, 29, 59, 65, 66, 67, 68, 69, 76, 79, 81, 82, 86, 93, 101, 145}
-MINE = {53, 220, 42}
-DWELLING = {17, 18, 19, 20, 216, 217, 218}
-BANK = {16, 24, 25, 63, 84, 85}
-TOWN = {77, 98}
-QUEST = {9, 10, 62, 83, 212, 215}
-TRANSPORT = {8, 43, 44, 45, 87, 103, 111}
-UTILITY = {2, 4, 7, 11, 13, 14, 15, 22, 23, 27, 28, 30, 31, 32, 33, 35, 37, 38, 39, 41, 47, 48,
-           49, 51, 52, 55, 56, 57, 58, 60, 61, 64, 78, 80, 88, 89, 90, 91, 92, 94, 95, 96, 97,
-           99, 100, 102, 104, 105, 106, 107, 108, 109, 110, 112, 113, 142, 144, 146, 213, 219, 221}
-IGNORE = {26, 34, 36, 70, 214, 21, 46} | set(range(222, 232))    # events, heroes, grail, special ground
-CATS = [("pickup", PICKUP), ("mine", MINE), ("dwelling", DWELLING), ("bank", BANK), ("town", TOWN),
-        ("quest", QUEST), ("transport", TRANSPORT), ("utility", UTILITY)]
-MONSTERS = set(MONSTER_IDS)
-
-
-def category(tid):
-    if tid in MONSTERS:
-        return "monster"
-    if tid in IGNORE:
-        return None
-    for name, ids in CATS:
-        if tid in ids:
-            return name
-    return "obstacle"            # 114..161, 177, 199, 204..211, 143 and other decor
+# ---- object categories: shared with the generator (mapgen/objmix.py) ------------------------
+from mapgen.objmix import CATS, category  # noqa: E402
 
 
 GATED = ["road_share", "road_frag", "road_main", "road_link", "road_ends", "river_share", "road_dist_med", "obst_cluster",

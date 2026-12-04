@@ -6,9 +6,9 @@
 |---|---|
 | Feature | Scenario-style map design, with an optional allied setup (refinement of the `hota-mapgen` generator) |
 | Slug | `scenario-design` |
-| Phase | `EXECUTE` (plan approved 2026-12-04) |
-| Active step | S6 — object mix and placement |
-| Last result | H8: S5 done. Obstacle clustering and open share in band on all maps; balance fixes (start roads, gold) |
+| Phase | `VERIFY` |
+| Active step | S8 — verify on untuned seeds |
+| Last result | H9/H10: S6+S7 done. Dev matrix: 10/11 maps within the design gate, classifier 0.566, 11/11 balance |
 | Last updated | 2026-12-04 |
 
 ## Goal
@@ -76,7 +76,7 @@ Gate thresholds were chosen by the agent, as the user delegated it on 2026-12-04
 
 | Check | Command | Last result |
 |---|---|---|
-| Design gap | `python tools/design_gap.py <maps> --check --classify` | samples: 0/6 pass (7–16 out, limit 4); classifier 0.871 (H4) |
+| Design gap | `python tools/design_gap.py <maps> --check --classify` | dev matrix s6b: 10/11 pass; classifier 0.566 (H9) |
 | Structure | `python -m mapgen.validate <maps> --generated` | 6/6 samples OK (hota-mapgen) |
 | Balance | `python -m mapgen.metrics <maps> --check` | 6/6 OK (hota-mapgen) |
 | Engine load | `python tools/vcmi_load.py <maps>` | 6/6 (hota-mapgen) |
@@ -102,9 +102,7 @@ Gate thresholds were chosen by the agent, as the user delegated it on 2026-12-04
 
 ## Next action
 
-S6: object mix learned from the references.
-- Targets (median shares): pickup 0.56, utility 0.22, dwelling 0.035, bank 0.028,
-  transport 0.02, quest 0.012.
-- Use per-type weights from the references.
-- Bodies: shrine spell 255 (random); witch hut skills `bfefff1f` (editor default); banks
-  guards_preset -1.
+S8 verify.
+- Run `bash output/run_matrix.sh output/s8 101 202`: 12 configs × 2 untuned seeds.
+- Then run `vcmi_load` on all of them, the codec round-trip, and the must-not-break checks.
+- Produce samples with minimaps for the user (M5).

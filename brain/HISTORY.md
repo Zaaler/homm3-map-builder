@@ -337,3 +337,89 @@
   - M 8p allied still needs about 5 variants to pass; a candidate for S8 attention.
 - **Pruned:** S5 DONE; STATE next = S6.
 
+
+### H9 — ATTEMPT — S6 object mix learned from references
+- **When:** 2026-12-04
+- **Step / branch:** S6 / main
+- **Hypothesis / intent:**
+  - A new `mapgen/objmix.py` holds the categories (shared with design_gap) and per-type
+    counts over 334 refs: dwelling 20,992, bank 19,963, utility 80,544, transport 11,058,
+    quest 12,357.
+  - Per zone, the visitable budget is land × 9.2/100 (ref median visitable density), split by
+    the ref median shares: utility 0.22, dwelling 0.035, bank 0.028. Pickups are capped at 0.56.
+  - Dwellings and banks go only in non-start zones (their levels are unknown, so start zones stay fair).
+  - Two-way monolith pairs link treasure zones (transport ~0.02).
+  - Expect mix_* to come into band and the classifier to fall towards ≤ 0.75.
+- **Action:**
+  - `mapgen/objmix.py` (categories, NOT_GENERATED, build/choices); `data/object_mix.json`.
+  - `design_gap` now imports the categories from it.
+  - `generate.py`:
+    - per-zone visitable budget split by MIX_SHARE (utility 0.22, then **0.20**; dwelling and
+      bank × 1.6, in non-start zones only);
+    - pickup cap; `mix_body` (shrine spell 255, witch hut mask `bfefff1f`, bank guards_preset -1);
+    - `place_monoliths`;
+    - the old fixed UTILITY list removed.
+  - Bugs fixed on the way:
+    - `remove_object` leaves `None` in `w.objects`, which crashed the `connect_everything`
+      loops (now skipped);
+    - **`generate()` raised the last variant's GenError and discarded earlier valid variants**
+      (a pre-existing bug). It now keeps the variant with the fewest violations.
+- **Check:** `bash output/run_matrix.sh output/s6b 1` (12 configs, seed 1; log `output/s6b.log`)
+  ```
+  first try (3 maps): L6ug 3 out, S2 3 out, M4 1 out  (before S6: 5-9 out)
+  matrix: generated 11/12 (S 3p ug: "no room for a town in zone 4" -> the generate() bug above;
+          after the fix it delivers a valid map with a balance warning)
+  validate --generated 11/11; metrics --check 11/11 OK; allied --teams 3/3 OK
+  design_gap: 10/11 maps <= 4 out-of-band (limit = median reference map)
+  out of band per map: 1-4 (one map 5); remaining: mix_transport 6, mix_town 5, road_ends 3,
+          mix_quest 3, mix_mine 3, terr_window 3, mix_pickup/dwelling/bank 1 each
+  classifier (balanced LOO 5-NN, 11 vs 11 refs x20): 0.566   (baseline 0.871; gate <= 0.75)
+  S 3p underground seeds 1-4: 2 deliver with balance warnings (progression / d_gold); S 2p ug fine
+  ```
+- **Outcome:** WORKED (the representativeness gates pass on the dev matrix)
+- **Learned:**
+  - The object mix was the main thing giving our maps away: the classifier fell from 0.87 to 0.57.
+  - S with 3 players and underground is the tightest configuration and warns on about half
+    the seeds (the CLI exits 3). Known limitation.
+- **Pruned:** S6 DONE.
+
+
+
+### H10 — ATTEMPT — S7 scenario layer
+- **When:** 2026-12-04
+- **Step / branch:** S7 / main
+- **Hypothesis / intent:** reference distributions (design_gap cache, 349 maps):
+  - victory: default 225, capture town 36, artifact 14, defeat hero 14, defeat monster 14,
+    grail 13, ...;
+  - loss: default 297, time limit 28, lose hero 19, lose town 5;
+  - events: median 2 (18% none);
+  - rumors: 79% none;
+  - description length: p10/p50/p90 = 108/218/295 characters.
+
+  A new `mapgen/scenario.py` fills in:
+  - a name and a 3–4 sentence story from phrase lists seeded by the map's towns, terrain,
+    sea, underground and teams;
+  - victory 12% "capture the central castle", 6% "defeat the centre's strongest guard",
+    otherwise default (standard victory always allowed);
+  - loss 8% time limit;
+  - an intro event for the humans;
+  - an "AI bonus" event in allied games (a pattern seen in references, e.g. Carpe Jugulum);
+  - rumors on 30% of maps.
+- **Action:**
+  - `mapgen/scenario.py` (`apply`, `map_name`, `central_targets`, `_event`).
+  - `generate_once` calls it after `build_map`; the description ends with `[mapgen seed N]`;
+    `info["scenario"]` reports the choices.
+- **Check:** `output/s7` (8 maps, M 2:3,3 allied, seeds 1-8)
+  ```
+  names: "The Sundered Tides", "The Emerald Coast", "Alliance of the Drowned Archipelago", ...
+  victory: -1 x6, 7 (defeat guard, pos 42,41,0) x1, 6 (capture castle, pos 36,36,0) x1; loss: time 280 days x1
+  events: Intro + AI bonus on all; rumors on 2/8; description 211-293 chars (refs p10-p90 108-295)
+  validate --generated 8/8; h3m.check round-trip 8/8 HotA9; vcmi_load a_1, a_2 (victory 7 + time limit),
+    a_5 (victory 6): loaded, errors []
+  balance warnings on 2/8 (M with 8 players)
+  ```
+- **Outcome:** WORKED
+- **Learned:** VCMI accepts capture-town and defeat-monster victories at our object positions,
+  plus timed events built from scratch with the subrev-9 event fields.
+- **Pruned:** S7 DONE; next S8 verify on untuned seeds.
+

@@ -34,6 +34,8 @@ from . import library as L
 from . import tiles as TL
 from .grid import footprint, WATER, ROCK, TERRAIN_NAMES
 from . import geography as GEO
+from . import objmix as OM
+from . import scenario as SC
 from .strength import creatures
 from .template import Pack, TemplateMap, Zone, Connection, render as render_template
 
@@ -49,6 +51,10 @@ MAX_PLAYERS_S_UNDERGROUND = 3
 # S3 geography defaults = reference medians (design_gap, H6)
 DEFAULT_WATER, MAX_WATER, DEFAULT_UG_ROCK, RIVER_SHARE = 0.22, 0.45, 0.55, 0.02
 ROAD_NET_ZONES = 3              # zones per regional road net (H7)
+# S6 object mix: reference medians (design_gap over 349 maps; visitable density from H10 of hota-mapgen)
+VISITABLE_PER_TILE = 0.092
+MIX_SHARE = {"pickup": 0.56, "utility": 0.20, "dwelling": 0.035, "bank": 0.028}
+TWO_WAY = 45
 SURFACE_TERRAINS = [0, 1, 2, 3, 4, 5, 7, 10, 11]          # no water/rock/subterranean
 UNDER_TERRAINS = [6, 6, 6, 0, 7, 5]                        # underground mostly subterranean
 
@@ -57,11 +63,6 @@ RESOURCE, CHEST, CAMPFIRE = 79, 101, 12
 ART_TREASURE, ART_MINOR, ART_MAJOR, ART_RELIC = 66, 67, 68, 69
 WOOD, MERCURY, ORE, SULFUR, CRYSTAL, GEMS, GOLD = range(7)
 MINE_VALUE = {WOOD: 1500, ORE: 1500, MERCURY: 3500, SULFUR: 3500, CRYSTAL: 3500, GEMS: 3500, GOLD: 7000}
-# utility objects worth having in every zone (id, subid): windmill, water wheel, mystic garden,
-# shrines, wells, learning stones, ...
-UTILITY = [(112, 0), (109, 0), (55, 0), (88, 0), (89, 0), (49, 0), (100, 0), (61, 0), (11, 0),
-           (23, 0), (107, 0), (41, 0), (32, 0), (102, 0), (58, 0), (13, 0), (47, 0), (14, 0)]
-
 
 class GenError(Exception):
     pass
@@ -718,23 +719,78 @@ def populate(w: World, tm: TemplateMap, layout, factions, rng):
                 for _ in range(n):
                     place_mine(w, zn.id, res, z, c, rng, rmin, rmax, guard=MINE_VALUE[res] * 1.2)
             strength = 1.3 if zn.monsters == "avg" else 2.0
-        # utilities
+        # object mix learned from the references (S6): visitable budget split by category
         area = len(w.zone_tiles[zn.id])
-        for tid, sub in rng.sample(UTILITY, min(len(UTILITY), max(2, area // 250))):
-            if L.templates_for(tid, sub):
-                place_near(w, tid, sub, simple_body(tid, sub), z, zn.id,
-                           (rng.uniform(0, w.S), rng.uniform(0, w.S)), rng)
+        land = sum(1 for (x, y, _) in w.zone_tiles[zn.id] if w.terrain[z][y][x] not in (WATER, ROCK))
+        budget_n = land * VISITABLE_PER_TILE
+        ter = w.zone_terrain.get(zn.id)
+        wants = [("utility", MIX_SHARE["utility"])]
+        if zn.kind != "human":                      # dwelling / bank levels vary: keep starts fair
+            wants += [("dwelling", MIX_SHARE["dwelling"] * 1.6), ("bank", MIX_SHARE["bank"] * 1.6)]
+        for cat, share in wants:
+            opts = OM.choices(cat)
+            if not opts:
+                continue
+            n = int(budget_n * share + rng.random())
+            for _ in range(n):
+                (tid, sub) = rng.choices([o[0] for o in opts], [o[1] for o in opts])[0]
+                t = pick_template(tid, sub, ter, rng)
+                pos = rng.choice(w.zone_tiles[zn.id])
+                place_near(w, tid, sub, mix_body(tid, sub), z, zn.id, pos[:2], rng, 0, 10, tmpl=t)
+        pickup_cap = int(budget_n * MIX_SHARE["pickup"]) + 1
         # treasure
         lo = min(t[0] for t in zn.treasure) if zn.treasure else 500
         hi = max(t[1] for t in zn.treasure) if zn.treasure else 5000
         budget = area * tpp * 0.5
-        for tid, sub, v in treasure_items(rng, budget, lo, hi):
+        for k, (tid, sub, v) in enumerate(treasure_items(rng, budget, lo, hi)):
+            if k >= pickup_cap:
+                break
             pos = rng.choice(w.zone_tiles[zn.id])
             idx = place_near(w, tid, sub, simple_body(tid, sub), z, zn.id, pos[:2], rng, 0, 6)
             # guard the valuable piles only (RMG-like: cheap piles are free pickings)
             if idx is not None and v >= 2000 * (1.5 if zn.kind == "human" else 1.0):
                 guard_object(w, idx, max(1500, v * strength), rng)
+    place_monoliths(w, tm, layout, rng)
     return town_faction
+
+
+def mix_body(tid, sub):
+    """Body for a type drawn from the learned mix, with the editor's 'random' defaults."""
+    b = simple_body(tid, sub)
+    if tid in (88, 89, 90):
+        b["spell"] = 255                       # shrine: random spell of its level
+    if tid == 113 and "skills" in b:
+        b["skills"] = bytes.fromhex("bfefff1f")[:len(b["skills"])]   # witch hut: editor default
+    if "guards_preset" in b:
+        b["guards_preset"] = -1                # creature bank: random guards
+    return b
+
+
+def place_monoliths(w, tm, layout, rng):
+    """Two-way monolith pairs between treasure zones of the same level (transport ~2%; H9)."""
+    subs = [s for (tid, s), _ in OM.choices("transport") if tid == TWO_WAY]
+    if not subs:
+        return 0
+    rng.shuffle(subs)
+    made = 0
+    for z in range(w.levels):
+        zs = [zn.id for zn in tm.zones if zn.kind != "human" and layout[zn.id][0] == z]
+        pairs = max(0, len(zs) // 3)
+        for _ in range(pairs):
+            if len(zs) < 2 or not subs:
+                break
+            a, b = rng.sample(zs, 2)
+            sub = subs.pop()
+            t = pick_template(TWO_WAY, sub)
+            ia = place_near(w, TWO_WAY, sub, simple_body(TWO_WAY, sub), z, a, centroid(w, a), rng, 4, 14, tmpl=t)
+            if ia is None:
+                continue
+            ib = place_near(w, TWO_WAY, sub, simple_body(TWO_WAY, sub), z, b, centroid(w, b), rng, 4, 14, tmpl=t)
+            if ib is None:
+                remove_object(w, ia)
+                continue
+            made += 1
+    return made
 
 
 # ======================================================================= 6. underground gates
@@ -943,7 +999,10 @@ def connect_everything(w: World):
             trees[z].add((x, y))
             w.road[z][y][x] = rtype[w.zone[z][y][x]]
     # roads from each town to the mines of its zone (equalises terrain movement costs)
-    for idx, (tid, sub, t, (ax, ay, z), body) in enumerate(w.objects):
+    for idx, o in enumerate(w.objects):
+        if o is None:
+            continue
+        tid, sub, t, (ax, ay, z), body = o
         if tid != MINE:
             continue
         _, visit = tmpl_tiles(t, ax, ay)
@@ -966,7 +1025,10 @@ def connect_everything(w: World):
                 w.road[z][y][x] = rtype[zone]
     # every visitable object's approach tile joins the tree (nearest objects first)
     jobs = []
-    for idx, (tid, sub, t, (ax, ay, z), body) in enumerate(w.objects):
+    for idx, o in enumerate(w.objects):
+        if o is None:
+            continue
+        tid, sub, t, (ax, ay, z), body = o
         if tid == MONSTER:
             continue
         _, visit = tmpl_tiles(t, ax, ay)
@@ -1280,24 +1342,26 @@ def generate(st: Settings, attempts: int = 8):
     """Generate-and-test: build variants of the seed until one passes validate + metrics."""
     from .validate import validate
     from .metrics import measure, check
-    last = None
+    best, err = None, None
     for k in range(attempts):
         try:
             m, pack, info = generate_once(st, st.seed * 1000 + k)
         except GenError as e:
-            last = e
+            err = e
             continue
         m2 = decode(encode(m))
         v = validate(m2, generated=True)
         bad = check(measure(m2)) if v["ok"] else v["fail"]
         info["attempt"] = k + 1
         info["violations"] = bad
-        last = (m, pack, info)
         if not bad:
             return m, pack, info
-    if isinstance(last, GenError) or last is None:
-        raise last or GenError("generation failed")
-    return last
+        # keep the variant with the fewest violations (a later GenError must not discard it; H9)
+        if v["ok"] and (best is None or len(bad) < len(best[2]["violations"])):
+            best = (m, pack, info)
+    if best is None:
+        raise err or GenError("generation failed")
+    return best
 
 
 def generate_once(st: Settings, seed):
@@ -1330,9 +1394,12 @@ def generate_once(st: Settings, seed):
     for (x, y, z) in left:              # last resort: impassable rock
         w.terrain[z][y][x] = ROCK
     m = build_map(w, st, town_faction, tm, rng)
+    scen = SC.apply(m, w, st, tm, random.Random(seed * 13 + 5))      # S7: name, story, conditions
+    m["header"]["description"] = (m["header"]["description"] + f" [mapgen seed {st.seed}]")[:1000]
     pack = Pack(st.name, "Zone graph of a mapgen map", maps=[tm])
     info = {"factions": factions, "zones": len(tm.zones), "connections": len(tm.connections),
-            "objects": len(m["objects"]), "unreachable": unreachable, "rock_plugs": len(left)}
+            "objects": len(m["objects"]), "unreachable": unreachable, "rock_plugs": len(left),
+            "scenario": scen}
     return m, pack, info
 
 
