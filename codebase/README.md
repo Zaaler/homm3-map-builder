@@ -112,6 +112,7 @@ python -m mapgen template <file.h3t> --show                          # read HotA
 python tools\batch_check.py --seeds 1-20 --size 72 --players 2 --load  # acceptance run
 python tools\minimap.py <map.h3m> [--level 1]                        # PNG minimap
 python toolsender_map.py <map.h3m> [--level 1] [--half]             # full-detail PNG with the game sprites (needs Pillow)
+python tools\render_map.py <map.h3m> [--level 1] [--half]             # full-detail PNG with the game sprites (needs Pillow)
 bash tools/run_matrix.sh <outdir> <seeds...>                         # 12-config acceptance matrix (all gates)
 python tools\preference_check.py selections\sea.txt selections\land_underground.txt
 python -m h3m.check <maps>                                           # codec byte-exact round trip
