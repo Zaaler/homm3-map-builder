@@ -1,1 +1,4 @@
-# Runtime dependencies (stdlib only so far)
+# Runtime dependencies: the generator and codec use the standard library only.
+# Optional, for tools/render_map.py:
+# pillow
+# numpy

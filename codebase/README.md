@@ -7,7 +7,8 @@ terrains (Highlands, Wasteland), sea, rivers and allied team setups. You can ste
 one map, a folder or a list, and the generator copies their size, player count, underground
 use, terrain mix, water share, town factions, obstacle density and treasure level.
 
-Pure Python 3.12 standard library. No packages to install, except Pillow for `tools/render_map.py`.
+Pure Python 3.12 standard library. No packages to install, except Pillow and numpy for
+`tools/render_map.py` (`pip install pillow numpy`).
 
 ## Quick start
 
@@ -88,20 +89,34 @@ and keeps the first one that passes:
 
 `python tools\design_gap.py <maps> --check --classify` compares a map with the reference maps
 of the same size and underground setting (334 maps in `../reference/maps` plus the HotA
-official and famous maps, 349 in all) on 24 features: roads, rivers, obstacle clustering,
-open ground, guards, terrain patches, water, underground rock and the object mix.
+official and famous maps, 349 in all) on 31 features: roads, rivers, obstacle clustering,
+open ground, guards, terrain patches, water, underground rock, the object mix, and seven
+**realism** features taken from what the sprite renders showed:
+
+| Feature | Measures |
+|---|---|
+| `obst_native` | share of obstacle tiles whose sprite belongs to the terrain under it |
+| `obst_big` | share of obstacle tiles in big sprites (8+ blocked tiles: mountains, forests) |
+| `obst_variety` | distinct sprites per obstacle in 8x8 windows |
+| `obst_range` | typical size of connected obstacle masses (ranges vs. confetti) |
+| `coast_straight` | land/water edges in straight runs of 6+ tiles |
+| `road_straight`, `river_straight` | road / river tiles in straight runs of 8+ / 6+ tiles |
 
 * `--check`: a map passes if no more of its features fall outside the reference 10th-90th
-  percentile than for the median reference map (4).
+  percentile than for the median reference map (5).
 * `--classify`: a nearest-neighbour classifier tries to tell our maps from reference maps.
   0.5 means it cannot; the gate is 0.75 or less.
 
-On 24 maps from seeds never used in tuning: 22/24 pass `--check`, classifier 0.69 (the old
-generator scored 0.87 and passed 0/6).
+On 24 maps from seeds never used in tuning (505, 606): 22/24 pass `--check`, classifier 0.65
+(the first generator scored 0.87 and passed 0/6). Each realism feature is inside the reference
+band on at least 21 of 24 maps. Known limitations: S maps with 3 players and underground miss
+the balance check (guard progression) on about half the seeds, and M maps with 8 players miss
+it more often than larger maps; coasts still step in small 2x2 blocks, and large bays follow
+zone borders.
 
 ## Samples
 
-`../samples/` holds six maps with minimaps (`.L0.png` surface, `.L1.png` underground):
+`../samples/` holds six maps with minimaps (`.L0.png` surface, `.L1.png` underground) and
 S 2 players, M 4 players, M 2 players with underground (and its `.h3t` template), and three
 allied maps: L 2 vs 6, L 2 vs six single AIs, XL 2 vs AI teams of 3, 2 and 1 (underground).
 
@@ -115,8 +130,8 @@ python tools\design_gap.py <maps> [--check] [--classify]            # how hand-m
 python -m mapgen template <file.h3t> --show                          # read HotA templates
 python tools\batch_check.py --seeds 1-20 --size 72 --players 2 --load  # acceptance run
 python tools\minimap.py <map.h3m> [--level 1]                        # PNG minimap
-python toolsender_map.py <map.h3m> [--level 1] [--half]             # full-detail PNG with the game sprites (needs Pillow)
-python tools\render_map.py <map.h3m> [--level 1] [--half]             # full-detail PNG with the game sprites (needs Pillow)
+python tools\render_map.py <map.h3m> [--level 1] [--half]           # full-detail image with the game sprites (needs Pillow, numpy)
+bash tools/realism_dev.sh <outdir> <seeds...>                        # 6-config realism dev loop (balance, realism features, gate)
 bash tools/run_matrix.sh <outdir> <seeds...>                         # 12-config acceptance matrix (all gates)
 python tools\preference_check.py selections\sea.txt selections\land_underground.txt
 python -m h3m.check <maps>                                           # codec byte-exact round trip
