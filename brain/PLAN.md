@@ -94,7 +94,7 @@ references, it is learned, not hand-tuned.
   - and validate plus load pass.
 
 ### S4 — One connected road network
-- **Status:** IN-PROGRESS
+- **Status:** DONE (evidence: H7; road_ends above band on S/L, ends are at towns/mines)
 - **Goal:**
   - Roads form a graph over towns, mine groups, gates, shipyards and key sites.
   - It is built as a minimum spanning tree plus a few loops, routed by terrain cost.
@@ -108,7 +108,7 @@ references, it is learned, not hand-tuned.
   - and road share is inside p10–p90.
 
 ### S5 — Obstacle clustering
-- **Status:** TODO
+- **Status:** IN-PROGRESS
 - **Goal:**
   - Fill blocked areas with obstacle **families** matched to the terrain: forests, mountain
     chains, rock fields, swamp trees, lava.

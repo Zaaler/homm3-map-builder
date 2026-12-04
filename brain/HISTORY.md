@@ -242,3 +242,56 @@
   - README: `--players`, `--water`.
   - S3 DONE.
 
+
+### H7 — ATTEMPT — S4 connected 4-way road network
+- **When:** 2026-12-04
+- **Step / branch:** S4 / main
+- **Hypothesis / intent:** the disjointed roads have three causes:
+  1. `bfs_path` takes 8-direction steps, and road sprites only join N/E/S/W, so every diagonal
+     step is drawn as a gap;
+  2. a passage road stops short of the guard on each side;
+  3. zones without a town get no roads at all.
+
+  The fix is a 4-connected Dijkstra road router that prefers existing roads, so routes
+  merge into one network. It routes hub A → hub B through each passage, including the guard
+  tile. Every zone hub joins, and each zone gets one road type from the reference mix.
+  Expect road_ends to fall from about 10 to about 2–4 per 100 road tiles.
+- **Action:** `generate.py`:
+  - `road_route`: 4-connected Dijkstra; road cost 1, land 3, river 6; can pass through a
+    passage's guard and mouth.
+  - Every passage road goes hub to hub.
+  - `bfs_path` removed (dead).
+  - Road type per zone drawn from the reference mix (measured on 60 refs: dirt 22,508,
+    gravel 6,628, cobble 5,785 tiles, with no town-proximity effect).
+  - Mine spurs only to a town's wood/ore, and skipped when a road is within 3 tiles.
+  - `prune_road_ends`.
+  - Four iterations on how many passages carry roads (output/s4b..s4e):
+    - all passages: road_ends 2.1–4.2 (in band), but road_link 1.0 and road_frag about 3
+      (one network; refs keep regional nets);
+    - P=0.5 and P=0.6 random passages: mixed;
+    - **regional nets of at most 3 zones** (random order, no loops, ROAD_NET_ZONES=3): road_link
+      0.17–0.75 and road_frag 12–29, both in band;
+    - pruning leaves that do not end at a town/mine/gate: no change, because every remaining
+      end is at a town or mine.
+- **Check:** `output/s4e` (8 maps: S2, M4, L8 ug allied 2:3,2,1, XL6; 2 seeds each)
+  ```
+  validate --generated 8/8; metrics --check 8/8 OK
+  road_ends 5.4 4.97 2.8 4.3 8.8 8.0 4.7 5.2  (bands p90: L 3.97, XL 5.3/5.7, S 6.5, M 5.5)
+  road_link 0.18 0.17 0.23 0.23 0.75 0.60 0.38 0.33 (all in band)
+  road_frag 17 18 12 14 29 23 16 13 (all in band); road_share in band
+  S map dead-end audit (36_2_1): 6 ends, all next to a town (4) or mine (2)
+  design_gap out of band per map: 7-10 (limit 4); classifier 0.844
+  remaining: obst_cluster 8/8, mix_* 8/8, open_share 7/8, road_ends 4/8
+  ```
+- **Outcome:** PARTIAL
+  - The disjointed roads are fixed: no diagonal gaps, no stubs at passages, and regional
+    nets as in the references.
+  - road_ends is in band on M and XL but above it on S and L. The remaining ends are
+    legitimate (roads stop at towns and mines), and the references have more road tiles per end.
+- **Learned:**
+  - Hand-made maps do not join every town: regional nets of about 3 zones match them.
+  - A town at the end of a regional tree is a dead end in the metric, which refs avoid by
+    running roads *past* towns. Possible follow-up if S8 needs it: route a regional net
+    through the town hub instead of ending there.
+- **Pruned:** S4 DONE (PARTIAL noted); STATE next = S5.
+

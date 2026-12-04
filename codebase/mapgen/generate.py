@@ -48,6 +48,7 @@ MAX_PLAYERS = {36: 3, 72: 8, 108: 8, 144: 8, 180: 8, 216: 8, 252: 8}
 MAX_PLAYERS_S_UNDERGROUND = 3
 # S3 geography defaults = reference medians (design_gap, H6)
 DEFAULT_WATER, MAX_WATER, DEFAULT_UG_ROCK, RIVER_SHARE = 0.22, 0.45, 0.55, 0.02
+ROAD_NET_ZONES = 3              # zones per regional road net (H7)
 SURFACE_TERRAINS = [0, 1, 2, 3, 4, 5, 7, 10, 11]          # no water/rock/subterranean
 UNDER_TERRAINS = [6, 6, 6, 0, 7, 5]                        # underground mostly subterranean
 
@@ -768,30 +769,78 @@ def place_gates(w: World, tm: TemplateMap, layout, rng):
 
 
 # ======================================================================= 7. roads + reachability
-def bfs_path(w, z, src, goals):
-    """8-dir BFS over tiles that are free (occ -1) or reserved; returns path to nearest goal."""
-    goals = set(goals)
+def prune_road_ends(w):
+    """Cut road branches that lead nowhere: a road tile with <= 1 road neighbour (N/E/S/W)
+    is removed unless it touches a town, mine or gate. Returns tiles removed."""
+    keep = set()
+    for o in w.objects:
+        if o is None or o[0] not in (TOWN, 77, MINE, GATE):
+            continue
+        tid, sub, t, (ax, ay, z), body = o
+        _, visit = tmpl_tiles(t, ax, ay)
+        for (vx, vy) in visit:
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1, 2):
+                    keep.add((vx + dx, vy + dy, z))
+    removed = 0
+    for z in range(w.levels):
+        R = w.road[z]
+        tips = [(x, y) for y in range(w.S) for x in range(w.S) if R[y][x]]
+        while tips:
+            nxt = []
+            for (x, y) in tips:
+                if not R[y][x] or (x, y, z) in keep:
+                    continue
+                nb = [(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                      if w.inside(x + dx, y + dy) and R[y + dy][x + dx]]
+                if len(nb) <= 1:
+                    R[y][x] = 0
+                    removed += 1
+                    nxt += nb
+            tips = nxt
+    return removed
+
+
+def road_route(w, z, src, goal, through=(), to_road=False):
+    """4-connected least-cost road path src -> goal (or, with to_road, to the nearest road tile).
+
+    Walkable: free land tiles off walls, reserved corridor tiles, and `through` (a passage's
+    guard and mouth). Existing road is cheap so routes merge; rivers are avoided.
+    """
+    import heapq
+    through = set(through)
+    dist = {src: 0}
     prev = {src: None}
-    q = deque([src])
-    while q:
-        p = q.popleft()
-        if p in goals:
+    pq = [(0, src)]
+    S = w.S
+    while pq:
+        d, p = heapq.heappop(pq)
+        if d > dist[p]:
+            continue
+        if p == goal or (to_road and p != src and w.road[z][p[1]][p[0]]):
             path = []
             while p is not None:
                 path.append(p)
                 p = prev[p]
             return path[::-1]
         x, y = p
-        for dx, dy in ((0, 1), (1, 0), (0, -1), (-1, 0), (1, 1), (-1, 1), (1, -1), (-1, -1)):
+        for dx, dy in ((0, 1), (1, 0), (0, -1), (-1, 0)):
             n = (x + dx, y + dy)
-            if n in prev or not w.inside(*n):
+            nx, ny = n
+            if not (0 <= nx < S and 0 <= ny < S):
                 continue
-            if n not in goals and (w.occ[z][n[1]][n[0]] != -1 or w.terrain[z][n[1]][n[0]] in (WATER, ROCK)):
-                continue
-            if n not in goals and w.border[z][n[1]][n[0]] and not w.reserved[z][n[1]][n[0]]:
-                continue
-            prev[n] = p
-            q.append(n)
+            if n not in through and n != goal:
+                if w.occ[z][ny][nx] != -1 or w.terrain[z][ny][nx] in (WATER, ROCK):
+                    continue
+                if w.border[z][ny][nx] and not w.reserved[z][ny][nx]:
+                    continue
+            river = getattr(w, "river", None)
+            c = 1 if w.road[z][ny][nx] else (3 if not (river and river[z][ny][nx]) else 6)
+            nd = d + c
+            if nd < dist.get(n, 1 << 30):
+                dist[n] = nd
+                prev[n] = p
+                heapq.heappush(pq, (nd, n))
     return None
 
 
@@ -849,26 +898,39 @@ def connect_everything(w: World):
     for zone, h in hubs.items():
         trees[h[2]].add(h[:2])
         w.reserved[h[2]][h[1]][h[0]] = True
-    # roads: hub -> each passage tile of the zone
-    for (za, zb, ta, tb, g, z) in w.passages:
-        for zone, tile in ((za, ta), (zb, tb)):
-            hub = hubs.get(zone)
-            if hub is None:
-                continue
-            goals = [(tile[0] + dx, tile[1] + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)
-                     if w.inside(tile[0] + dx, tile[1] + dy) and w.occ[z][tile[1] + dy][tile[0] + dx] == -1]
-            path = bfs_path(w, z, hub[:2], goals)
-            if path is None:
-                unreachable += 1
-                continue
-            for (x, y) in path:
+    # one road type per zone, drawn from the reference mix (dirt 64%, gravel 19%, cobble 17%; H7)
+    rrng = random.Random(w.st.seed * 31 + 7)
+    rtype = {zone: rrng.choices((1, 2, 3), (64, 19, 17))[0] for zone in w.zone_tiles}
+    # roads: hub A -> hub B through every passage (under its guard), 4-connected so the
+    # road sprites join; routes prefer existing road and merge into one network
+    # References keep several regional road nets: only ~30% of towns share the busiest net
+    # (design_gap road_link p50 0.25-0.35). Passages are taken in random order and get a road
+    # only while it joins two separate nets and the result spans <= ROAD_NET_ZONES zones.
+    net = {zone: zone for zone in w.zone_tiles}
+    members = {zone: 1 for zone in w.zone_tiles}
+
+    def root(a):
+        while net[a] != a:
+            a = net[a]
+        return a
+    order = list(w.passages)
+    rrng.shuffle(order)
+    for (za, zb, ta, tb, g, z) in order:
+        ha, hb = hubs.get(za), hubs.get(zb)
+        ra, rb = root(za), root(zb)
+        if ha is None or hb is None or ra == rb or members[ra] + members[rb] > ROAD_NET_ZONES:
+            continue
+        net[ra] = rb
+        members[rb] += members[ra]
+        path = road_route(w, z, ha[:2], hb[:2], through={g, ta, tb})
+        if path is None:
+            unreachable += 1
+            continue
+        for (x, y) in path:
+            if (x, y) != g:
                 w.reserved[z][y][x] = True
-                trees[z].add((x, y))
-                if zone in w.towns:
-                    w.road[z][y][x] = 2 if w.zone[z][y][x] == zone else 1
-        # the opened corridor itself is walkable and part of the tree
-        for (x, y) in (ta, tb):
             trees[z].add((x, y))
+            w.road[z][y][x] = rtype[w.zone[z][y][x]]
     # roads from each town to the mines of its zone (equalises terrain movement costs)
     for idx, (tid, sub, t, (ax, ay, z), body) in enumerate(w.objects):
         if tid != MINE:
@@ -878,15 +940,19 @@ def connect_everything(w: World):
         if a is None or not w.inside(*a):
             continue
         zone = w.zone[z][a[1]][a[0]]
-        if zone not in w.towns:
-            continue
-        path = bfs_path(w, z, hubs[zone][:2], [a])
+        if zone not in w.towns or w.objects[idx][1] not in (WOOD, ORE):
+            continue                     # spurs only to a town's sawmill and ore pit (fairness)
+        if any(w.inside(a[0] + dx, a[1] + dy) and w.road[z][a[1] + dy][a[0] + dx]
+               for dx in range(-3, 4) for dy in range(-3, 4)):
+            continue                     # already beside a road: a spur would only add a dead end
+        path = road_route(w, z, a, hubs[zone][:2], to_road=True)
         if path is None:
             continue
         for (x, y) in path:
             w.reserved[z][y][x] = True
             trees[z].add((x, y))
-            w.road[z][y][x] = 2
+            if not w.road[z][y][x]:
+                w.road[z][y][x] = rtype[zone]
     # every visitable object's approach tile joins the tree (nearest objects first)
     jobs = []
     for idx, (tid, sub, t, (ax, ay, z), body) in enumerate(w.objects):
@@ -1205,6 +1271,7 @@ def generate_once(st: Settings, seed):
         place_gates(w, tm, layout, rng)          # before treasure fills the zones
     town_faction = populate(w, tm, layout, factions, rng)
     unreachable = connect_everything(w)
+    prune_road_ends(w)
     share = st.profile.get("obstacle_share", 0.55)
     place_obstacles(w, rng, min(max(share, 0.35), 0.62))
     left = plug_holes(w)

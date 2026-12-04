@@ -7,8 +7,8 @@
 | Feature | Scenario-style map design, with an optional allied setup (refinement of the `hota-mapgen` generator) |
 | Slug | `scenario-design` |
 | Phase | `EXECUTE` (plan approved 2026-12-04) |
-| Active step | S4 — one connected road network |
-| Last result | H6: S3 done. Geography features in band on 18 maps; 18/18 balance OK; 4/4 load. S player cap back to 3 |
+| Active step | S5 — obstacle clustering |
+| Last result | H7: S4 done. 4-way regional road nets; road link/frag in band; dead ends in band on M/XL; 8/8 balance OK |
 | Last updated | 2026-12-04 |
 
 ## Goal
@@ -102,9 +102,8 @@ Gate thresholds were chosen by the agent, as the user delegated it on 2026-12-04
 
 ## Next action
 
-S4: roads.
-- Make road paths 4-connected; today's 8-direction BFS draws diagonal steps as gaps.
-- Carry roads through passages, including under the guard.
-- Connect every zone hub, not only zones that have a town.
-- One road type per region, drawn from the reference mix: dirt 64%, gravel 19%, cobblestone 17%.
-- Targets: road_ends ≈ 2–3 per 100 road tiles; road_link in band.
+S5: obstacle clustering.
+- Learn obstacle-family co-occurrence and patch sizes from the references.
+- Fill walls and interiors with same-family clumps that match the terrain.
+- Targets: obst_cluster in band (refs p10 0.65–0.76) and open_share in band (refs p50 about 0.30;
+  ours 0.44 after the sea was added).
