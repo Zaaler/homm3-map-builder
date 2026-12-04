@@ -7,7 +7,132 @@
 > Entry types: `ATTEMPT` · `DISCOVERY` · `BRANCH-OPENED` · `BRANCH-CLOSED` ·
 > `REFORMULATE` · `VERIFY` · `FOLDIN`.
 > Use `templates/history-entry.md`. IDs are sequential: H1, H2, ...
+> Previous feature's history: `archive/hota-mapgen/HISTORY.md` (H1–H13).
 
 ---
 
-_No entries yet._
+### H1 — DISCOVERY — Design gap vs references; allied reference set
+- **When:** 2026-12-04
+- **Step / branch:** FORMULATE / main
+- **Hypothesis / intent:** the user reports maps "not well constructed". Measure how
+  generated maps differ from hand-made ones, and find which references match the target
+  (Allied maps: user + friend vs computer).
+- **Action:** two inline Python surveys (scratch scripts, not kept):
+  1. 60 random references vs the 6 `samples/` maps on structural features;
+  2. all 334 references for team setups. The 66 allied maps were saved to `codebase/selections/allied.txt`.
+- **Check:** inline scripts
+  ```
+  feature              ref p25/p50/p75        generated median
+  road_share           0.018/0.035/0.068      0.051
+  river_share          0.007/0.016/0.031      0.000
+  road_dist_med        5/8/12                 3.5
+  obst_same_def        0.141/0.187/0.238      0.027
+  terr_per_window      1.17/1.57/2.0          1.58
+  mix_pickup           0.513/0.579/0.62       0.876
+  mix_utility          0.215/0.282/0.326      0.055
+  mix_dwelling         0.023/0.033/0.049      0
+  mix_bank             0.016/0.023/0.039      0
+  mix_mine / mix_town  0.06 / 0.015           0.051 / 0.020   (ok)
+
+  334 maps; 66 allied (>=2 human slots same team vs others)
+  sizes {72:23, 144:17, 108:16, 252:6, 36:4}; underground 49/66
+  team layouts: (2,2) 20, (2,2,2) 9, (2,2,2,2) 7, 6xFFA+pair 5, (1,2,2,2) 4, (1,2,2) 4 ...
+  victory: default 50, other 16 (capture town / defeat hero / artifact / build ...)
+  ally main-town distance / size: median 0.60; enemy pairs 0.57 (allies are not
+  placed closer on the surface; often linked through the underground or a shared region)
+  ```
+- **Outcome:** WORKED
+- **Learned:**
+  - Generated maps are recognisable by object mix (too many pickups; no dwellings, banks
+    or utilities), scattered obstacles, objects hugging roads, no rivers, and road fragments.
+  - Terrain variety per window already matches.
+  - The allied target is mostly 2v2 (also 2v2v2, 2v2v2v2, 2v1).
+  - Ally distance shows allies are not simply neighbours. S2 keeps "bordering home regions"
+    as the default, but this should be revisited with design_gap data.
+- **Pruned:** live STATE: manual checks M1 and M4 marked done (user confirmed load in editor
+  and game); feature formulated; PLAN written.
+
+### H2 — REFORMULATE — Reference set is all maps; allied setup is optional
+- **When:** 2026-12-04
+- **Step / branch:** PLAN (before approval) / main
+- **Hypothesis / intent:** the user corrected the H1 framing. They sometimes take
+  free-for-all maps and play them as allies, so generation must not be restricted to allied
+  maps, and every available map is a valid reference.
+- **Action:**
+  - Changed STATE, PLAN (approach, S1, S2, S7, S8) and the manual queue.
+  - Slug changed from `scenario-allied` to `scenario-design`.
+  - Located the extra corpus (below).
+- **Check:** `find ... -ipath "*Maps/Mods/*" -iname content.zip`
+  ```
+  .../My Games/vcmi/Mods/hota/mods/maps/Mods/famousMaps/content.zip  (+ officialMaps)
+  Game Maps/ folder: 340 .h3m = the 334 references + 6 of OUR generated samples (exclude)
+  ```
+- **Outcome:** WORKED
+- **Learned:**
+  - The reference corpus is `reference/maps` (334) plus the two HotA zips (about 80).
+  - The game `Maps/` folder must not be scanned as-is, because it now contains our samples.
+  - Allied play is an option: `--allies`, and a free-for-all map keeps every slot
+    human-playable so teams can be set in the game.
+  - M5 is gated on map quality.
+- **Pruned:**
+  - STATE "allied reference set" replaced.
+  - `selections/allied.txt` is kept as an optional `--from` list only.
+
+### H3 — REFORMULATE — Allied setup = the 2 humans vs any AI team split
+- **When:** 2026-12-04
+- **Step / branch:** PLAN (before approval) / main
+- **Hypothesis / intent:** the user specified their allied setup. The two of them are
+  always one team; the other AI players are some mix of allied and unallied.
+- **Action:** STATE success criteria, PLAN S2 and S8, and the matrix were changed to
+  `--allies 2:<AI team sizes>` (e.g. `2:6`, `2:1,1,1,1,1,1`, `2:3,2,1`; no value = random split).
+- **Check:** inline count of 7–8-player reference maps by size
+  ```
+  (36,7) 2  (36,8) 3  (72,7) 5  (72,8) 6  (108,7) 4  (108,8) 13  (144,8) 52  (252,8) 9 ...
+  8-player S/M maps: [HotA] Before the Storm, Gambit, King of the Hill, Realm of Chaos(A), ...
+  ```
+- **Outcome:** WORKED
+- **Learned:**
+  - The user's typical game has many AI players, often 8 players total.
+  - The references put 8 players even on S and M maps, so the hota-mapgen caps
+    (S 3, M 5, L 6) are stricter than the references and must be raised in S2.
+- **Pruned:** "2v2/2v1/3v3/4v4" team specs were removed from STATE and PLAN.
+
+### H4 — ATTEMPT — S1 design-gap tool and baseline
+- **When:** 2026-12-04
+- **Step / branch:** S1 / main
+- **Hypothesis / intent:**
+  - A pure-Python feature extractor (roads, rivers, object mix, road distance, obstacle
+    clustering, terrain patchiness, water/land masses, underground rock, scenario fields)
+    over all references gives per-size p10–p90 bands.
+  - A balanced leave-one-out kNN on z-scored features tells generated maps from references.
+  - Expect today's samples to be outside the bands on mix, clustering, road distance and
+    rivers, and to be classified near 100%.
+- **Action:**
+  - Wrote `codebase/tools/design_gap.py`.
+  - The reference cache is `codebase/mapgen/data/design_ref.json`: 349 maps, the 334 in
+    `reference/maps` plus 15 new maps from the HotA zips (the other 65 zip maps were duplicates).
+  - Added `road_link` and `road_ends`, because the user's complaint was disjointed roads and the first
+    road features (fragments, towns on a net) did not separate us from the references.
+- **Check:** `python tools/design_gap.py ../samples --check --classify` (log `output/s1_baseline.txt`)
+  ```
+  out of band (of 23-24): from_land_ug 10, from_sea 9, L_4p_ug 16, M_2p 12, S_2p 7, XL_6p 12
+  most common: road_ends 6/6, obst_cluster 6/6, mix_pickup 6/6, mix_dwelling 6/6, mix_bank 6/6,
+               mix_utility 6/6, river_share 5/6, mix_town 4/6, mix_transport 4/6, road_link 3/6,
+               terr_patches 3/6
+  road_ends: ours 8.3-15.6 dead ends per 100 road tiles; references p50 1.9-3.3
+  classifier: samples 0.871; 12 random references posing as "generated" 0.467 / 0.444 / 0.465
+  references themselves, out-of-band counts: 0:18 1:43 2:42 3:44 4:44 5:46 6:41 7:22 8+:49
+  (median 4; only 18/349 = 5% are inside every band)
+  ```
+- **Outcome:** WORKED
+- **Learned:**
+  - "Every feature inside p10–p90" is impossible even for hand-made maps (5% pass). The gate
+    is now: **no more out-of-band features than the median reference map (4)**, plus the
+    classifier ≤ 0.75 (reference maps score ~0.46, chance level).
+  - The disjointed roads are measurable as `road_ends`, now the headline road gate.
+  - The obstacle clustering gap is real even with the coarser "same object type" measure
+    (ours 0.55, refs p10 0.65–0.76).
+- **Pruned:**
+  - STATE representativeness criterion rewritten to the calibrated gate.
+  - S1 DONE.
+

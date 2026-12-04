@@ -4,32 +4,82 @@
 
 | Field | Value |
 |---|---|
-| Feature | _not yet assigned_ |
-| Slug | _tbd_ |
-| Phase | `FORMULATE` (FORMULATE / PLAN / EXECUTE / REFORMULATE / VERIFY / FOLD-IN / ARCHIVED) |
-| Active step | _none_ |
-| Last result | Previous feature `hota-mapgen` ARCHIVED 2026-12-03 → `archive/hota-mapgen/` |
-| Last updated | 2026-12-03 |
+| Feature | Scenario-style map design, with an optional allied setup (refinement of the `hota-mapgen` generator) |
+| Slug | `scenario-design` |
+| Phase | `EXECUTE` (plan approved 2026-12-04) |
+| Active step | S2 — territories with optional allied teams |
+| Last result | H4: S1 done. Baseline: samples 7–16 features out of band (limit 4); classifier 0.87 (gate ≤ 0.75) |
+| Last updated | 2026-12-04 |
 
 ## Goal
 
-_What the feature does, in one paragraph._
+Generated maps should look and play like the hand-made HoMM3 Complete and official HotA
+**scenario** maps. The user and a friend often play a map as an allied team, sometimes
+converting free-for-all maps to allied, so **teams are an option** (`--allies`), not the
+only kind of map. A scenario-style map has:
+- real geography (land masses, sea, mountain ranges, rivers, rock underground);
+- one connected road network;
+- forests and mountain ranges, not scattered obstacles;
+- the reference mix of dwellings, banks, utilities, quests and treasure;
+- scenario text and victory conditions.
+
+The random-map structure we already have (zones, guards, balance) may be used as
+scaffolding. It is not the target look.
+
+**Reference set: all available maps** (user, 2026-12-04):
+- the 334 maps in `reference/maps`;
+- the official and famous HotA maps in the VCMI HotA mod (`officialMaps`, `famousMaps` `content.zip`, about 80 maps).
+
+Exclude our own generated maps, which the user copied into the game `Maps/` folder.
+`selections/allied.txt` (66 maps) is only an optional `--from` input for allied play.
+Comparisons are made within the same size class and underground setting.
 
 ## Success criteria
 
-_Each criterion must be checkable by a command. List the command._
+Gate thresholds were chosen by the agent, as the user delegated it on 2026-12-04.
 
-- [ ] ...
+- [ ] **Optional allied setup:**
+  - Without `--allies`, maps are free-for-all as today, and every slot is human-playable so
+    teams can still be set in the game.
+  - The allied setup is always **the two humans on one team**. The AI opponents can be any
+    mix of allied and unallied (user, 2026-12-04).
+    - `--allies 2:6` puts all 6 AIs on one team.
+    - `--allies 2:1,1,1,1,1,1` makes 6 independent AIs.
+    - `--allies 2:3,2,1` gives mixed AI teams.
+    - `--allies` alone picks a random AI split.
+  - The AI slots are computer-only; the header teams match the spec.
+  - Player count goes up to 8 on every size the references use (references have 8 players
+    on M and even S maps), so the current per-size player caps are loosened.
+  - Team-level fairness passes: `python -m mapgen.metrics <map> --check --teams`.
+- [ ] **Representativeness:**
+  - `python tools/design_gap.py --check <maps>`: each map has no more features outside the
+    p10–p90 band of same-size references than the **median reference map** (4 of ~24; H4).
+  - The reference set is all 349 maps.
+  - Run on a 12-map matrix: sizes S–XL, with and without underground, free-for-all and allied (`2:6`, `2:1,1,1,1,1,1`, `2:3,2,1`).
+  - Features covered: road connectivity, road and river share, obstacle clustering,
+    object mix, object-to-road distance, terrain patchiness, water/islands, underground
+    rock, and scenario fields.
+- [ ] **Indistinguishability:**
+  - `python tools/design_gap.py --classify` gives a leave-one-out accuracy ≤ 0.75.
+  - The test is a simple classifier on those features, telling generated maps from all reference maps.
+  - Today it is about 1.0, estimated from the H1 gaps.
+- [ ] **Still valid and balanced:** the matrix passes `mapgen.validate`, `mapgen.metrics --check` and `tools/vcmi_load.py`.
+- [ ] **Manual, non-blocking:** play-test (M5). It happens only once the automatic quality gates pass; the user decides whether the maps are good enough to play.
 
 ## Must not break
 
-- [ ] ...
+- [ ] `python -m h3m.check ../reference/maps` stays at 334/334.
+- [ ] Existing CLI calls keep working: `generate` without `--allies` still makes a free-for-all map.
+- [ ] `reference/` and `GOG Galaxy/` are never modified (`git status reference` clean).
 
 ## Development checks (allowed during work)
 
 | Check | Command | Last result |
 |---|---|---|
-| | | |
+| Design gap | `python tools/design_gap.py <maps> --check --classify` | samples: 0/6 pass (7–16 out, limit 4); classifier 0.871 (H4) |
+| Structure | `python -m mapgen.validate <maps> --generated` | 6/6 samples OK (hota-mapgen) |
+| Balance | `python -m mapgen.metrics <maps> --check` | 6/6 OK (hota-mapgen) |
+| Engine load | `python tools/vcmi_load.py <maps>` | 6/6 (hota-mapgen) |
 
 ## Open branches
 
@@ -37,20 +87,19 @@ _Each criterion must be checkable by a command. List the command._
 |---|---|---|---|---|
 | | | | | |
 
-## Carried over from `hota-mapgen` — manual check queue (for the user)
+## Manual check queue (for the user)
 
 | ID | File(s) | What to check | Result |
 |---|---|---|---|
-| M4 | `samples/*.h3m` (6 maps: S/M/L/XL, HotA towns, underground, two `--from` maps) | Copy to HotA `Maps/`; each opens in HotA 1.8 and a game starts; walk a few days (start hero exists, towns/mines/guards normal) | pending |
-| M2 | `samples/M_2p.h3t` | Opens in `h3hota_tmpled.exe`; HotA random-map screen can generate from it | pending |
-| M1 | any `samples/*.h3m` | Opens in `h3hota_maped.exe` without errors (VCMI editor already loads all) | pending |
-
-(M3 from the archive is covered by M4.)
+| M4 | `samples/*.h3m` | Opens in HotA 1.8 and a game starts | **done**: user confirmed 2026-12-04 ("load correctly in the editor and the game") |
+| M1 | `samples/*.h3m` | Opens in `h3hota_maped.exe` | **done**: user confirmed 2026-12-04 |
+| M2 | `samples/M_2p.h3t` | Opens in `h3hota_tmpled.exe`; the random-map screen generates from it | pending (low priority) |
+| M5 | S8 sample maps | Depends on map quality: once the gates pass, the user and their friend judge the minimaps/maps and play one if it looks worth it | after S8 |
 
 ## Blockers / open questions
 
-- _none_
+- None.
 
 ## Next action
 
-_The single next thing to do when a session starts._
+S2: `--allies 2:<AI teams>`, raise the player caps to the reference range, and per-team balance in `metrics --teams`.

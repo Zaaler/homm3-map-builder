@@ -27,6 +27,8 @@
 | `mapgen` CLI | `codebase/mapgen/__main__.py` | `python -m mapgen generate|profile|validate|metrics|template` front door | What a user runs | subcommand + its args | WORKING | H12 |
 | `preference_check` | `codebase/tools/preference_check.py` | Generates from two selections + a no-preference baseline; reports feature distances | Proving preference input moves output (S11/S12) | 2 selections → table + report.json; exit 0 iff both move toward | WORKING | H12: sea 1.25 vs 2.59/1.76, land 0.82 vs 2.51/2.38 |
 | `h3m.check` | `codebase/h3m/check.py` | Parse + zero-trailer + byte-exact round-trip check over folders and zip files; per-format pass/fail table | After any change to the codec; to validate any map file | paths / `--zip` → report, exit 0 iff all pass | WORKING | H4 |
+| `design_gap` | `codebase/tools/design_gap.py` | 24 design features (roads incl. dead ends, rivers, obstacle clustering, object mix, road distance, terrain patches, water/land masses, underground rock) + scenario fields; per-size p10–p90 bands from 349 refs; balanced LOO 5-NN classifier | Measuring how hand-made a map looks; every scenario-design step's done-check | `--build` (cache `mapgen/data/design_ref.json`), `<maps> [--check] [--classify] [--json]` | WORKING | H4: refs classify 0.46 (chance), samples 0.87 |
+| `selections/allied.txt` | `codebase/selections/allied.txt` | List of the 66 reference maps with an allied setup (>=2 human slots on one team vs others) | Optional `--from` input for allied-style maps (not the comparison set) | list file -> `mapgen.profile.expand` | WORKING | H1, H2 (scenario-design) |
 
 Status: `WORKING` · `PARTIAL` (state the gap) · `BROKEN` · `DEPRECATED` (name the replacement).
 

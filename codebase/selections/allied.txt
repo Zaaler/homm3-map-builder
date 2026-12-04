@@ -1,0 +1,67 @@
+# Reference maps with an allied setup: >=2 human-playable players on one team vs other teams (66 maps, survey H1)
+../reference/maps/2 Friends.h3m
+../reference/maps/[HotA] Divide et impera Allied.h3m
+../reference/maps/[HotA] Noble Nemesis (allies).h3m
+../reference/maps/[HotA] Noble Nemesis fact (allies).h3m
+../reference/maps/[HotA] Strait of Storms - Invasion.h3m
+../reference/maps/[HotA] The Alliance.h3m
+../reference/maps/[HotA] The Cataclysm (Allied).h3m
+../reference/maps/[HotA] The Great Wasteland.h3m
+../reference/maps/A Viking We Shall Go Allied.h3m
+../reference/maps/Arrogance Allied.h3m
+../reference/maps/Back For Revenge - Allied.h3m
+../reference/maps/Barbarian BreakoutA.h3m
+../reference/maps/Battle of the Sexes Allied.h3m
+../reference/maps/Brave New World(Allies).h3m
+../reference/maps/Carpe Diem - Allied.h3m
+../reference/maps/Caught in the Middle.h3m
+../reference/maps/Clash of Kings 2.0.h3m
+../reference/maps/Crapcore_bt_teams.h3m
+../reference/maps/Crimson and CloverA.h3m
+../reference/maps/Darwin's Prize(Allies).h3m
+../reference/maps/Divided LoyaltiesA.h3m
+../reference/maps/Dragon Pass (Allies).h3m
+../reference/maps/Dwarven Tunnels(Allies).h3m
+../reference/maps/Elbow Room(Allies).h3m
+../reference/maps/Element Land - Allied.h3m
+../reference/maps/Element Land MINE.h3m
+../reference/maps/Emerald IslesA.h3m
+../reference/maps/Fawn's Labyrinth MAS.h3m
+../reference/maps/Fear the Teal.h3m
+../reference/maps/Gelea's Champions (Allies).h3m
+../reference/maps/Golems Aplenty Allied.h3m
+../reference/maps/Heroes of Might not Magic Allied.h3m
+../reference/maps/Hoard(Allies).h3m
+../reference/maps/Island King Allied.h3m
+../reference/maps/Kingdom for sale(allies).h3m
+../reference/maps/Land of Titans (Allied).h3m
+../reference/maps/Last Chance Allies.h3m
+../reference/maps/Loss of Innocence(Allies).h3m
+../reference/maps/Lyramion.h3m
+../reference/maps/Maze.h3m
+../reference/maps/Mazerunner.h3m
+../reference/maps/Meeting in Muzgob(Allies).h3m
+../reference/maps/Merchant Princes Allied.h3m
+../reference/maps/Monk's Retreat Allied.h3m
+../reference/maps/Myth and Legend333.h3m
+../reference/maps/Myth and Legendl.h3m
+../reference/maps/One Bad Day - Allied.h3m
+../reference/maps/Peaceful Ending - Allied.h3m
+../reference/maps/Pestilence Lake Allies.h3m
+../reference/maps/Realm of ChaosA.h3m
+../reference/maps/Reclamation Allied.h3m
+../reference/maps/Resource War Allies.h3m
+../reference/maps/Rise of the Phoenix Allied.h3m
+../reference/maps/Rumble in the BogsA.h3m
+../reference/maps/Sangraal's Thief Allied.h3m
+../reference/maps/Seekers of Eternity.h3m
+../reference/maps/South of Hell (Allies).h3m
+../reference/maps/Step by Step (Allies).h3m
+../reference/maps/Tale of two lands (Allies).h3m
+../reference/maps/The Final Test.h3m
+../reference/maps/This is Legion 7 Chaos.h3m
+../reference/maps/Thousand Islands (allies).h3m
+../reference/maps/Tovar's Fortress (Allies).h3m
+../reference/maps/Underworld Malice.h3m
+../reference/maps/War of the Mighty (Allies).h3m
+../reference/maps/WarlordsA.h3m
