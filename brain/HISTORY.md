@@ -295,3 +295,45 @@
     through the town hub instead of ending there.
 - **Pruned:** S4 DONE (PARTIAL noted); STATE next = S5.
 
+
+### H8 — ATTEMPT — S5 obstacle families and clumps
+- **When:** 2026-12-04
+- **Step / branch:** S5 / main
+- **Hypothesis / intent:**
+  - Obstacles are scattered because each tile picks a random template.
+  - **Walls:** prefer the obstacle family (object id) already used within 3 tiles, with
+    p = 0.85, so ridges and forest belts form.
+  - **Interior:** fill with clumps (seed tile, one family, 3–10 obstacles grown outward).
+  - Raise the fill target so open land approaches the reference median (0.30); ours is 0.44.
+  - Expect obst_cluster to rise from about 0.5 into the 0.65–0.88 band.
+- **Action:** `generate.py`:
+  - `families_for`, `nearby_family`, `pick_family`, `try_family`.
+  - Walls keep the neighbouring family with p 0.85, then 0.7, then **0.55**.
+  - Interior clumps of 3–10, then 2–7, then **2–6** obstacles, keeping the nearby family with
+    p 0.7, then 0.4, then **0.3** (three tuning rounds: output/s5a, s5b, s5c).
+  - Two balance fixes the denser obstacles exposed:
+    - **every start zone gets exactly one road passage** (to its lowest-id neighbour); the
+      random regional nets (S4) only use passages that do not touch a start zone;
+    - treasure-zone **gold mines go 2–8 tiles from the hub** (was 3–14).
+- **Check:**
+  ```
+  obst_cluster (refs p10-p90 ~0.65-0.89):
+    round 1: 0.895-0.928 (4/4 above band); round 2: 0.85-0.88 (1/8 above); round 3: 0.78-0.87 (8/8 in band)
+  open_share: 0.44 before -> 0.31-0.34 (8/8 in band; refs p50 ~0.30)
+  balance before the road/gold fixes: L 8p ug allied 2:3,2,1 failed seeds 2 and 5 of 5 (d_town/d_ore
+    fairness); 16 variants did not fix seed 2 -> after the start-road fix seeds 2, 3 pass
+  output/s5d (15 maps: M4, L8ug allied, S2, XL6, M8 allied 2:6; 3 seeds): metrics 13/15 OK; the 2 misses
+    were M 8p d_gold 3.09 / 2.75 -> after the gold fix M 8p seeds 1-4 all pass (attempts 5, 5, 6, 5)
+  design_gap out of band per map: 5-9 (S4: 7-10); obst_cluster and open_share no longer out on any map
+  remaining: mix_dwelling 15, mix_bank 15, mix_pickup 14, mix_utility 14, mix_transport 12,
+    mix_town 9, road_ends 8, mix_mine 8, terr_window 5, mix_quest 3
+  ```
+- **Outcome:** WORKED
+- **Learned:**
+  - Clustering is very sensitive to the "keep the neighbour family" probability. The refs
+    sit around 0.80, which a moderate stickiness reproduces.
+  - Random road choices near the starts become a fairness problem once movement costs are
+    uneven: road access must be equal per player.
+  - M 8p allied still needs about 5 variants to pass; a candidate for S8 attention.
+- **Pruned:** S5 DONE; STATE next = S6.
+

@@ -7,8 +7,8 @@
 | Feature | Scenario-style map design, with an optional allied setup (refinement of the `hota-mapgen` generator) |
 | Slug | `scenario-design` |
 | Phase | `EXECUTE` (plan approved 2026-12-04) |
-| Active step | S5 — obstacle clustering |
-| Last result | H7: S4 done. 4-way regional road nets; road link/frag in band; dead ends in band on M/XL; 8/8 balance OK |
+| Active step | S6 — object mix and placement |
+| Last result | H8: S5 done. Obstacle clustering and open share in band on all maps; balance fixes (start roads, gold) |
 | Last updated | 2026-12-04 |
 
 ## Goal
@@ -102,8 +102,9 @@ Gate thresholds were chosen by the agent, as the user delegated it on 2026-12-04
 
 ## Next action
 
-S5: obstacle clustering.
-- Learn obstacle-family co-occurrence and patch sizes from the references.
-- Fill walls and interiors with same-family clumps that match the terrain.
-- Targets: obst_cluster in band (refs p10 0.65–0.76) and open_share in band (refs p50 about 0.30;
-  ours 0.44 after the sea was added).
+S6: object mix learned from the references.
+- Targets (median shares): pickup 0.56, utility 0.22, dwelling 0.035, bank 0.028,
+  transport 0.02, quest 0.012.
+- Use per-type weights from the references.
+- Bodies: shrine spell 255 (random); witch hut skills `bfefff1f` (editor default); banks
+  guards_preset -1.

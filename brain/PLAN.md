@@ -108,7 +108,7 @@ references, it is learned, not hand-tuned.
   - and road share is inside p10–p90.
 
 ### S5 — Obstacle clustering
-- **Status:** IN-PROGRESS
+- **Status:** DONE (evidence: H8)
 - **Goal:**
   - Fill blocked areas with obstacle **families** matched to the terrain: forests, mountain
     chains, rock fields, swamp trees, lava.
@@ -119,7 +119,7 @@ references, it is learned, not hand-tuned.
 - **Done when:** `design_gap` puts obstacle clustering inside p10–p90, while open share stays in band.
 
 ### S6 — Object mix and placement learned from references
-- **Status:** TODO
+- **Status:** IN-PROGRESS
 - **Goal:**
   - Category mix learned per map size and treasure level: creature dwellings, creature
     banks, utility buildings, Seer Huts / quest guards, border guards with keymaster tents,

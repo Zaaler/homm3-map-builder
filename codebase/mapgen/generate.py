@@ -714,8 +714,9 @@ def populate(w: World, tm: TemplateMap, layout, factions, rng):
                 place_town(w, zn.id, f, 255, z, rng)
             for res_name, n in zn.mines.items():
                 res = ["Wood", "Mercury", "Ore", "Sulfur", "Crystal", "Gems", "Gold"].index(res_name)
+                rmin, rmax = (2, 8) if res == GOLD else (3, 14)     # gold near the hub: fair d_gold (H8)
                 for _ in range(n):
-                    place_mine(w, zn.id, res, z, c, rng, 3, 14, guard=MINE_VALUE[res] * 1.2)
+                    place_mine(w, zn.id, res, z, c, rng, rmin, rmax, guard=MINE_VALUE[res] * 1.2)
             strength = 1.3 if zn.monsters == "avg" else 2.0
         # utilities
         area = len(w.zone_tiles[zn.id])
@@ -913,12 +914,22 @@ def connect_everything(w: World):
         while net[a] != a:
             a = net[a]
         return a
-    order = list(w.passages)
-    rrng.shuffle(order)
-    for (za, zb, ta, tb, g, z) in order:
+    # fairness: every start zone gets exactly one road passage (to its lowest-id neighbour);
+    # the random regional nets only use passages that do not touch a start zone
+    starts = getattr(w, "start_zones", set())
+    first, rest = [], []
+    for zs in sorted(starts):
+        mine = [p for p in w.passages if zs in (p[0], p[1])]
+        if mine:
+            first.append(min(mine, key=lambda p: p[1] if p[0] == zs else p[0]))
+    rest = [p for p in w.passages if p[0] not in starts and p[1] not in starts]
+    rrng.shuffle(rest)
+    for (za, zb, ta, tb, g, z) in first + rest:
         ha, hb = hubs.get(za), hubs.get(zb)
         ra, rb = root(za), root(zb)
-        if ha is None or hb is None or ra == rb or members[ra] + members[rb] > ROAD_NET_ZONES:
+        if ha is None or hb is None or ra == rb:
+            continue
+        if members[ra] + members[rb] > ROAD_NET_ZONES and not (za in starts or zb in starts):
             continue
         net[ra] = rb
         members[rb] += members[ra]
@@ -1006,6 +1017,45 @@ def obstacles_for(terrain):
     return _obst_cache[terrain]
 
 
+def families_for(terrain):
+    """{object id: [(template, uses, n blocked tiles)]} of the obstacles usable on a terrain."""
+    fam = {}
+    for o in obstacles_for(terrain):
+        fam.setdefault(o[0]["id"], []).append(o)
+    return fam
+
+
+def nearby_family(w, z, x, y, fams, r=3):
+    """Object id of an obstacle within r tiles whose family also fits this terrain."""
+    seen = {}
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            nx, ny = x + dx, y + dy
+            if w.inside(nx, ny):
+                i = w.occ[z][ny][nx]
+                if i >= 0 and w.objects[i] is not None and w.objects[i][0] in fams:
+                    seen[w.objects[i][0]] = seen.get(w.objects[i][0], 0) + 1
+    return max(seen.items(), key=lambda kv: kv[1])[0] if seen else None
+
+
+def pick_family(fams, rng):
+    ks = list(fams)
+    return rng.choices(ks, [sum(o[1] for o in fams[k]) for k in ks])[0]
+
+
+def try_family(w, z, x, y, fam, rng, big_first=True):
+    """Place one obstacle of the family so that a blocked tile covers (x, y)."""
+    opts = sorted(fam, key=lambda o: -o[2]) if big_first else list(fam)
+    opts = rng.sample(opts[:8], min(len(opts), 8)) + sorted(fam, key=lambda o: o[2])[:3]
+    for t, _, _ in opts:
+        bl, _ = tmpl_tiles(t, 0, 0)
+        for (bx, by) in rng.sample(bl, len(bl)):
+            if obstacle_fits(w, t, x - bx, y - by, z):
+                put_obstacle(w, t, x - bx, y - by, z)
+                return True
+    return False
+
+
 def place_obstacles(w: World, rng, target_share):
     for z in range(w.levels):
         # walls: every unreserved border tile must end up blocked
@@ -1015,43 +1065,44 @@ def place_obstacles(w: World, rng, target_share):
         for (x, y) in border_tiles:
             if w.occ[z][y][x] != -1:
                 continue
-            ter = w.terrain[z][y][x]
-            obs = obstacles_for(ter)
-            if not obs:
+            fams = families_for(w.terrain[z][y][x])
+            if not fams:
                 continue
-            big = sorted(obs, key=lambda o: -o[2])
-            tries = rng.sample(big[: max(8, len(big) // 2)], min(len(big), 8)) + sorted(obs, key=lambda o: o[2])[:6]
-            done = False
-            for t, _, _ in tries:
-                bl, _ = tmpl_tiles(t, 0, 0)
-                # choose an anchor so that one of the blocked tiles lands on (x, y)
-                for (bx, by) in rng.sample(bl, len(bl)):
-                    ax, ay = x - bx, y - by
-                    if obstacle_fits(w, t, ax, ay, z):
-                        put_obstacle(w, t, ax, ay, z)
-                        done = True
+            # ridges and forest belts: keep the family of the neighbouring wall pieces (S5)
+            near = nearby_family(w, z, x, y, fams)
+            first = near if near is not None and rng.random() < 0.55 else pick_family(fams, rng)
+            if not try_family(w, z, x, y, fams[first], rng):
+                for k in sorted(fams, key=lambda k: -len(fams[k])):
+                    if k != first and try_family(w, z, x, y, fams[k], rng):
                         break
-                if done:
-                    break
         # interior fill
         free = [(x, y) for y in range(w.S) for x in range(w.S)
                 if not w.border[z][y][x] and w.occ[z][y][x] == -1 and not w.reserved[z][y][x]
                 and w.terrain[z][y][x] not in (WATER, ROCK)]
         land = sum(1 for y in range(w.S) for x in range(w.S) if w.terrain[z][y][x] not in (WATER, ROCK))
         rng.shuffle(free)
-        for (x, y) in free + free:
-            if w.occ[z][y][x] != -1:
-                continue
+        # clumps: one family per clump, grown outward from a seed tile (S5)
+        for (sx, sy) in free:
             if _obstacle_share(w, z, land) >= target_share:
                 break
-            obs = obstacles_for(w.terrain[z][y][x])
-            if not obs:
+            if w.occ[z][sy][sx] != -1:
                 continue
-            t = rng.choices([o[0] for o in obs], [o[1] for o in obs])[0]
-            bl, _ = tmpl_tiles(t, 0, 0)
-            bx, by = rng.choice(bl)
-            if obstacle_fits(w, t, x - bx, y - by, z):
-                put_obstacle(w, t, x - bx, y - by, z)
+            fams = families_for(w.terrain[z][sy][sx])
+            if not fams:
+                continue
+            near = nearby_family(w, z, sx, sy, fams, r=4)
+            fk = near if near is not None and rng.random() < 0.3 else pick_family(fams, rng)
+            want = rng.randint(2, 6)
+            frontier = [(sx, sy)]
+            placed = 0
+            while frontier and placed < want:
+                x, y = frontier.pop(rng.randrange(len(frontier)))
+                if not w.inside(x, y) or w.occ[z][y][x] != -1 or w.terrain[z][y][x] != w.terrain[z][sy][sx]:
+                    continue
+                if try_family(w, z, x, y, fams[fk], rng, big_first=rng.random() < 0.5):
+                    placed += 1
+                    for _ in range(4):
+                        frontier.append((x + rng.randint(-3, 3), y + rng.randint(-3, 3)))
     # anything still open in a wall becomes rock (impassable) so guards cannot be bypassed
     holes = 0
     for z in range(w.levels):
@@ -1254,6 +1305,7 @@ def generate_once(st: Settings, seed):
     _uid[0] = 1000
     tm, layout = zone_graph(st, rng)
     w = World(st)
+    w.start_zones = {zn.id for zn in tm.zones if zn.kind == "human"}
     w.obstacle_tiles = {}
     shape_zones(w, layout, rng)
     factions = choose_factions(st, rng)
