@@ -17,7 +17,6 @@ import math
 from collections import deque
 
 from .grid import WATER, ROCK, SNOW, SWAMP, LAVA, SUBTERRANEAN, TERRAIN_NAMES
-from . import tiles as TL
 
 NB4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 RIVER_CLEAR, RIVER_ICY, RIVER_MUDDY, RIVER_LAVA = 1, 2, 3, 4
@@ -329,4 +328,4 @@ def terrain_weights(profile, surface_terrains):
     return weights
 
 
-__all__ = ["add_sea", "carve_caves", "add_patches", "add_rivers", "terrain_weights", "TL"]
+__all__ = ["add_sea", "carve_caves", "add_patches", "add_rivers", "terrain_weights"]

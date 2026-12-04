@@ -1394,7 +1394,8 @@ def generate_once(st: Settings, seed):
     for (x, y, z) in left:              # last resort: impassable rock
         w.terrain[z][y][x] = ROCK
     m = build_map(w, st, town_faction, tm, rng)
-    scen = SC.apply(m, w, st, tm, random.Random(seed * 13 + 5))      # S7: name, story, conditions
+    # S7: name, story, conditions. Seeded by every setting so different maps get different text.
+    scen = SC.apply(m, w, st, tm, random.Random(f"{seed}-{st.size}-{st.players}-{st.levels}-{st.team_of}"))
     m["header"]["description"] = (m["header"]["description"] + f" [mapgen seed {st.seed}]")[:1000]
     pack = Pack(st.name, "Zone graph of a mapgen map", maps=[tm])
     info = {"factions": factions, "zones": len(tm.zones), "connections": len(tm.connections),

@@ -16,10 +16,14 @@ import random
 from .grid import TERRAIN_NAMES
 
 ADJ = ["Sundered", "Forgotten", "Shattered", "Burning", "Silent", "Golden", "Drowned", "Ashen",
-       "Twilight", "Iron", "Emerald", "Frozen", "Hollow", "Crimson", "Wandering", "Last"]
-PLACE_SEA = ["Isles", "Coast", "Archipelago", "Shores", "Straits", "Reefs", "Tides"]
-PLACE_LAND = ["Marches", "Kingdoms", "Frontier", "Valleys", "Highlands", "Dominion", "Crossing", "Realms"]
-PLACE_DEEP = ["Depths", "Underworld", "Deep Roads", "Caverns"]
+       "Twilight", "Iron", "Emerald", "Frozen", "Hollow", "Crimson", "Wandering", "Last",
+       "Broken", "Whispering", "Gilded", "Storm-torn", "Bleak", "Verdant", "Sunken", "Restless",
+       "Cursed", "Amber", "Obsidian", "Windswept", "Shrouded", "Lonely", "Proud", "Scarlet"]
+PLACE_SEA = ["Isles", "Coast", "Archipelago", "Shores", "Straits", "Reefs", "Tides", "Bays",
+             "Waters", "Atolls", "Sounds", "Capes"]
+PLACE_LAND = ["Marches", "Kingdoms", "Frontier", "Valleys", "Highlands", "Dominion", "Crossing", "Realms",
+              "Provinces", "Baronies", "Heartlands", "Borderlands", "Steppes", "Fields"]
+PLACE_DEEP = ["Depths", "Underworld", "Deep Roads", "Caverns", "Abyss", "Hollows", "Undercity"]
 ALLY_TITLE = ["Pact", "Alliance", "Oath", "Covenant", "Brotherhood", "Accord"]
 
 TERRAIN_WORD = {"dirt": "plains", "sand": "deserts", "grass": "meadows", "snow": "snowfields",
