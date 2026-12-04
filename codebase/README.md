@@ -7,7 +7,7 @@ terrains (Highlands, Wasteland), sea, rivers and allied team setups. You can ste
 one map, a folder or a list, and the generator copies their size, player count, underground
 use, terrain mix, water share, town factions, obstacle density and treasure level.
 
-Pure Python 3.12 standard library. No packages to install.
+Pure Python 3.12 standard library. No packages to install, except Pillow for `tools/render_map.py`.
 
 ## Quick start
 
@@ -111,6 +111,7 @@ python tools\design_gap.py <maps> [--check] [--classify]            # how hand-m
 python -m mapgen template <file.h3t> --show                          # read HotA templates
 python tools\batch_check.py --seeds 1-20 --size 72 --players 2 --load  # acceptance run
 python tools\minimap.py <map.h3m> [--level 1]                        # PNG minimap
+python toolsender_map.py <map.h3m> [--level 1] [--half]             # full-detail PNG with the game sprites (needs Pillow)
 bash tools/run_matrix.sh <outdir> <seeds...>                         # 12-config acceptance matrix (all gates)
 python tools\preference_check.py selections\sea.txt selections\land_underground.txt
 python -m h3m.check <maps>                                           # codec byte-exact round trip
