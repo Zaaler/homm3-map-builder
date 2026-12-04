@@ -179,10 +179,29 @@ def measure(m: dict) -> dict:
         r["guard_near_median"] = statistics.median(near_guards) if near_guards else 0
         r["guard_near_max"] = max(near_guards) if near_guards else 0
         per[p] = r
+    hdr = m["header"]
+    team_of = list(hdr.get("team_of") or b"") if hdr.get("teams") else None
+
+    def team(p):
+        return team_of[p] if team_of else p
     for p in per:
-        others = [dists[p].get(s) for q, s in starts.items() if q != p]
+        per[p]["team"] = team(p)
+        others = [dists[p].get(s) for q, s in starts.items() if team(q) != team(p)]
         others = [x for x in others if x is not None]
         per[p]["d_enemy"] = min(others) if others else None
+    # team view: humans' team vs AI teams (only when the header defines teams)
+    teams = None
+    if team_of:
+        teams = {}
+        for p, r in per.items():
+            t = teams.setdefault(str(team(p)), {"players": [], "human": False})
+            t["players"].append(p)
+            t["human"] |= bool(hdr["players"][p]["can_human"])
+        for t in teams.values():
+            ds = [per[p]["d_enemy"] for p in t["players"] if per[p]["d_enemy"] is not None]
+            t["d_enemy"] = min(ds) if ds else None          # team exposure: closest enemy start
+            for k in ("mines_near", "treasure_near"):
+                t[k] = statistics.mean(per[p][k] for p in t["players"])
 
     passable = sum(1 for z in range(g.levels) for y in range(g.size) for x in range(g.size)
                    if g.terrain[z][y][x] not in (ROCK, WATER))
@@ -212,6 +231,9 @@ def measure(m: dict) -> dict:
         "guard_near_median": statistics.median(near) if near else 0,
         "guard_far_median": statistics.median(far) if far else 0,
         "fairness": fair,
+        "teams": teams,
+        "team_fairness": ({k: _fair([t[k] for t in teams.values()]) for k in ("d_enemy", "mines_near", "treasure_near")}
+                          if teams and len(teams) > 1 else None),
         "per_player": {str(p): {k: v for k, v in r.items() if k != "start"} for p, r in per.items()},
     }
 
@@ -227,12 +249,30 @@ THRESHOLDS = {
     "guards_per_100": (0.8, 3.2),
     "visitable_per_100": (4.9, 15.0),   # non-monster visitable objects, ref p10..p90 (H10)
     "open_share": (0.22, 0.45),         # unblocked land share, ref p10..p90 (H10)
+    # --teams: team exposure (closest enemy start) and per-member team means; limit = d_town fairness
+    "team_fair": {"d_enemy": 1.8, "mines_near": 2.5},
 }
 
 
-def check(r: dict) -> list:
-    """Return threshold violations (empty list = balanced enough)."""
+def check(r: dict, teams: bool = False) -> list:
+    """Return threshold violations (empty list = balanced enough).
+
+    teams=True also requires a team setup with a 2-player human team, and team fairness.
+    """
     bad = []
+    if teams:
+        if not r.get("teams"):
+            bad.append("no teams in the header")
+        else:
+            hum = [t for t in r["teams"].values() if t["human"]]
+            if len(hum) != 1 or len(hum[0]["players"]) != 2:
+                bad.append("expected exactly one human team of 2 players")
+            if any(t["human"] for t in r["teams"].values() if t not in hum):
+                bad.append("AI teams must be computer-only")
+            for k, lim in THRESHOLDS["team_fair"].items():
+                v = (r.get("team_fairness") or {}).get(k)
+                if v is not None and v > lim:
+                    bad.append(f"team fairness {k} {v:.2f} > {lim}")
     T = THRESHOLDS
     for k, lim in T["fair"].items():
         v = r["fairness"].get(k)
@@ -259,6 +299,7 @@ def main(argv=None):
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--json")
     ap.add_argument("--check", action="store_true", help="apply THRESHOLDS, exit 1 on violation")
+    ap.add_argument("--teams", action="store_true", help="with --check: also require the allied team setup")
     a = ap.parse_args(argv)
     files = []
     for p in a.paths:
@@ -279,8 +320,10 @@ def main(argv=None):
         line = (f"{f.name[:40]:40s} P{r['players']} obj/100 {r['objects_per_100']:5.1f} "
                 f"guard near/far {r['guard_near_median']:7.0f}/{r['guard_far_median']:7.0f} "
                 + " ".join(f"{k}={v:.2f}" for k, v in fa.items() if v is not None))
+        if r.get("team_fairness"):
+            line += " | teams " + " ".join(f"{k}={v:.2f}" for k, v in r["team_fairness"].items() if v is not None)
         if a.check:
-            bad = check(r)
+            bad = check(r, teams=a.teams)
             r["violations"] = bad
             ok &= not bad
             line += "  OK" if not bad else "  FAIL " + "; ".join(bad)

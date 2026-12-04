@@ -54,7 +54,7 @@ references, it is learned, not hand-tuned.
   - and the baseline classifier accuracy is recorded in HISTORY.
 
 ### S2 — Territories, with optional allied teams
-- **Status:** IN-PROGRESS
+- **Status:** DONE (evidence: H5)
 - **Goal:**
   - Home regions per player, separated by the barriers from S3.
   - Without `--allies`: free-for-all as today, with every slot human-playable so the
@@ -78,7 +78,7 @@ references, it is learned, not hand-tuned.
   - and the header teams match the request (validate V8, new).
 
 ### S3 — Geography: land, sea, ridges, rivers, underground rock
-- **Status:** TODO
+- **Status:** IN-PROGRESS
 - **Goal:**
   - Region shapes come from noise-warped growth, not round blobs.
   - Mountain ridges and water bodies form the borders between regions.

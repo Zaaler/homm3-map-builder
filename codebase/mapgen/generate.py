@@ -42,7 +42,9 @@ FACTIONS = ["castle", "rampart", "tower", "inferno", "necropolis", "dungeon", "s
 NATIVE = {"castle": 2, "rampart": 2, "tower": 3, "inferno": 7, "necropolis": 0, "dungeon": 6,
           "stronghold": 5, "fortress": 4, "conflux": 2, "cove": 4, "factory": 11, "bulwark": 3}
 # most players a size can hold with this layout (zones need room for towns + treasure)
-MAX_PLAYERS = {36: 3, 72: 5, 108: 6, 144: 8, 180: 8, 216: 8, 252: 8}
+# measured capacity of the zone pipeline (H5); references reach 8 players even at S
+MAX_PLAYERS = {36: 4, 72: 8, 108: 8, 144: 8, 180: 8, 216: 8, 252: 8}
+MAX_PLAYERS_S_UNDERGROUND = 3
 SURFACE_TERRAINS = [0, 1, 2, 3, 4, 5, 7, 10, 11]          # no water/rock/subterranean
 UNDER_TERRAINS = [6, 6, 6, 0, 7, 5]                        # underground mostly subterranean
 
@@ -64,17 +66,63 @@ class GenError(Exception):
 # ======================================================================= settings
 class Settings:
     def __init__(self, size=72, players=2, underground=False, seed=1, profile=None, factions=None,
-                 name=None, water=None):
+                 name=None, water=None, allies=None):
         if size not in SIZES:
             raise GenError(f"size must be one of {SIZES}")
-        if not 2 <= players <= MAX_PLAYERS[size]:
-            raise GenError(f"players must be 2..{MAX_PLAYERS[size]} for size {size}")
+        if allies:                      # explicit AI team sizes fix the player count
+            players = 2 + sum(allies)
+        cap = MAX_PLAYERS_S_UNDERGROUND if (size == 36 and underground) else MAX_PLAYERS[size]
+        if not 2 <= players <= cap:
+            raise GenError(f"players must be 2..{cap} for size {size}{' with underground' if underground else ''}")
         self.size, self.players, self.underground, self.seed = size, players, underground, seed
         self.profile = profile or {}
         self.factions = factions
         self.name = name or f"mapgen {size} {players}p s{seed}"
         self.levels = 2 if underground else 1
         self.water = water          # None = take the profile's water share
+        # allies: None = free-for-all; [] = humans pair + random AI split; [a, b, ..] = AI team sizes
+        self.team_of = None
+        if allies is not None:
+            self.team_of = assign_teams(players, allies, random.Random(seed * 7919 + 1))
+
+
+def parse_allies(spec):
+    """'2:6' / '2:3,2,1' / '6' / '1,1,1' / 'random' -> list of AI team sizes ([] = random split)."""
+    if spec in (None, "", "random"):
+        return []
+    if ":" in spec:
+        humans, spec = spec.split(":", 1)
+        if humans.strip() != "2":
+            raise GenError("the human team is always 2 players (e.g. --allies 2:6)")
+    try:
+        sizes = [int(v) for v in spec.split(",") if v.strip()]
+    except ValueError:
+        raise GenError(f"bad --allies value {spec!r}; use e.g. 2:6, 2:1,1,1,1,1,1 or 2:3,2,1")
+    if not sizes or min(sizes) < 1:
+        raise GenError("AI team sizes must be >= 1")
+    return sizes
+
+
+def assign_teams(players, ai_teams, rng):
+    """team_of[player] for players 0..players-1. Team 0 = the two humans.
+
+    Ring positions are random relative to teams: in the allied references an ally is no
+    more likely than chance to be a player's nearest neighbour (H5).
+    """
+    n_ai = players - 2
+    if n_ai < 1:
+        raise GenError("--allies needs at least 3 players (2 humans + AI)")
+    if not ai_teams:                       # random split of the AI players
+        ai_teams, left = [], n_ai
+        while left:
+            k = rng.randint(1, left)
+            ai_teams.append(k)
+            left -= k
+    if sum(ai_teams) != n_ai:
+        raise GenError(f"AI team sizes {ai_teams} do not add up to {n_ai} AI players")
+    teams = [0, 0] + [t + 1 for t, k in enumerate(ai_teams) for _ in range(k)]
+    rng.shuffle(teams)
+    return teams
 
 
 # ======================================================================= 1. zone graph
@@ -1010,7 +1058,8 @@ def build_map(w: World, st: Settings, town_faction, tm, rng):
             fac = FACTIONS.index(town_faction[zone])
             ent = w.towns[zone][1]
             mask = 1 << fac
-            players.append({"can_human": 1, "can_ai": 1, "ai_tactic": 0, "faction_selectable": 0,
+            human = st.team_of is None or st.team_of[p] == 0
+            players.append({"can_human": int(human), "can_ai": 1, "ai_tactic": 0, "faction_selectable": 0,
                             "allowed_factions": bytes([mask & 0xFF, mask >> 8]), "random_faction": 0,
                             "has_main_town": 1, "generate_hero": 1, "main_town_type": fac,
                             "main_town_pos": ent, "random_hero": 1, "main_hero": 255,
@@ -1025,10 +1074,11 @@ def build_map(w: World, st: Settings, town_faction, tm, rng):
     m["header"] = {
         "any_players": 1, "size": st.size, "underground": int(st.underground),
         "name": st.name,
-        "description": (f"Generated by mapgen (seed {st.seed}). {st.players} players, "
+        "description": (f"Generated by mapgen (seed {st.seed}). {st.players} players"
+                        f"{team_text(st)}, "
                         f"{'with' if st.underground else 'no'} underground. Preferences from: {src}")[:2000],
         "difficulty": 1, "level_limit": 0, "players": players,
-        "victory": {"type": -1}, "loss": {"type": -1}, "teams": 0,
+        "victory": {"type": -1}, "loss": {"type": -1}, **team_header(st),
         "allowed_heroes#": hd["count"], "allowed_heroes": hd["value"],
         "placeholder_heroes#": 0, "placeholder_heroes": [],
         "disposed_heroes#": 0, "disposed_heroes": [],
@@ -1087,6 +1137,20 @@ def build_map(w: World, st: Settings, town_faction, tm, rng):
     return m
 
 
+def team_header(st):
+    if st.team_of is None:
+        return {"teams": 0}
+    tof = list(st.team_of) + [0] * (8 - len(st.team_of))
+    return {"teams": max(st.team_of) + 1, "team_of": bytes(tof)}
+
+
+def team_text(st):
+    if st.team_of is None:
+        return ""
+    sizes = [st.team_of.count(t) for t in range(1, max(st.team_of) + 1)]
+    return f" (allied: 2 humans vs AI teams {'+'.join(map(str, sizes))})"
+
+
 # ======================================================================= driver
 def generate(st: Settings, attempts: int = 8):
     """Generate-and-test: build variants of the seed until one passes validate + metrics."""
@@ -1141,18 +1205,23 @@ def generate_once(st: Settings, seed):
     return m, pack, info
 
 
-def settings_from(profile, size=None, players=None, underground=None, seed=1, factions=None, water=None):
+def settings_from(profile, size=None, players=None, underground=None, seed=1, factions=None, water=None,
+                  allies=None):
     """CLI values win; otherwise the preference profile decides; otherwise defaults."""
     if size is None:
         size = int(profile.get("size", 72))
         size = min(SIZES, key=lambda v: abs(v - size))
+    if allies:
+        players = 2 + sum(allies)
     if players is None:
         players = max(2, min(MAX_PLAYERS[size], int(profile.get("players", 2))))
+        if allies is not None:
+            players = max(players, 4)          # 2 humans + at least 2 AI
     if underground is None:
         underground = profile.get("underground", 0.0) >= 0.5
     if water is None and not profile:
         water = 0.0
-    return Settings(size, players, underground, seed, profile, factions, water=water)
+    return Settings(size, players, underground, seed, profile, factions, water=water, allies=allies)
 
 
 def main(argv=None):
@@ -1168,6 +1237,9 @@ def main(argv=None):
     ap.add_argument("--profile", help="precomputed profile JSON")
     ap.add_argument("--factions", help="comma list, e.g. cove,factory,bulwark")
     ap.add_argument("--template-out", help="also write the zone graph as .h3t")
+    ap.add_argument("--allies", nargs="?", const="random",
+                    help="you two on one team vs AI teams: 2:6 (one AI team), 2:1,1,1,1,1,1 (all unallied), "
+                         "2:3,2,1 (mixed); no value = random AI split")
     a = ap.parse_args(argv)
     profile = {}
     if a.profile:
@@ -1176,8 +1248,9 @@ def main(argv=None):
         from .profile import build_profile, expand
         profile = build_profile(expand(a.src))
     try:
+        allies = parse_allies(a.allies) if a.allies is not None else None
         st = settings_from(profile, a.size, a.players, a.underground, a.seed,
-                           a.factions.split(",") if a.factions else None, a.water)
+                           a.factions.split(",") if a.factions else None, a.water, allies)
     except GenError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2

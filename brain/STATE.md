@@ -7,8 +7,8 @@
 | Feature | Scenario-style map design, with an optional allied setup (refinement of the `hota-mapgen` generator) |
 | Slug | `scenario-design` |
 | Phase | `EXECUTE` (plan approved 2026-12-04) |
-| Active step | S2 — territories with optional allied teams |
-| Last result | H4: S1 done. Baseline: samples 7–16 features out of band (limit 4); classifier 0.87 (gate ≤ 0.75) |
+| Active step | S3 — geography: land, sea, ridges, rivers, underground rock |
+| Last result | H5: S2 done. `--allies` works; 6/6 allied maps pass `--check --teams`; V8 added; M+ hold 8 players |
 | Last updated | 2026-12-04 |
 
 ## Goal
@@ -48,8 +48,8 @@ Gate thresholds were chosen by the agent, as the user delegated it on 2026-12-04
     - `--allies 2:3,2,1` gives mixed AI teams.
     - `--allies` alone picks a random AI split.
   - The AI slots are computer-only; the header teams match the spec.
-  - Player count goes up to 8 on every size the references use (references have 8 players
-    on M and even S maps), so the current per-size player caps are loosened.
+  - Player count: 8 from M upward (done, H5). S holds 4 (3 with underground) until the S3
+    geography rework; the references reach 8 on S.
   - Team-level fairness passes: `python -m mapgen.metrics <map> --check --teams`.
 - [ ] **Representativeness:**
   - `python tools/design_gap.py --check <maps>`: each map has no more features outside the
@@ -102,4 +102,8 @@ Gate thresholds were chosen by the agent, as the user delegated it on 2026-12-04
 
 ## Next action
 
-S2: `--allies 2:<AI teams>`, raise the player caps to the reference range, and per-team balance in `metrics --teams`.
+S3: geography. Reference targets (H5/H6):
+- surface water median 24%, with 68% of maps above 10%;
+- rivers about 2% of land;
+- underground about 58% rock;
+- terrain patches 2.5–4 per 1000 land tiles.

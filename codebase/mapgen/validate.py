@@ -10,6 +10,8 @@ Checks (FAIL = hard error, WARN = reported only):
   V5 players     >= 2 playable players; each main town is a town owned by it     (FAIL)
   V6 visits      visitable tiles of objects are not blocked by another object   (WARN)
   V7 reach       every playable player's start can reach every other start      (FAIL)
+  V8 teams       if teams are set: every playable player has a team < teams and every team
+                 has a player; generated maps: all human slots on one team of 2   (FAIL)
 Exit code 0 when no map has a FAIL.
 """
 import argparse
@@ -115,6 +117,18 @@ def validate(m: dict, generated: bool = False) -> dict:
     groups = set(comps.values())
     put("V7", len(groups) == 1 and None not in groups,
         f"players split into components {comps}")
+    # V8
+    if hd.get("teams"):
+        nt, tof = hd["teams"], list(hd["team_of"])
+        act = [p for p, pl in enumerate(hd["players"]) if pl["can_human"] or pl["can_ai"]]
+        used = {tof[p] for p in act}
+        ok = all(tof[p] < nt for p in act) and used == set(range(nt))
+        msg = f"teams {nt}, team_of {[tof[p] for p in act]}"
+        if ok and generated:
+            hum = [p for p in act if hd["players"][p]["can_human"]]
+            ok = len(hum) == 2 and tof[hum[0]] == tof[hum[1]] and                 all(tof[p] != tof[hum[0]] for p in act if p not in hum)
+            msg += f"; human slots {hum}"
+        put("V8", ok, msg)
     res["ok"] = not res["fail"]
     return res
 

@@ -136,3 +136,48 @@
   - STATE representativeness criterion rewritten to the calibrated gate.
   - S1 DONE.
 
+
+### H5 — ATTEMPT — S2 allied teams, player caps, team metrics
+- **When:** 2026-12-04
+- **Step / branch:** S2 / main
+- **Hypothesis / intent:**
+  - `--allies 2:<AI team sizes>` maps onto the header (`teams`, `team_of`). Humans get
+    `can_human=1`; AI slots get `can_human=0, can_ai=1`.
+  - Team positions: in the 66 allied references, a human's nearest other town is an ally
+    in only 59/199 cases, and the median normalised rank of the nearest ally is 0.5. That is
+    no closer than random, so ring positions are shuffled relative to teams.
+  - Player caps can rise towards the reference range (8 players exist at 36 and 72) as far
+    as the zone pipeline can hold them.
+  - `metrics --teams` adds team exposure (distance from each team to its nearest enemy start).
+    Per-player fairness already bounds team-mean fairness.
+- **Action:**
+  - `mapgen/generate.py`: `--allies`, `parse_allies`, `assign_teams`, `team_header`, team
+    text in the description, and AI slots made computer-only.
+  - Player caps: `MAX_PLAYERS` raised to the measured capacity (S 4, S+underground 3, M and up 8).
+  - `mapgen/metrics.py`: `teams` / `team_fairness`, and `d_enemy` now counts only other teams;
+    `check(teams=True)`, `--teams`, `THRESHOLDS["team_fair"]`.
+  - `mapgen/validate.py`: V8.
+- **Check:**
+  ```
+  capacity probe (--allies, seed 1): S 4p ok; S 4p+ug, 6p, 8p fail ("no room for a town/gate");
+    M and L 4/6/8 players, with and without underground: all generated, no balance warning
+  python -m mapgen.metrics ../output/s2/al_*.h3m --check --teams   (seed 11)
+    al_108 2:1x6  teams d_enemy=1.09 mines_near=1.29  OK
+    al_108 2:3,2,1 teams d_enemy=1.09 mines_near=1.29  OK
+    al_108 2:6    teams d_enemy=1.02 mines_near=1.16  OK
+    al_72  2:1x6  teams d_enemy=1.27 mines_near=1.20  OK
+    al_72  2:3,2,1 teams d_enemy=1.20 mines_near=1.06  OK
+    al_72  2:6    teams d_enemy=1.03 mines_near=1.02  OK
+  python -m mapgen.validate ../output/s2 --generated     -> V1-V8 PASS 19/19
+  python -m mapgen.validate ../reference/maps           -> V8 PASS 105/105 (maps with teams)
+  free-for-all regression: 3/3 M 4p seeds pass metrics --check
+  tools/vcmi_load.py al_72_2_6, al_108_2_3_2_1          -> loaded, errors []
+  bad input: "2..3 for size 36 with underground"; "bad --allies value '3,a'" (exit 2)
+  ```
+- **Outcome:** WORKED
+- **Learned:**
+  - The zone ring holds 8 players from M upward; S is limited by town and gate room. S3's
+    geography rework may raise the S cap; the references reach 8 there.
+  - Per-team balance comes almost for free from per-player balance on the ring.
+- **Pruned:** S2 DONE; STATE criterion "player count up to 8 on every size" now reads M+ (S pending S3).
+

@@ -30,12 +30,13 @@ Copy the `.h3m` into `<HoMM3 folder>\Maps\` to play it.
 | `--out FILE` | output `.h3m` | required |
 | `--from PATH...` | preference input: `.h3m` files, folders, or `.txt` lists (one path per line) | none |
 | `--size N` | 36, 72, 108, 144, 180, 216, 252 | from `--from`, else 72 |
-| `--players N` | 2 to 3 (S), 5 (M), 6 (L), 8 (XL and up) | from `--from`, else 2 |
+| `--players N` | 2 to 4 (S; 3 with underground), 8 (M and up) | from `--from`, else 2 |
 | `--underground` / `--no-underground` | second level, joined by subterranean gates | from `--from`, else off |
 | `--water F` | share of land turned into lakes (0 to 0.35) | from `--from`, else 0 |
 | `--factions a,b,...` | player towns (castle, rampart, tower, inferno, necropolis, dungeon, stronghold, fortress, conflux, cove, factory, bulwark) | weighted by `--from`, every town possible |
 | `--seed N` | same seed and options give the same map | 1 |
 | `--template-out FILE` | also write the map's zone graph as a HotA `.h3t` template | off |
+| `--allies [2:A,B,..]` | allied game: the 2 human slots on one team against computer-only AI teams of sizes A, B, ... (`2:6` one AI team, `2:1,1,1,1,1,1` all unallied, no value = random split) | free-for-all |
 
 ## What a generated map looks like
 
@@ -67,7 +68,8 @@ and keeps the first one that passes:
 ```powershell
 python -m mapgen profile  <maps|folders|lists> --out profile.json   # preference profile of a selection
 python -m mapgen validate <maps> [--generated]                       # structure checks V1-V7
-python -m mapgen metrics  <maps> [--check]                           # balance numbers / thresholds
+python -m mapgen metrics  <maps> [--check] [--teams]                 # balance numbers / thresholds (--teams: allied setup)
+python tools\design_gap.py <maps> [--check] [--classify]            # how hand-made does a map look?
 python -m mapgen template <file.h3t> --show                          # read HotA templates
 python tools\batch_check.py --seeds 1-20 --size 72 --players 2 --load  # acceptance run
 python tools\minimap.py <map.h3m> [--level 1]                        # PNG minimap
