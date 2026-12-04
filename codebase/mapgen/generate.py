@@ -33,6 +33,7 @@ from h3m import write_map, encode, decode
 from . import library as L
 from . import tiles as TL
 from .grid import footprint, WATER, ROCK, TERRAIN_NAMES
+from . import geography as GEO
 from .strength import creatures
 from .template import Pack, TemplateMap, Zone, Connection, render as render_template
 
@@ -43,8 +44,10 @@ NATIVE = {"castle": 2, "rampart": 2, "tower": 3, "inferno": 7, "necropolis": 0, 
           "stronghold": 5, "fortress": 4, "conflux": 2, "cove": 4, "factory": 11, "bulwark": 3}
 # most players a size can hold with this layout (zones need room for towns + treasure)
 # measured capacity of the zone pipeline (H5); references reach 8 players even at S
-MAX_PLAYERS = {36: 4, 72: 8, 108: 8, 144: 8, 180: 8, 216: 8, 252: 8}
+MAX_PLAYERS = {36: 3, 72: 8, 108: 8, 144: 8, 180: 8, 216: 8, 252: 8}
 MAX_PLAYERS_S_UNDERGROUND = 3
+# S3 geography defaults = reference medians (design_gap, H6)
+DEFAULT_WATER, MAX_WATER, DEFAULT_UG_ROCK, RIVER_SHARE = 0.22, 0.45, 0.55, 0.02
 SURFACE_TERRAINS = [0, 1, 2, 3, 4, 5, 7, 10, 11]          # no water/rock/subterranean
 UNDER_TERRAINS = [6, 6, 6, 0, 7, 5]                        # underground mostly subterranean
 
@@ -226,12 +229,14 @@ def shape_zones(w: World, layout, rng):
     S = w.S
     for z in range(w.levels):
         noise = value_noise(S, rng)
+        # low-frequency octave: bends zone borders into organic shapes (S3)
+        low = value_noise(S, rng, cell=max(12, S // 5), amp=max(4.0, 0.05 * S))
         ids = [(zid, cx, cy, wt) for zid, (lv, cx, cy, wt) in layout.items() if lv == z]
         for y in range(S):
             for x in range(S):
                 best, bz = 1e18, 0
                 for zid, cx, cy, wt in ids:
-                    d = math.hypot(x - cx, y - cy) / wt + noise[y][x]
+                    d = math.hypot(x - cx, y - cy) / wt + noise[y][x] + low[y][x]
                     if d < best:
                         best, bz = d, zid
                 w.zone[z][y][x] = bz
@@ -249,6 +254,7 @@ def shape_zones(w: World, layout, rng):
                     if n >= 5:
                         new[y][x] = v
             w.zone[z] = new
+        drop_enclaves(w, z, ids)
         for y in range(S):
             for x in range(S):
                 me = w.zone[z][y][x]
@@ -260,6 +266,45 @@ def shape_zones(w: World, layout, rng):
                 if x == 0 or y == 0 or x == S - 1 or y == S - 1:
                     w.border[z][y][x] = True        # map edge acts as a wall too
                 w.zone_tiles.setdefault(me, []).append((x, y, z))
+
+
+def drop_enclaves(w, z, ids):
+    """Each zone keeps only its largest 4-connected piece; other pieces join the neighbour
+    zone they touch most."""
+    S = w.S
+    seen = [[False] * S for _ in range(S)]
+    pieces = {}
+    for y in range(S):
+        for x in range(S):
+            if seen[y][x]:
+                continue
+            zid = w.zone[z][y][x]
+            comp, q = [], [(x, y)]
+            seen[y][x] = True
+            while q:
+                cx, cy = q.pop()
+                comp.append((cx, cy))
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = cx + dx, cy + dy
+                    if 0 <= nx < S and 0 <= ny < S and not seen[ny][nx] and w.zone[z][ny][nx] == zid:
+                        seen[ny][nx] = True
+                        q.append((nx, ny))
+            pieces.setdefault(zid, []).append(comp)
+    for zid, comps in pieces.items():
+        comps.sort(key=len, reverse=True)
+        for comp in comps[1:]:
+            cnt = {}
+            cs = set(comp)
+            for (x, y) in comp:
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < S and 0 <= ny < S and (nx, ny) not in cs:
+                        v = w.zone[z][ny][nx]
+                        cnt[v] = cnt.get(v, 0) + 1
+            if cnt:
+                to = max(cnt.items(), key=lambda kv: kv[1])[0]
+                for (x, y) in comp:
+                    w.zone[z][y][x] = to
 
 
 # ======================================================================= 3. terrain
@@ -315,52 +360,6 @@ def smooth_terrain(w: World, z):
                     changed += 1
         if not changed:
             break
-
-
-def add_lakes(w: World, tm: TemplateMap, layout, rng, share):
-    """Grow water blobs inside zones (not on walls, passages or near the zone hub) until
-    `share` of the land is water. Start zones get half the share."""
-    if share < 0.03:
-        return 0
-    made = 0
-    for zn in tm.zones:
-        z = layout[zn.id][0]
-        if z != 0:
-            continue
-        tiles = [p for p in w.zone_tiles[zn.id]]
-        want = len(tiles) * share * (0.5 if zn.kind == "human" else 1.0)
-        cx, cy = centroid(w, zn.id)
-        ok = lambda x, y: (w.inside(x, y) and w.zone[z][y][x] == zn.id and not w.border[z][y][x]
-                           and not w.reserved[z][y][x] and math.hypot(x - cx, y - cy) > 7
-                           and all(w.inside(x + dx, y + dy) and not w.border[z][y + dy][x + dx]
-                                   for dx, dy in TL.NB8))
-        got, tries = 0, 0
-        while got < want and tries < 40:
-            tries += 1
-            sx, sy, _ = rng.choice(tiles)
-            if not ok(sx, sy):
-                continue
-            blob = min(want - got, rng.randint(20, 90))
-            q, seen = [(sx, sy)], {(sx, sy)}
-            while q and blob > 0:
-                x, y = q.pop(rng.randrange(len(q)))
-                if w.terrain[z][y][x] != WATER:
-                    w.terrain[z][y][x] = WATER
-                    got += 1
-                    blob -= 1
-                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    n = (x + dx, y + dy)
-                    if n not in seen and ok(*n):
-                        seen.add(n)
-                        q.append(n)
-        made += got
-    smooth_terrain(w, 0)
-    # smoothing may have flooded a reserved corridor or wall: restore land there
-    for y in range(w.S):
-        for x in range(w.S):
-            if w.terrain[0][y][x] == WATER and (w.reserved[0][y][x] or w.border[0][y][x]):
-                w.terrain[0][y][x] = w.zone_terrain[w.zone[0][y][x]]
-    return made
 
 
 # ======================================================================= placement core
@@ -992,7 +991,8 @@ def place_obstacles(w: World, rng, target_share):
     for z in range(w.levels):
         for y in range(w.S):
             for x in range(w.S):
-                if w.border[z][y][x] and not w.reserved[z][y][x] and w.occ[z][y][x] == -1:
+                if (w.border[z][y][x] and not w.reserved[z][y][x] and w.occ[z][y][x] == -1
+                        and w.terrain[z][y][x] not in (WATER, ROCK)):
                     holes += 1
     return holes
 
@@ -1026,7 +1026,8 @@ def plug_holes(w: World):
     for z in range(w.levels):
         for y in range(w.S):
             for x in range(w.S):
-                if w.border[z][y][x] and not w.reserved[z][y][x] and w.occ[z][y][x] == -1:
+                if (w.border[z][y][x] and not w.reserved[z][y][x] and w.occ[z][y][x] == -1
+                        and w.terrain[z][y][x] not in (WATER, ROCK)):       # water/rock already wall
                     done = False
                     for t, _, n in sorted(obstacles_for(w.terrain[z][y][x]), key=lambda o: o[2]):
                         bl, _ = tmpl_tiles(t, 0, 0)
@@ -1102,6 +1103,8 @@ def build_map(w: World, st: Settings, town_faction, tm, rng):
     for z in range(st.levels):
         views, misses = TL.paint(w.terrain[z], S, rng)
         rv = TL.paint_roads(w.road[z], S, rng)
+        river = getattr(w, "river", None)
+        riv = TL.paint_rivers(river[z], S, rng) if river else None
         for y in range(S):
             for x in range(S):
                 i = ((z * S + y) * S + x) * 7
@@ -1112,6 +1115,10 @@ def build_map(w: World, st: Settings, town_faction, tm, rng):
                     tiles[i + 4] = w.road[z][y][x]
                     tiles[i + 5] = rv[y][x][0]
                     fl |= rv[y][x][1]
+                if riv and river[z][y][x]:
+                    tiles[i + 2] = river[z][y][x]
+                    tiles[i + 3] = riv[y][x][0]
+                    fl |= riv[y][x][1]
                 tiles[i + 6] = fl
     m["terrain"] = {"tiles": bytes(tiles)}
     # templates + objects (H3 editors list objects top-to-bottom; keep that order)
@@ -1187,8 +1194,13 @@ def generate_once(st: Settings, seed):
     town_faction = {zn.id: factions[zn.owner - 1] for zn in tm.zones if zn.kind == "human"}
     assign_terrain(w, tm, layout, town_faction, rng)
     carve_passages(w, tm, layout, rng)
-    water = min(st.profile.get("water_share", 0.0), 0.35) if st.water is None else st.water
-    add_lakes(w, tm, layout, rng, water)
+    # S3 geography: sea and coasts, caves, terrain patches, rivers
+    water = st.profile.get("water_share", DEFAULT_WATER) if st.water is None else st.water
+    room = st.size * st.size / st.players          # crowded maps (S with 4 players) keep more land
+    GEO.add_sea(w, rng, min(water, MAX_WATER) * min(1.0, room / 600))
+    GEO.carve_caves(w, rng, st.profile.get("ug_rock", DEFAULT_UG_ROCK))
+    GEO.add_patches(w, rng, GEO.terrain_weights(st.profile, SURFACE_TERRAINS))
+    GEO.add_rivers(w, rng, RIVER_SHARE)
     if st.underground:
         place_gates(w, tm, layout, rng)          # before treasure fills the zones
     town_faction = populate(w, tm, layout, factions, rng)
@@ -1219,8 +1231,6 @@ def settings_from(profile, size=None, players=None, underground=None, seed=1, fa
             players = max(players, 4)          # 2 humans + at least 2 AI
     if underground is None:
         underground = profile.get("underground", 0.0) >= 0.5
-    if water is None and not profile:
-        water = 0.0
     return Settings(size, players, underground, seed, profile, factions, water=water, allies=allies)
 
 
@@ -1231,7 +1241,7 @@ def main(argv=None):
     ap.add_argument("--players", type=int, help="2..8 (default: from --from, else 2)")
     ap.add_argument("--underground", action="store_true", default=None)
     ap.add_argument("--no-underground", dest="underground", action="store_false")
-    ap.add_argument("--water", type=float, help="water share 0..0.35 (default: from --from, else 0)")
+    ap.add_argument("--water", type=float, help="surface water share 0..0.45 (default: from --from, else 0.22)")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--from", dest="src", nargs="*", help="maps / folders / list files used as preference")
     ap.add_argument("--profile", help="precomputed profile JSON")

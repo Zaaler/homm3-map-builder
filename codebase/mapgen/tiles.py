@@ -10,6 +10,7 @@ Instead of hand-coding the H3 transition rules, we count, over all reference til
     terrain key  = (terrain, n0..n7) with n = 0 same terrain, 1 sand, 2 water, 3 rock,
                    4 dirt, 5 other land (neighbours outside the map count as "same")
     road key     = (road type, 4 bits: road on N, E, S, W)
+    river key    = (river type, 4 bits: river on N, E, S, W)   (same idea; flag bits 2/3)
 
 and pick from that empirical distribution when painting a generated map. Unseen patterns
 fall back to coarser keys (same / different only), then to interior frames.
@@ -64,6 +65,7 @@ def build(paths):
     fine = defaultdict(Counter)
     crs = defaultdict(Counter)
     roads = defaultdict(Counter)
+    rivers = defaultdict(Counter)
     n = 0
     for p in paths:
         p = Path(p)
@@ -76,6 +78,7 @@ def build(paths):
                 base = z * size * size * 7
                 ter = [[tiles[base + (y * size + x) * 7] for x in range(size)] for y in range(size)]
                 road = [[tiles[base + (y * size + x) * 7 + 4] for x in range(size)] for y in range(size)]
+                river = [[tiles[base + (y * size + x) * 7 + 2] for x in range(size)] for y in range(size)]
                 for y in range(size):
                     for x in range(size):
                         i = base + (y * size + x) * 7
@@ -87,11 +90,15 @@ def build(paths):
                         if road[y][x]:
                             r, bits = road_key(road, x, y, size)
                             roads[f"{r}:{bits}"][f"{tiles[i + 5]}:{flags & 0x30}"] += 1
+                        if river[y][x]:
+                            r, bits = road_key(river, x, y, size)
+                            rivers[f"{r}:{bits}"][f"{tiles[i + 3]}:{flags & 0x0C}"] += 1
             n += 1
     out = {"maps": n,
            "fine": {k: dict(v.most_common(12)) for k, v in fine.items()},
            "coarse": {k: dict(v.most_common(12)) for k, v in crs.items()},
-           "road": {k: dict(v.most_common(6)) for k, v in roads.items()}}
+           "road": {k: dict(v.most_common(6)) for k, v in roads.items()},
+           "river": {k: dict(v.most_common(6)) for k, v in rivers.items()}}
     DATA.mkdir(exist_ok=True)
     PATH.write_text(json.dumps(out, separators=(",", ":")))
     print(n, "maps;", len(out["fine"]), "fine keys,", len(out["coarse"]), "coarse keys,",
@@ -141,6 +148,21 @@ def paint_roads(road, size, rng):
                 d = T["road"].get(f"{r}:{bits}")
                 if d is None:
                     d = max((v for k, v in T["road"].items() if k.startswith(f"{r}:")), key=lambda v: sum(v.values()))
+                out[y][x] = _pick(d, rng)
+    return out
+
+
+def paint_rivers(river, size, rng):
+    """[[(view, flag bits)]] for a river grid (one level); 0 = no river."""
+    T = table()
+    out = [[(0, 0)] * size for _ in range(size)]
+    for y in range(size):
+        for x in range(size):
+            if river[y][x]:
+                r, bits = road_key(river, x, y, size)
+                d = T["river"].get(f"{r}:{bits}")
+                if d is None:
+                    d = max((v for k, v in T["river"].items() if k.startswith(f"{r}:")), key=lambda v: sum(v.values()))
                 out[y][x] = _pick(d, rng)
     return out
 

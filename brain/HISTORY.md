@@ -137,7 +137,7 @@
   - S1 DONE.
 
 
-### H5 — ATTEMPT — S2 allied teams, player caps, team metrics
+### H5 — ATTEMPT — S2 allied teams, player caps, team metrics   <!-- PARTLY INVALIDATED by H6: S cap is 3, not 4 -->
 - **When:** 2026-12-04
 - **Step / branch:** S2 / main
 - **Hypothesis / intent:**
@@ -180,4 +180,65 @@
     geography rework may raise the S cap; the references reach 8 there.
   - Per-team balance comes almost for free from per-player balance on the ring.
 - **Pruned:** S2 DONE; STATE criterion "player count up to 8 on every size" now reads M+ (S pending S3).
+
+
+### H6 — ATTEMPT — S3 geography (sea, caves, patches, rivers, organic zones)
+- **When:** 2026-12-04
+- **Step / branch:** S3 / main
+- **Hypothesis / intent:** reference targets from the design_gap cache:
+  - surface water median 0.23–0.24 (p90 0.50; 239/349 maps above 10%);
+  - underground rock median 0.58;
+  - rivers median 0.019–0.022 of land;
+  - terrain patches 2.5–4.1 per 1000 land tiles;
+  - land masses median 1–2.
+
+  A new `mapgen/geography.py` provides:
+  - **sea** at the map edge and along zone borders (zone cores and corridors kept);
+  - **caves**: rock outside a noisy core per underground zone, with corridors dug to the core;
+  - **patches**: one secondary-terrain blob per ~350 zone tiles;
+  - **rivers** from a zone's border to its water, never on border tiles, so walls stay closed.
+
+  Also a low-frequency noise octave plus enclave removal for organic zone outlines, and river
+  sprites learned like the roads (`tiles.json` "river": 64 keys). The default water becomes 0.22.
+- **Action:**
+  - New `mapgen/geography.py` (add_sea, carve_caves, add_patches, add_rivers, terrain_weights).
+  - `generate.py`:
+    - `shape_zones` gets a low-frequency octave plus `drop_enclaves`;
+    - the pipeline calls GEO;
+    - `add_lakes` removed (dead);
+    - rivers written to tile bytes 2/3 and flags 2/3;
+    - wall-hole checks skip water and rock (water borders are walls; before this they would
+      have been turned to rock);
+    - the defaults DEFAULT_WATER 0.22, MAX_WATER 0.45, DEFAULT_UG_ROCK 0.55, RIVER_SHARE 0.02;
+    - water scaled by room per player (S*S/P < 600).
+  - `tiles.py`: river sprite learning plus `paint_rivers`. `tiles.json` rebuilt; fine, coarse
+    and road tables are byte-identical.
+  - Tuning in two rounds:
+    - patches: 1 per 350 tiles, then 450, then area/650 with random rounding, size 25–70;
+    - caves: two noise octaves.
+- **Check:**
+  ```
+  matrix (10 configs x 2 seeds, S..XL, +-underground, ffa + allied 2:6 / 2:1x6 / 2:3,2,1):
+    all generated; validate --generated 22/22 V1-V8 PASS
+    metrics --check: 18/18 OK after the S cap fix (S 4p failed: see below)
+    design_gap geography features, 18 maps: water_share, river_share, ug_rock (8 ug maps),
+      land_masses: 0 out of band. terr_window 6 above / terr_patches 3 above before the patch retune;
+      after it: M/L/XL in band, S 1 of 3 above on each
+    vcmi_load: S3ug, M8 allied, L8ug allied, XL6ug -> loaded, errors []
+    river tiles e.g. 81 on M 8p
+  S 4p: fails balance (fairness d_wood/d_ore, visitable density) with water 0.22, with water
+    scaled down, AND before S3 (output/s2/cap_36_4: fairness d_gold 4.18, progression inverted).
+  ```
+- **Outcome:** WORKED
+- **Learned:**
+  - **H5 was wrong about S holding 4 players.** Its probe read only the last output line,
+    but `generate` prints its warning before the JSON. Cap S = 3, as before S2. Always check
+    generated maps with `metrics --check`, not the generator's printout.
+  - Water placed at edges and borders gives continents with coasts. Land masses stay 1
+    (refs median 1–2), so no boats are needed.
+  - On S maps, 5 zones with their own terrains already saturate terrain variety.
+- **Pruned:**
+  - STATE: player-count line set to S 3.
+  - README: `--players`, `--water`.
+  - S3 DONE.
 

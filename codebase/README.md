@@ -30,9 +30,9 @@ Copy the `.h3m` into `<HoMM3 folder>\Maps\` to play it.
 | `--out FILE` | output `.h3m` | required |
 | `--from PATH...` | preference input: `.h3m` files, folders, or `.txt` lists (one path per line) | none |
 | `--size N` | 36, 72, 108, 144, 180, 216, 252 | from `--from`, else 72 |
-| `--players N` | 2 to 4 (S; 3 with underground), 8 (M and up) | from `--from`, else 2 |
+| `--players N` | 2 to 3 (S), 8 (M and up) | from `--from`, else 2 |
 | `--underground` / `--no-underground` | second level, joined by subterranean gates | from `--from`, else off |
-| `--water F` | share of land turned into lakes (0 to 0.35) | from `--from`, else 0 |
+| `--water F` | share of the surface that is sea, lakes and coast (0 to 0.45) | from `--from`, else 0.22 (reference median) |
 | `--factions a,b,...` | player towns (castle, rampart, tower, inferno, necropolis, dungeon, stronghold, fortress, conflux, cove, factory, bulwark) | weighted by `--from`, every town possible |
 | `--seed N` | same seed and options give the same map | 1 |
 | `--template-out FILE` | also write the map's zone graph as a HotA `.h3t` template | off |

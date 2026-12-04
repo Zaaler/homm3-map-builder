@@ -78,7 +78,7 @@ references, it is learned, not hand-tuned.
   - and the header teams match the request (validate V8, new).
 
 ### S3 — Geography: land, sea, ridges, rivers, underground rock
-- **Status:** IN-PROGRESS
+- **Status:** DONE (evidence: H6)
 - **Goal:**
   - Region shapes come from noise-warped growth, not round blobs.
   - Mountain ridges and water bodies form the borders between regions.
@@ -94,7 +94,7 @@ references, it is learned, not hand-tuned.
   - and validate plus load pass.
 
 ### S4 — One connected road network
-- **Status:** TODO
+- **Status:** IN-PROGRESS
 - **Goal:**
   - Roads form a graph over towns, mine groups, gates, shipyards and key sites.
   - It is built as a minimum spanning tree plus a few loops, routed by terrain cost.
