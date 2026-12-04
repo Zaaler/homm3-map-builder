@@ -27,6 +27,15 @@ Features (per map; land = not water, not rock):
   water_share      water / all surface tiles
   land_masses      surface land components of >= 2% of the surface
   ug_rock          rock share of the underground (underground maps only)
+  obst_native      share of obstacle tiles whose sprite is native to the terrain under it
+                   (>= 15% of that sprite's reference placements are on that terrain;
+                   table data/obstacle_terrain.json, built by --build)
+  obst_big         share of obstacle tiles belonging to sprites that block >= 8 tiles
+  obst_variety     mean distinct sprites / obstacles in 8x8 windows with >= 4 obstacles
+  obst_range       tile-weighted median size of 8-connected obstacle masses (log10 tiles)
+  coast_straight   share of land/water edges lying in straight runs of >= 6 tiles
+  road_straight    share of road tiles in straight runs of >= 8 tiles
+  river_straight   share of river tiles in straight runs of >= 6 tiles
   sc_*             scenario fields (reported, not gated): teams, victory/loss, events, rumors,
                    description length
 """
@@ -57,6 +66,12 @@ from mapgen.objmix import CATS, category  # noqa: E402
 GATED = ["road_share", "road_frag", "road_main", "road_link", "road_ends", "river_share", "road_dist_med", "obst_cluster",
          "obst_per_100", "open_share", "guards_per_100", "terr_window", "terr_patches",
          "water_share", "land_masses", "ug_rock"] + [f"mix_{c}" for c, _ in CATS]
+# visual realism (map-refinement-visual): what the sprite renders showed
+REALISM = ["obst_native", "obst_big", "obst_variety", "obst_range", "coast_straight", "road_straight",
+           "river_straight"]
+GATED += REALISM
+NATIVE = Path(__file__).resolve().parents[1] / "mapgen" / "data" / "obstacle_terrain.json"
+NATIVE_MIN = 0.15        # a sprite is native on a terrain holding >= 15% of its reference placements
 
 
 # ---- feature extraction ---------------------------------------------------------------------
@@ -252,7 +267,159 @@ def features(m):
     f["sc_events"] = len(m.get("events") or [])
     f["sc_rumors"] = len(m.get("rumors") or [])
     f["sc_desc_len"] = len(h.get("description") or "")
+    f.update(realism(m, g, tiles))
     return f
+
+
+# ---- visual realism (map-refinement-visual) ---------------------------------------------------
+def obstacle_records(m, g):
+    """[(def name, z, blocked tiles, terrain under most of them)] for every obstacle object."""
+    from mapgen.grid import footprint
+    S = g.size
+    out = []
+    for o in m["objects"]:
+        t = m["templates"][o["template"]]
+        if category(t["id"]) != "obstacle":
+            continue
+        ax, ay, z = o["pos"]
+        if z >= g.levels:
+            continue
+        bl = [(ax - dx, ay - dy) for dx, dy, b, _ in footprint(t) if b]
+        bl = [(x, y) for x, y in bl if 0 <= x < S and 0 <= y < S]
+        if not bl:
+            continue
+        ter = Counter(g.terrain[z][y][x] for x, y in bl).most_common(1)[0][0]
+        out.append((t["def"].lower(), z, bl, ter))
+    return out
+
+
+_native = None
+
+
+def native_table():
+    global _native
+    if _native is None:
+        _native = json.loads(NATIVE.read_text()) if NATIVE.exists() else {}
+    return _native
+
+
+def _runs_share(cells, min_run):
+    """Share of cells in a horizontal or vertical run of >= min_run cells."""
+    if not cells:
+        return None
+    hit = set()
+    for axis in (0, 1):
+        for c in cells:
+            prev = (c[0] - 1, c[1]) if axis == 0 else (c[0], c[1] - 1)
+            if prev in cells:
+                continue
+            run = [c]
+            while True:
+                n = (run[-1][0] + 1, run[-1][1]) if axis == 0 else (run[-1][0], run[-1][1] + 1)
+                if n not in cells:
+                    break
+                run.append(n)
+            if len(run) >= min_run:
+                hit.update(run)
+    return len(hit) / len(cells)
+
+
+def realism(m, g, tiles):
+    import math
+    S, L = g.size, g.levels
+    f = {}
+    recs = obstacle_records(m, g)
+    nat = native_table()
+    known = tot = 0
+    for d, _, bl, ter in recs:
+        row = nat.get(d)
+        if not row:
+            continue
+        n = sum(row.values())
+        tot += len(bl)
+        if row.get(str(ter), 0) / n >= NATIVE_MIN:
+            known += len(bl)
+    f["obst_native"] = known / tot if tot else None
+    alltiles = sum(len(r[2]) for r in recs)
+    f["obst_big"] = sum(len(r[2]) for r in recs if len(r[2]) >= 8) / alltiles if alltiles else None
+    win = {}
+    for d, z, bl, _ in recs:
+        x, y = bl[0]
+        win.setdefault((z, x // 8, y // 8), []).append(d)
+    ratios = [len(set(v)) / len(v) for v in win.values() if len(v) >= 4]
+    f["obst_variety"] = statistics.mean(ratios) if ratios else None
+    sizes_w = []
+    for z in range(L):
+        cells = {c for d, zz, bl, _ in recs if zz == z for c in bl}
+        sizes, lab = _components(cells)
+        sizes_w += [sizes[k] for k in lab.values()]
+    f["obst_range"] = math.log10(statistics.median(sizes_w)) if sizes_w else None
+    # coastline straightness (surface): edges between water and land, as cells of an edge grid
+    hz, vt = set(), set()
+    for y in range(S):
+        for x in range(S):
+            w0 = g.terrain[0][y][x] == WATER
+            if x + 1 < S and w0 != (g.terrain[0][y][x + 1] == WATER):
+                vt.add((y, x))           # vertical edge after column x; runs go down the rows
+            if y + 1 < S and w0 != (g.terrain[0][y + 1][x] == WATER):
+                hz.add((x, y))           # horizontal edge below row y; runs go along x
+    edges = len(hz) + len(vt)
+    if edges:
+        sh = _runs_share_axis(hz, 6) * len(hz) + _runs_share_axis(vt, 6) * len(vt)
+        f["coast_straight"] = sh / edges
+    else:
+        f["coast_straight"] = None
+    road = [set() for _ in range(L)]
+    for z in range(L):
+        for y in range(S):
+            for x in range(S):
+                if tiles[((z * S + y) * S + x) * 7 + 4]:
+                    road[z].add((x, y))
+    n = sum(len(r) for r in road)
+    f["road_straight"] = (sum(_runs_share(r, 8) * len(r) for r in road if r) / n) if n else None
+    riv = [{(x, y) for y in range(S) for x in range(S) if tiles[((z * S + y) * S + x) * 7 + 2]} for z in range(L)]
+    n = sum(len(r) for r in riv)
+    f["river_straight"] = (sum(_runs_share(r, 6) * len(r) for r in riv if r) / n) if n else None
+    return f
+
+
+def _runs_share_axis(cells, min_run):
+    """Like _runs_share, along the first coordinate only (edge grids)."""
+    if not cells:
+        return 0.0
+    hit = 0
+    for c in cells:
+        if (c[0] - 1, c[1]) in cells:
+            continue
+        k = 1
+        while (c[0] + k, c[1]) in cells:
+            k += 1
+        if k >= min_run:
+            hit += k
+    return hit / len(cells)
+
+
+def build_native(zips):
+    """data/obstacle_terrain.json: sprite -> {terrain: placements} over all references."""
+    tab = {}
+    seen = set()
+    for name, get in iter_refs(zips):
+        key = Path(name).name.lower()
+        if key in seen:
+            continue
+        try:
+            m = get()
+            g = build_grid(m)
+        except Exception:  # noqa: BLE001
+            continue
+        seen.add(key)
+        for d, _, _, ter in obstacle_records(m, g):
+            row = tab.setdefault(d, {})
+            row[str(ter)] = row.get(str(ter), 0) + 1
+    NATIVE.write_text(json.dumps(tab, indent=0, sort_keys=True))
+    global _native
+    _native = tab
+    print(f"{len(tab)} obstacle sprites -> {NATIVE}")
 
 
 # ---- reference corpus -----------------------------------------------------------------------
@@ -282,6 +449,7 @@ def iter_refs(zips):
 
 
 def build(zips):
+    build_native(zips)                  # realism: which terrain each obstacle sprite belongs on
     out, seen = {}, set()
     for name, get in iter_refs(zips):
         key = Path(name).name.lower()

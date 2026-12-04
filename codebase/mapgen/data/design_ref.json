@@ -31,7 +31,14 @@
 "sc_loss": -1,
 "sc_events": 13,
 "sc_rumors": 10,
-"sc_desc_len": 289
+"sc_desc_len": 289,
+"obst_native": 0.6696697904516752,
+"obst_big": 0.3180227647508346,
+"obst_variety": 0.884707625053285,
+"obst_range": 2.515873843711679,
+"coast_straight": 0.21987951807228914,
+"road_straight": 0.14522821576763487,
+"river_straight": 0.2955801104972376
 },
 "500 Crystals.h3m": {
 "size": 72,
@@ -65,7 +72,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 155
+"sc_desc_len": 155,
+"obst_native": 0.8561643835616438,
+"obst_big": 0.3797564687975647,
+"obst_variety": 0.6759245786150866,
+"obst_range": 1.9590413923210936,
+"coast_straight": 0.14728682170542637,
+"road_straight": 0.0,
+"river_straight": 0.2558139534883721
 },
 "[HotA] A Cold Day In Hell.h3m": {
 "size": 72,
@@ -99,7 +113,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 160
+"sc_desc_len": 160,
+"obst_native": 0.8620812544547398,
+"obst_big": 0.07840342124019957,
+"obst_variety": 0.9410427391687811,
+"obst_range": 2.184691430817599,
+"coast_straight": 0.0962800875273523,
+"road_straight": 0.12954186413902052,
+"river_straight": 0.0
 },
 "[HotA] A New Day Tomorrow.h3m": {
 "size": 180,
@@ -133,7 +154,14 @@
 "sc_loss": -1,
 "sc_events": 10,
 "sc_rumors": 0,
-"sc_desc_len": 275
+"sc_desc_len": 275,
+"obst_native": 0.89407909353477,
+"obst_big": 0.034658964674516776,
+"obst_variety": 0.9175840231478187,
+"obst_range": 1.462397997898956,
+"coast_straight": 0.003094059405940594,
+"road_straight": 0.03178928247048138,
+"river_straight": 0.03888888888888889
 },
 "[HotA] Air Supremacy.h3m": {
 "size": 72,
@@ -167,7 +195,14 @@
 "sc_loss": -1,
 "sc_events": 6,
 "sc_rumors": 0,
-"sc_desc_len": 233
+"sc_desc_len": 233,
+"obst_native": 0.8180132450331126,
+"obst_big": 0.13695364238410596,
+"obst_variety": 0.9161322413716394,
+"obst_range": 1.8388490907372552,
+"coast_straight": 0.045454545454545456,
+"road_straight": 0.05379746835443038,
+"river_straight": 0.08520179372197309
 },
 "[HotA] Air Tyrants.h3m": {
 "size": 36,
@@ -201,7 +236,14 @@
 "sc_loss": -1,
 "sc_events": 4,
 "sc_rumors": 0,
-"sc_desc_len": 221
+"sc_desc_len": 221,
+"obst_native": 0.7653061224489796,
+"obst_big": 0.14285714285714285,
+"obst_variety": 0.924781741419553,
+"obst_range": 1.8129133566428555,
+"coast_straight": null,
+"road_straight": 0.08737864077669903,
+"river_straight": 0.15384615384615385
 },
 "[HotA] Around the Bay.h3m": {
 "size": 72,
@@ -235,7 +277,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 101
+"sc_desc_len": 101,
+"obst_native": 0.8355481727574751,
+"obst_big": 0.12846068660022147,
+"obst_variety": 0.9193671712902483,
+"obst_range": 1.4471580313422192,
+"coast_straight": 0.026881720430107527,
+"road_straight": null,
+"river_straight": 0.05660377358490566
 },
 "[HotA] Barren Lands.h3m": {
 "size": 216,
@@ -269,7 +318,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 15,
-"sc_desc_len": 218
+"sc_desc_len": 218,
+"obst_native": 0.8120672144769643,
+"obst_big": 0.18105438094358786,
+"obst_variety": 0.848837996781858,
+"obst_range": 2.8870543780509568,
+"coast_straight": 0.056654863570089566,
+"road_straight": 0.16114950891233176,
+"river_straight": 0.2759680393362016
 },
 "[HotA] Bay of Broken Ships.h3m": {
 "size": 72,
@@ -303,7 +359,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 209
+"sc_desc_len": 209,
+"obst_native": 0.7923008057296329,
+"obst_big": 0.05640107430617726,
+"obst_variety": 0.952716655525272,
+"obst_range": 1.9444826721501687,
+"coast_straight": 0.0,
+"road_straight": 0.0,
+"river_straight": 0.0
 },
 "[HotA] Before the Storm.h3m": {
 "size": 72,
@@ -337,7 +400,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 212
+"sc_desc_len": 212,
+"obst_native": 0.9508670520231214,
+"obst_big": 0.02697495183044316,
+"obst_variety": 0.9416466346153846,
+"obst_range": 1.2304489213782739,
+"coast_straight": 0.0,
+"road_straight": 0.018626309662398137,
+"river_straight": null
 },
 "[HotA] Beltway.h3m": {
 "size": 72,
@@ -371,7 +441,14 @@
 "sc_loss": -1,
 "sc_events": 4,
 "sc_rumors": 0,
-"sc_desc_len": 280
+"sc_desc_len": 280,
+"obst_native": 0.94158442251267,
+"obst_big": 0.06748466257668712,
+"obst_variety": 0.9619671604230168,
+"obst_range": 1.6434526764861874,
+"coast_straight": 0.019867549668874173,
+"road_straight": 0.07733333333333334,
+"river_straight": 0.09774436090225563
 },
 "[HotA] Beware of Demons!.h3m": {
 "size": 36,
@@ -405,7 +482,14 @@
 "sc_loss": -1,
 "sc_events": 7,
 "sc_rumors": 0,
-"sc_desc_len": 158
+"sc_desc_len": 158,
+"obst_native": 0.9003181336161188,
+"obst_big": 0.088016967126193,
+"obst_variety": 0.9738531144781145,
+"obst_range": 2.146128035678238,
+"coast_straight": 0.0,
+"road_straight": null,
+"river_straight": 0.0
 },
 "[HotA] Blazing Archipelago.h3m": {
 "size": 108,
@@ -439,7 +523,14 @@
 "sc_loss": -1,
 "sc_events": 4,
 "sc_rumors": 0,
-"sc_desc_len": 172
+"sc_desc_len": 172,
+"obst_native": 0.8881798845335764,
+"obst_big": 0.04740200546946217,
+"obst_variety": 0.9643838353944068,
+"obst_range": 1.5563025007672873,
+"coast_straight": 0.003194888178913738,
+"road_straight": 0.0,
+"river_straight": 0.05714285714285714
 },
 "[HotA] Broken Compass.h3m": {
 "size": 108,
@@ -473,7 +564,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 230
+"sc_desc_len": 230,
+"obst_native": 0.9443406798655211,
+"obst_big": 0.0672394471423235,
+"obst_variety": 0.9114685465009493,
+"obst_range": 1.8388490907372552,
+"coast_straight": 0.013783597518952447,
+"road_straight": 0.02009456264775414,
+"river_straight": null
 },
 "[HotA] Captive.h3m": {
 "size": 36,
@@ -507,7 +605,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 187
+"sc_desc_len": 187,
+"obst_native": 0.9095238095238095,
+"obst_big": 0.05476190476190476,
+"obst_variety": 0.9563453386552802,
+"obst_range": 2.1903316981702914,
+"coast_straight": 0.0,
+"road_straight": 0.0,
+"river_straight": 0.0
 },
 "[HotA] Carnival of the Abyss.h3m": {
 "size": 72,
@@ -541,7 +646,14 @@
 "sc_loss": 1,
 "sc_events": 11,
 "sc_rumors": 0,
-"sc_desc_len": 221
+"sc_desc_len": 221,
+"obst_native": 0.8887938408896493,
+"obst_big": 0.0474764756201882,
+"obst_variety": 0.9156653677002037,
+"obst_range": 2.3636119798921444,
+"coast_straight": 0.0,
+"road_straight": 0.0,
+"river_straight": null
 },
 "[HotA] Carpe Jugulum.h3m": {
 "size": 72,
@@ -575,7 +687,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 190
+"sc_desc_len": 190,
+"obst_native": 0.9067887931034483,
+"obst_big": 0.014547413793103448,
+"obst_variety": 0.9251726185078588,
+"obst_range": 1.7708520116421442,
+"coast_straight": 0.013574660633484163,
+"road_straight": 0.0,
+"river_straight": 0.0
 },
 "[HotA] Challenge.h3m": {
 "size": 72,
@@ -609,7 +728,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 217
+"sc_desc_len": 217,
+"obst_native": 0.8998054474708171,
+"obst_big": 0.1835278858625162,
+"obst_variety": 0.955878154956943,
+"obst_range": 1.6127838567197355,
+"coast_straight": 0.023872679045092837,
+"road_straight": 0.3228346456692913,
+"river_straight": 0.1956521739130435
 },
 "[HotA] Claws.h3m": {
 "size": 72,
@@ -643,7 +769,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 190
+"sc_desc_len": 190,
+"obst_native": 0.7902559867877786,
+"obst_big": 0.19570602807597026,
+"obst_variety": 0.9272794389073459,
+"obst_range": 1.462397997898956,
+"coast_straight": 0.1796875,
+"road_straight": 0.0,
+"river_straight": 0.18181818181818182
 },
 "[HotA] Daggerwin Valley.h3m": {
 "size": 180,
@@ -677,7 +810,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 15,
-"sc_desc_len": 189
+"sc_desc_len": 189,
+"obst_native": 0.8088658246842566,
+"obst_big": 0.2502813555083156,
+"obst_variety": 0.8874564191729555,
+"obst_range": 4.2396747876467815,
+"coast_straight": 0.14525646845211077,
+"road_straight": 0.06010588601681719,
+"river_straight": 0.11414790996784566
 },
 "[HotA] Dead Man's Tales.h3m": {
 "size": 144,
@@ -711,7 +851,14 @@
 "sc_loss": -1,
 "sc_events": 17,
 "sc_rumors": 0,
-"sc_desc_len": 297
+"sc_desc_len": 297,
+"obst_native": 0.8593365685036229,
+"obst_big": 0.0965232998736954,
+"obst_variety": 0.9046270629235025,
+"obst_range": 2.597695185925512,
+"coast_straight": 0.0734958111195735,
+"road_straight": 0.12535612535612536,
+"river_straight": 0.0
 },
 "[HotA] Divide et impera Allied.h3m": {
 "size": 108,
@@ -745,7 +892,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 234
+"sc_desc_len": 234,
+"obst_native": 0.8164251207729468,
+"obst_big": 0.06513409961685823,
+"obst_variety": 0.9635999474525017,
+"obst_range": 2.8382192219076257,
+"coast_straight": 0.0,
+"road_straight": 0.0,
+"river_straight": 0.0
 },
 "[HotA] Divide et impera.h3m": {
 "size": 108,
@@ -779,7 +933,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 234
+"sc_desc_len": 234,
+"obst_native": 0.8164862614487927,
+"obst_big": 0.06511240632805995,
+"obst_variety": 0.9635999474525017,
+"obst_range": 2.8382192219076257,
+"coast_straight": 0.0,
+"road_straight": 0.0,
+"river_straight": 0.0
 },
 "[HotA] Face To Face.h3m": {
 "size": 36,
@@ -813,7 +974,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 159
+"sc_desc_len": 159,
+"obst_native": 0.9923329682365827,
+"obst_big": 0.17853231106243153,
+"obst_variety": 0.8647141805562858,
+"obst_range": 2.3384564936046046,
+"coast_straight": null,
+"road_straight": 0.18604651162790697,
+"river_straight": 0.1564625850340136
 },
 "[HotA] Fiery Riches.h3m": {
 "size": 108,
@@ -847,7 +1015,14 @@
 "sc_loss": -1,
 "sc_events": 7,
 "sc_rumors": 0,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.7993063794834352,
+"obst_big": 0.07410787624349731,
+"obst_variety": 0.9323328465719887,
+"obst_range": 2.3891660843645326,
+"coast_straight": 0.009210526315789473,
+"road_straight": 0.010062893081761006,
+"river_straight": 0.057971014492753624
 },
 "[HotA] Fortune Favors Fools.h3m": {
 "size": 72,
@@ -881,7 +1056,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.9554247266610597,
+"obst_big": 0.07947855340622371,
+"obst_variety": 0.8515586641815357,
+"obst_range": 1.8260748027008264,
+"coast_straight": 0.029465930018416207,
+"road_straight": 0.0,
+"river_straight": 0.0
 },
 "[HotA] From the Depths of Hell.h3m": {
 "size": 36,
@@ -915,7 +1097,14 @@
 "sc_loss": 0,
 "sc_events": 32,
 "sc_rumors": 0,
-"sc_desc_len": 195
+"sc_desc_len": 195,
+"obst_native": 0.84765625,
+"obst_big": 0.140625,
+"obst_variety": 0.7470119960409857,
+"obst_range": 1.6812412373755872,
+"coast_straight": 0.03636363636363636,
+"road_straight": 0.17777777777777778,
+"river_straight": 0.08860759493670886
 },
 "[HotA] Gambit.h3m": {
 "size": 72,
@@ -949,7 +1138,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 201
+"sc_desc_len": 201,
+"obst_native": 0.8522167487684729,
+"obst_big": 0.020032840722495896,
+"obst_variety": 0.9265726120139895,
+"obst_range": 1.4313637641589874,
+"coast_straight": 0.02040816326530612,
+"road_straight": 0.022408963585434174,
+"river_straight": 0.07898448519040903
 },
 "[HotA] Glorious Days.h3m": {
 "size": 108,
@@ -983,7 +1179,14 @@
 "sc_loss": -1,
 "sc_events": 4,
 "sc_rumors": 8,
-"sc_desc_len": 119
+"sc_desc_len": 119,
+"obst_native": 0.9111033641275929,
+"obst_big": 0.10894195572598919,
+"obst_variety": 0.9305318597181126,
+"obst_range": 1.7634279935629373,
+"coast_straight": 0.012153950033760972,
+"road_straight": 0.0,
+"river_straight": 0.325
 },
 "[HotA] Gold Rush.h3m": {
 "size": 72,
@@ -1017,7 +1220,14 @@
 "sc_loss": 2,
 "sc_events": 10,
 "sc_rumors": 5,
-"sc_desc_len": 298
+"sc_desc_len": 298,
+"obst_native": 0.8538152610441767,
+"obst_big": 0.17991967871485945,
+"obst_variety": 0.9104934722504803,
+"obst_range": 1.662757831681574,
+"coast_straight": 0.06026058631921824,
+"road_straight": 0.03937007874015748,
+"river_straight": 0.056910569105691054
 },
 "[HotA] Headhunting.h3m": {
 "size": 72,
@@ -1051,7 +1261,14 @@
 "sc_loss": -1,
 "sc_events": 5,
 "sc_rumors": 0,
-"sc_desc_len": 217
+"sc_desc_len": 217,
+"obst_native": 0.8619201725997843,
+"obst_big": 0.041639697950377565,
+"obst_variety": 0.9161370447171026,
+"obst_range": 1.806179973983887,
+"coast_straight": 0.0,
+"road_straight": 0.12326043737574553,
+"river_straight": 0.13793103448275862
 },
 "[HotA] Heritage of the Ancients.h3m": {
 "size": 36,
@@ -1085,7 +1302,14 @@
 "sc_loss": -1,
 "sc_events": 7,
 "sc_rumors": 5,
-"sc_desc_len": 183
+"sc_desc_len": 183,
+"obst_native": 0.8878706199460916,
+"obst_big": 0.07115902964959568,
+"obst_variety": 0.8651702648634213,
+"obst_range": 2.8937617620579434,
+"coast_straight": 0.0,
+"road_straight": 0.0,
+"river_straight": 0.0
 },
 "[HotA] Ice Assault.h3m": {
 "size": 108,
@@ -1119,7 +1343,14 @@
 "sc_loss": -1,
 "sc_events": 6,
 "sc_rumors": 0,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.5667808219178082,
+"obst_big": 0.2909056316590563,
+"obst_variety": 0.7714566784968403,
+"obst_range": 3.9230885154423993,
+"coast_straight": 0.010072747621712367,
+"road_straight": 0.0,
+"river_straight": 0.07509881422924901
 },
 "[HotA] In Defense.h3m": {
 "size": 72,
@@ -1153,7 +1384,14 @@
 "sc_loss": -1,
 "sc_events": 4,
 "sc_rumors": 0,
-"sc_desc_len": 185
+"sc_desc_len": 185,
+"obst_native": 0.9251144538914323,
+"obst_big": 0.12393721386527141,
+"obst_variety": 0.9208535243184366,
+"obst_range": 1.8920946026904804,
+"coast_straight": 0.035623409669211195,
+"road_straight": 0.16939890710382513,
+"river_straight": 0.0
 },
 "[HotA] Invasion.h3m": {
 "size": 72,
@@ -1187,7 +1425,14 @@
 "sc_loss": -1,
 "sc_events": 5,
 "sc_rumors": 0,
-"sc_desc_len": 185
+"sc_desc_len": 185,
+"obst_native": 0.8820408163265306,
+"obst_big": 0.08612244897959184,
+"obst_variety": 0.8907467420538104,
+"obst_range": 2.4149733479708178,
+"coast_straight": 0.014705882352941176,
+"road_straight": 0.0481283422459893,
+"river_straight": 0.14285714285714285
 },
 "[HotA] Island of Dust.h3m": {
 "size": 108,
@@ -1221,7 +1466,14 @@
 "sc_loss": -1,
 "sc_events": 4,
 "sc_rumors": 0,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.699558693733451,
+"obst_big": 0.17581641659311562,
+"obst_variety": 0.8930305062579171,
+"obst_range": 2.0569048513364727,
+"coast_straight": 0.175,
+"road_straight": 0.056511056511056514,
+"river_straight": 0.14465408805031446
 },
 "[HotA] Just Win, Or Else.h3m": {
 "size": 36,
@@ -1255,7 +1507,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 254
+"sc_desc_len": 254,
+"obst_native": 0.6661442006269592,
+"obst_big": 0.13949843260188088,
+"obst_variety": 0.914112210540782,
+"obst_range": 1.5314789170422551,
+"coast_straight": null,
+"road_straight": 0.0,
+"river_straight": 0.10317460317460317
 },
 "[HotA] Key To Victory - The Second Key.h3m": {
 "size": 72,
@@ -1289,7 +1548,14 @@
 "sc_loss": -1,
 "sc_events": 4,
 "sc_rumors": 7,
-"sc_desc_len": 218
+"sc_desc_len": 218,
+"obst_native": 0.8591634065603371,
+"obst_big": 0.27354799879626845,
+"obst_variety": 0.8768025998124682,
+"obst_range": 2.164352855784437,
+"coast_straight": 0.125,
+"road_straight": 0.045714285714285714,
+"river_straight": 0.03821656050955414
 },
 "[HotA] King of the Hill.h3m": {
 "size": 36,
@@ -1323,7 +1589,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 2,
-"sc_desc_len": 117
+"sc_desc_len": 117,
+"obst_native": 0.5594111461619348,
+"obst_big": 0.07150368033648791,
+"obst_variety": 0.8969716441355097,
+"obst_range": 2.5888317255942073,
+"coast_straight": null,
+"road_straight": 0.0,
+"river_straight": 0.18456375838926176
 },
 "[HotA] Long Road.h3m": {
 "size": 36,
@@ -1357,7 +1630,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 300
+"sc_desc_len": 300,
+"obst_native": 0.6007046388725779,
+"obst_big": 0.21139166177334115,
+"obst_variety": 0.8646613953679171,
+"obst_range": 2.484299839346786,
+"coast_straight": null,
+"road_straight": 0.17366946778711484,
+"river_straight": 0.2802197802197802
 },
 "[HotA] Maelstrom.h3m": {
 "size": 108,
@@ -1391,7 +1671,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 191
+"sc_desc_len": 191,
+"obst_native": 0.8896492728828058,
+"obst_big": 0.04790419161676647,
+"obst_variety": 0.9407500914118562,
+"obst_range": 1.591064607026499,
+"coast_straight": 0.05393505778756191,
+"road_straight": 0.07322033898305084,
+"river_straight": 0.0
 },
 "[HotA] Marsh.h3m": {
 "size": 72,
@@ -1425,7 +1712,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 108
+"sc_desc_len": 108,
+"obst_native": 0.8181347150259067,
+"obst_big": 0.06528497409326425,
+"obst_variety": 0.9027633806504913,
+"obst_range": 1.4313637641589874,
+"coast_straight": 0.029914529914529916,
+"road_straight": 0.18090452261306533,
+"river_straight": 0.12903225806451613
 },
 "[HotA] Mysterious Ways.h3m": {
 "size": 36,
@@ -1459,7 +1753,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 227
+"sc_desc_len": 227,
+"obst_native": 0.9076305220883534,
+"obst_big": 0.06526104417670683,
+"obst_variety": 0.9033379855438679,
+"obst_range": 2.4608978427565478,
+"coast_straight": 0.0,
+"road_straight": 0.0,
+"river_straight": 0.4666666666666667
 },
 "[HotA] Noble Nemesis (allies).h3m": {
 "size": 252,
@@ -1493,7 +1794,14 @@
 "sc_loss": -1,
 "sc_events": 8,
 "sc_rumors": 0,
-"sc_desc_len": 127
+"sc_desc_len": 127,
+"obst_native": 0.7590308729411241,
+"obst_big": 0.14436789451436113,
+"obst_variety": 0.8529735497691662,
+"obst_range": 4.623507722111508,
+"coast_straight": 0.023291492329149233,
+"road_straight": 0.010089251067132324,
+"river_straight": 0.023816041609635914
 },
 "[HotA] Noble Nemesis fact (allies).h3m": {
 "size": 252,
@@ -1527,7 +1835,14 @@
 "sc_loss": -1,
 "sc_events": 8,
 "sc_rumors": 0,
-"sc_desc_len": 127
+"sc_desc_len": 127,
+"obst_native": 0.7590308729411241,
+"obst_big": 0.14436789451436113,
+"obst_variety": 0.8529735497691662,
+"obst_range": 4.623507722111508,
+"coast_straight": 0.023291492329149233,
+"road_straight": 0.010089251067132324,
+"river_straight": 0.023816041609635914
 },
 "[HotA] Noble Nemesis.h3m": {
 "size": 252,
@@ -1561,7 +1876,14 @@
 "sc_loss": -1,
 "sc_events": 8,
 "sc_rumors": 0,
-"sc_desc_len": 127
+"sc_desc_len": 127,
+"obst_native": 0.7590308729411241,
+"obst_big": 0.14436789451436113,
+"obst_variety": 0.8529735497691662,
+"obst_range": 4.623507722111508,
+"coast_straight": 0.023291492329149233,
+"road_straight": 0.010089251067132324,
+"river_straight": 0.023816041609635914
 },
 "[HotA] Paradise Lost.h3m": {
 "size": 72,
@@ -1595,7 +1917,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 297
+"sc_desc_len": 297,
+"obst_native": 0.7853780985252589,
+"obst_big": 0.2022278004392846,
+"obst_variety": 0.8992646052676864,
+"obst_range": 2.2095150145426308,
+"coast_straight": 0.08771929824561403,
+"road_straight": 0.0,
+"river_straight": 0.17667844522968199
 },
 "[HotA] Perfect Equality.h3m": {
 "size": 72,
@@ -1629,7 +1958,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 237
+"sc_desc_len": 237,
+"obst_native": 0.8734243697478992,
+"obst_big": 0.21586134453781514,
+"obst_variety": 0.9397079475392169,
+"obst_range": 1.8750612633917,
+"coast_straight": null,
+"road_straight": 0.2127659574468085,
+"river_straight": 0.3674698795180723
 },
 "[HotA] Pirate's Utopia.h3m": {
 "size": 144,
@@ -1663,7 +1999,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 2,
-"sc_desc_len": 81
+"sc_desc_len": 81,
+"obst_native": 0.7482119044732695,
+"obst_big": 0.26439568432537275,
+"obst_variety": 0.9502634472285656,
+"obst_range": 1.954242509439325,
+"coast_straight": 0.050178359096313914,
+"road_straight": 0.0,
+"river_straight": 0.0
 },
 "[HotA] Province.h3m": {
 "size": 36,
@@ -1697,7 +2040,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 205
+"sc_desc_len": 205,
+"obst_native": 0.856544502617801,
+"obst_big": 0.050261780104712044,
+"obst_variety": 0.9683121932983719,
+"obst_range": 2.7015679850559273,
+"coast_straight": null,
+"road_straight": 0.0,
+"river_straight": 0.0
 },
 "[HotA] Sails and Propellers.h3m": {
 "size": 72,
@@ -1731,7 +2081,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 176
+"sc_desc_len": 176,
+"obst_native": 0.764490095377843,
+"obst_big": 0.09611151870873075,
+"obst_variety": 0.9801514176514177,
+"obst_range": 1.3010299956639813,
+"coast_straight": 0.0818242790073776,
+"road_straight": 0.0,
+"river_straight": 0.13043478260869565
 },
 "[HotA] Scorched Earth.h3m": {
 "size": 72,
@@ -1765,7 +2122,14 @@
 "sc_loss": -1,
 "sc_events": 6,
 "sc_rumors": 0,
-"sc_desc_len": 273
+"sc_desc_len": 273,
+"obst_native": 0.7983028720626631,
+"obst_big": 0.14588772845953002,
+"obst_variety": 0.9607191391835993,
+"obst_range": 2.113943352306837,
+"coast_straight": 0.0,
+"road_straight": 0.045714285714285714,
+"river_straight": 0.04918032786885246
 },
 "[HotA] Seven Days.h3m": {
 "size": 72,
@@ -1799,7 +2163,14 @@
 "sc_loss": 1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 209
+"sc_desc_len": 209,
+"obst_native": 0.5142400851743413,
+"obst_big": 0.1642267766835241,
+"obst_variety": 0.8947552093633516,
+"obst_range": 2.5289167002776547,
+"coast_straight": 0.0,
+"road_straight": 0.1473851030110935,
+"river_straight": 0.4195804195804196
 },
 "[HotA] Strait of Storms - Invasion.h3m": {
 "size": 72,
@@ -1833,7 +2204,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 223
+"sc_desc_len": 223,
+"obst_native": 0.9747948417350527,
+"obst_big": 0.039566236811254395,
+"obst_variety": 0.9445352724198878,
+"obst_range": 1.9084850188786497,
+"coast_straight": 0.0,
+"road_straight": 0.0,
+"river_straight": 0.0
 },
 "[HotA] Strait of Storms - Skirmish.h3m": {
 "size": 72,
@@ -1867,7 +2245,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 146
+"sc_desc_len": 146,
+"obst_native": 0.9959946595460614,
+"obst_big": 0.048731642189586116,
+"obst_variety": 0.9360465922965923,
+"obst_range": 1.8260748027008264,
+"coast_straight": 0.0,
+"road_straight": 0.0,
+"river_straight": 0.0
 },
 "[HotA] Strife in the Woods.h3m": {
 "size": 72,
@@ -1901,7 +2286,14 @@
 "sc_loss": -1,
 "sc_events": 5,
 "sc_rumors": 0,
-"sc_desc_len": 298
+"sc_desc_len": 298,
+"obst_native": 0.8850700525394045,
+"obst_big": 0.11427320490367776,
+"obst_variety": 0.9258748236998263,
+"obst_range": 2.0492180226701815,
+"coast_straight": null,
+"road_straight": 0.0513126491646778,
+"river_straight": null
 },
 "[HotA] Talent Shortage.h3m": {
 "size": 72,
@@ -1935,7 +2327,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 260
+"sc_desc_len": 260,
+"obst_native": 0.8695833333333334,
+"obst_big": 0.07166666666666667,
+"obst_variety": 0.9136115452647711,
+"obst_range": 2.45484486000851,
+"coast_straight": 0.06569343065693431,
+"road_straight": 0.020454545454545454,
+"river_straight": null
 },
 "[HotA] Terra Incognita.h3m": {
 "size": 72,
@@ -1969,7 +2368,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 137
+"sc_desc_len": 137,
+"obst_native": 0.8351648351648352,
+"obst_big": 0.07692307692307693,
+"obst_variety": 0.9517757546162278,
+"obst_range": 2.1072099696478683,
+"coast_straight": 0.0,
+"road_straight": null,
+"river_straight": 0.0
 },
 "[HotA] The Alliance.h3m": {
 "size": 144,
@@ -2003,7 +2409,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 112
+"sc_desc_len": 112,
+"obst_native": 0.9869103631318615,
+"obst_big": 0.1394619375075401,
+"obst_variety": 0.8637970610001972,
+"obst_range": 1.7634279935629373,
+"coast_straight": 0.2103960396039604,
+"road_straight": 0.8347107438016529,
+"river_straight": 0.2648401826484018
 },
 "[HotA] The Cataclysm (Allied).h3m": {
 "size": 108,
@@ -2037,7 +2450,14 @@
 "sc_loss": -1,
 "sc_events": 8,
 "sc_rumors": 9,
-"sc_desc_len": 244
+"sc_desc_len": 244,
+"obst_native": 0.6886978579481398,
+"obst_big": 0.12352029312288614,
+"obst_variety": 0.8405607953213908,
+"obst_range": 3.3774883833761327,
+"coast_straight": 0.008201892744479496,
+"road_straight": 0.0,
+"river_straight": 0.0
 },
 "[HotA] The Cataclysm.h3m": {
 "size": 108,
@@ -2071,7 +2491,14 @@
 "sc_loss": -1,
 "sc_events": 8,
 "sc_rumors": 9,
-"sc_desc_len": 244
+"sc_desc_len": 244,
+"obst_native": 0.6886978579481398,
+"obst_big": 0.12352029312288614,
+"obst_variety": 0.8405607953213908,
+"obst_range": 3.3774883833761327,
+"coast_straight": 0.008201892744479496,
+"road_straight": 0.0,
+"river_straight": 0.0
 },
 "[HotA] The Devil Is in the Detail.h3m": {
 "size": 252,
@@ -2105,7 +2532,14 @@
 "sc_loss": -1,
 "sc_events": 18,
 "sc_rumors": 0,
-"sc_desc_len": 206
+"sc_desc_len": 206,
+"obst_native": 0.7906220305533221,
+"obst_big": 0.20546743659089248,
+"obst_variety": 0.9333982425997325,
+"obst_range": 2.462397997898956,
+"coast_straight": 0.003107113654946852,
+"road_straight": 0.09297520661157024,
+"river_straight": 0.05545286506469501
 },
 "[HotA] The Great Wasteland.h3m": {
 "size": 72,
@@ -2139,7 +2573,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.8336562413506781,
+"obst_big": 0.18516468308884584,
+"obst_variety": 0.9368394447479415,
+"obst_range": 1.3617278360175928,
+"coast_straight": 0.04304635761589403,
+"road_straight": 0.0,
+"river_straight": 0.23529411764705882
 },
 "[HotA] Treasures of the Pyramid.h3m": {
 "size": 72,
@@ -2173,7 +2614,14 @@
 "sc_loss": -1,
 "sc_events": 6,
 "sc_rumors": 0,
-"sc_desc_len": 267
+"sc_desc_len": 267,
+"obst_native": 0.8761196552306912,
+"obst_big": 0.19790434341727225,
+"obst_variety": 0.780513287973566,
+"obst_range": 2.4265112613645754,
+"coast_straight": null,
+"road_straight": 0.0,
+"river_straight": 0.96
 },
 "[HotA] Trial of Flame.h3m": {
 "size": 36,
@@ -2207,7 +2655,14 @@
 "sc_loss": 2,
 "sc_events": 7,
 "sc_rumors": 3,
-"sc_desc_len": 169
+"sc_desc_len": 169,
+"obst_native": 0.8224455611390284,
+"obst_big": 0.05360134003350084,
+"obst_variety": 0.9916958041958042,
+"obst_range": 1.6020599913279623,
+"coast_straight": 0.0,
+"road_straight": null,
+"river_straight": null
 },
 "[HotA] Upper Kingdom.h3m": {
 "size": 36,
@@ -2241,7 +2696,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 212
+"sc_desc_len": 212,
+"obst_native": 0.9470468431771895,
+"obst_big": 0.1894093686354379,
+"obst_variety": 0.9243432799447837,
+"obst_range": 1.6901960800285136,
+"coast_straight": null,
+"road_straight": null,
+"river_straight": null
 },
 "[HotA] Ville'de'Porte.h3m": {
 "size": 36,
@@ -2275,7 +2737,14 @@
 "sc_loss": 1,
 "sc_events": 5,
 "sc_rumors": 0,
-"sc_desc_len": 252
+"sc_desc_len": 252,
+"obst_native": 0.7698924731182796,
+"obst_big": 0.22974910394265233,
+"obst_variety": 0.8960419243873141,
+"obst_range": 3.0136796972911926,
+"coast_straight": 0.0,
+"road_straight": 0.0,
+"river_straight": null
 },
 "[HotA] When Seas Were Deeper.h3m": {
 "size": 144,
@@ -2309,7 +2778,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 239
+"sc_desc_len": 239,
+"obst_native": 0.9607616242373238,
+"obst_big": 0.10677466863033873,
+"obst_variety": 0.8906252819961693,
+"obst_range": 1.6020599913279623,
+"coast_straight": 0.10217951722521677,
+"road_straight": 0.12956810631229235,
+"river_straight": 0.14757281553398058
 },
 "[HotA] With Sword and Fire.h3m": {
 "size": 36,
@@ -2343,7 +2819,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 273
+"sc_desc_len": 273,
+"obst_native": 0.9351740696278511,
+"obst_big": 0.05042016806722689,
+"obst_variety": 0.8724510976639459,
+"obst_range": 2.807535028068853,
+"coast_straight": 0.0,
+"road_straight": 0.1348314606741573,
+"river_straight": 0.0
 },
 "A Barbarian's Story.h3m": {
 "size": 108,
@@ -2377,7 +2860,14 @@
 "sc_loss": 1,
 "sc_events": 15,
 "sc_rumors": 0,
-"sc_desc_len": 78
+"sc_desc_len": 78,
+"obst_native": 0.6384383585925729,
+"obst_big": 0.42936275813170255,
+"obst_variety": 0.8322624109409604,
+"obst_range": 3.7843319480221482,
+"coast_straight": 0.14596273291925466,
+"road_straight": 0.6089449541284404,
+"river_straight": 0.25448430493273544
 },
 "A Game of Thrones.h3m": {
 "size": 144,
@@ -2411,7 +2901,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 257
+"sc_desc_len": 257,
+"obst_native": 0.7206423553027769,
+"obst_big": 0.13181666109066578,
+"obst_variety": 0.9699276538046924,
+"obst_range": 1.6720978579357175,
+"coast_straight": 0.021003500583430573,
+"road_straight": 0.04308797127468582,
+"river_straight": 0.30985915492957744
 },
 "A Long Way.h3m": {
 "size": 144,
@@ -2445,7 +2942,14 @@
 "sc_loss": 1,
 "sc_events": 5,
 "sc_rumors": 0,
-"sc_desc_len": 206
+"sc_desc_len": 206,
+"obst_native": 0.6236876917447719,
+"obst_big": 0.527850488333474,
+"obst_variety": 0.6791117501946613,
+"obst_range": 2.558708570533166,
+"coast_straight": 0.2620137299771167,
+"road_straight": 0.6936597614563716,
+"river_straight": 0.29914529914529914
 },
 "A New Threat.h3m": {
 "size": 144,
@@ -2479,7 +2983,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 102
+"sc_desc_len": 102,
+"obst_native": 0.8285519673050725,
+"obst_big": 0.2714961134706307,
+"obst_variety": 0.8149796246855524,
+"obst_range": 1.99563519459755,
+"coast_straight": 0.12974551522736755,
+"road_straight": 0.23574368018812464,
+"river_straight": 0.2025931928687196
 },
 "A Song of Ice and Fire.h3m": {
 "size": 144,
@@ -2513,7 +3024,14 @@
 "sc_loss": -1,
 "sc_events": 14,
 "sc_rumors": 10,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.809708534283917,
+"obst_big": 0.2604843782763682,
+"obst_variety": 0.7476741637120856,
+"obst_range": 2.7686381012476144,
+"coast_straight": 0.12010869565217391,
+"road_straight": 0.15147857573928786,
+"river_straight": 0.213986013986014
 },
 "A Viking We Shall Go Allied.h3m": {
 "size": 144,
@@ -2547,7 +3065,14 @@
 "sc_loss": -1,
 "sc_events": 12,
 "sc_rumors": 1,
-"sc_desc_len": 154
+"sc_desc_len": 154,
+"obst_native": 0.8631967421735811,
+"obst_big": 0.16658182743700686,
+"obst_variety": 0.9398860839804052,
+"obst_range": 1.7160033436347992,
+"coast_straight": 0.059018567639257294,
+"road_straight": 0.215200683176772,
+"river_straight": 0.2621951219512195
 },
 "A Viking We Shall Go.h3m": {
 "size": 144,
@@ -2581,7 +3106,14 @@
 "sc_loss": -1,
 "sc_events": 12,
 "sc_rumors": 1,
-"sc_desc_len": 154
+"sc_desc_len": 154,
+"obst_native": 0.8631967421735811,
+"obst_big": 0.16658182743700686,
+"obst_variety": 0.9398860839804052,
+"obst_range": 1.7160033436347992,
+"coast_straight": 0.059018567639257294,
+"road_straight": 0.215200683176772,
+"river_straight": 0.2621951219512195
 },
 "A Warm and Familiar Place.h3m": {
 "size": 36,
@@ -2615,7 +3147,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 89
+"sc_desc_len": 89,
+"obst_native": 0.8737973967176005,
+"obst_big": 0.17770232031692135,
+"obst_variety": 0.8971826190743303,
+"obst_range": 1.9242792860618816,
+"coast_straight": null,
+"road_straight": null,
+"river_straight": null
 },
 "A Wizards Tale.h3m": {
 "size": 144,
@@ -2649,7 +3188,14 @@
 "sc_loss": 1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 101
+"sc_desc_len": 101,
+"obst_native": 0.8143163643456213,
+"obst_big": 0.11339964891749561,
+"obst_variety": 0.7576778063675702,
+"obst_range": 4.072837874663087,
+"coast_straight": 0.2511356262167424,
+"road_straight": 0.5262655205348615,
+"river_straight": 0.754524886877828
 },
 "Adventures of Jared Haret.h3m": {
 "size": 36,
@@ -2683,7 +3229,14 @@
 "sc_loss": 1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 109
+"sc_desc_len": 109,
+"obst_native": 0.9717514124293786,
+"obst_big": 0.2655367231638418,
+"obst_variety": 0.860376369662084,
+"obst_range": 1.7708520116421442,
+"coast_straight": 0.0,
+"road_straight": null,
+"river_straight": 0.10909090909090909
 },
 "All for One.h3m": {
 "size": 72,
@@ -2717,7 +3270,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 178
+"sc_desc_len": 178,
+"obst_native": 0.8827042013222436,
+"obst_big": 0.3346129238643634,
+"obst_variety": 0.8768386596771689,
+"obst_range": 1.6020599913279623,
+"coast_straight": 0.0,
+"road_straight": 0.2490974729241877,
+"river_straight": 0.15508021390374332
 },
 "Ambush.h3m": {
 "size": 144,
@@ -2751,7 +3311,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 257
+"sc_desc_len": 257,
+"obst_native": 0.7690275229357798,
+"obst_big": 0.4308256880733945,
+"obst_variety": 0.8697711301367724,
+"obst_range": 2.5728716022004803,
+"coast_straight": 0.2739463601532567,
+"road_straight": 0.7238095238095238,
+"river_straight": null
 },
 "And One for All.h3m": {
 "size": 72,
@@ -2785,7 +3352,14 @@
 "sc_loss": -1,
 "sc_events": 6,
 "sc_rumors": 0,
-"sc_desc_len": 78
+"sc_desc_len": 78,
+"obst_native": 0.9154121863799283,
+"obst_big": 0.20430107526881722,
+"obst_variety": 0.8164209054834055,
+"obst_range": 1.7323937598229686,
+"coast_straight": 0.06291390728476821,
+"road_straight": null,
+"river_straight": null
 },
 "Arrogance Allied.h3m": {
 "size": 36,
@@ -2819,7 +3393,14 @@
 "sc_loss": -1,
 "sc_events": 12,
 "sc_rumors": 0,
-"sc_desc_len": 220
+"sc_desc_len": 220,
+"obst_native": 0.9034892353377877,
+"obst_big": 0.16406829992576094,
+"obst_variety": 0.8982326883642673,
+"obst_range": 1.5185139398778875,
+"coast_straight": 0.0,
+"road_straight": null,
+"river_straight": 0.21428571428571427
 },
 "Arrogance.h3m": {
 "size": 36,
@@ -2853,7 +3434,14 @@
 "sc_loss": -1,
 "sc_events": 12,
 "sc_rumors": 0,
-"sc_desc_len": 220
+"sc_desc_len": 220,
+"obst_native": 0.9034892353377877,
+"obst_big": 0.16406829992576094,
+"obst_variety": 0.8982326883642673,
+"obst_range": 1.5185139398778875,
+"coast_straight": 0.0,
+"road_straight": null,
+"river_straight": 0.21428571428571427
 },
 "Ascension.h3m": {
 "size": 72,
@@ -2887,7 +3475,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 176
+"sc_desc_len": 176,
+"obst_native": 0.8783309957924264,
+"obst_big": 0.12061711079943899,
+"obst_variety": 0.9318475041225296,
+"obst_range": 2.130333768495006,
+"coast_straight": 0.10452961672473868,
+"road_straight": 0.09473684210526316,
+"river_straight": 0.0
 },
 "Audaciousness.h3m": {
 "size": 144,
@@ -2921,7 +3516,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 108
+"sc_desc_len": 108,
+"obst_native": 0.7632669391021062,
+"obst_big": 0.4344297430914754,
+"obst_variety": 0.8675920728389432,
+"obst_range": 3.2195845262142546,
+"coast_straight": null,
+"road_straight": 0.5420240137221269,
+"river_straight": 0.22535211267605634
 },
 "Back For Revenge - Allied.h3m": {
 "size": 144,
@@ -2955,7 +3557,14 @@
 "sc_loss": 2,
 "sc_events": 5,
 "sc_rumors": 0,
-"sc_desc_len": 247
+"sc_desc_len": 247,
+"obst_native": 0.9267618608935975,
+"obst_big": 0.2031321971441732,
+"obst_variety": 0.8434565720209327,
+"obst_range": 3.089551882886454,
+"coast_straight": 0.18419333768778576,
+"road_straight": 0.15096359743040685,
+"river_straight": 0.16585365853658537
 },
 "Back For Revenge.h3m": {
 "size": 144,
@@ -2989,7 +3598,14 @@
 "sc_loss": 2,
 "sc_events": 5,
 "sc_rumors": 0,
-"sc_desc_len": 247
+"sc_desc_len": 247,
+"obst_native": 0.9267618608935975,
+"obst_big": 0.2031321971441732,
+"obst_variety": 0.8434565720209327,
+"obst_range": 3.089551882886454,
+"coast_straight": 0.18419333768778576,
+"road_straight": 0.15096359743040685,
+"river_straight": 0.16585365853658537
 },
 "Barbarian Breakout.h3m": {
 "size": 36,
@@ -3023,7 +3639,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 167
+"sc_desc_len": 167,
+"obst_native": 0.8727272727272727,
+"obst_big": 0.18181818181818182,
+"obst_variety": 0.8755979512403661,
+"obst_range": 1.8750612633917,
+"coast_straight": 0.0,
+"road_straight": null,
+"river_straight": 0.0
 },
 "Barbarian BreakoutA.h3m": {
 "size": 36,
@@ -3057,7 +3680,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 1,
-"sc_desc_len": 167
+"sc_desc_len": 167,
+"obst_native": 0.8727272727272727,
+"obst_big": 0.18181818181818182,
+"obst_variety": 0.8755979512403661,
+"obst_range": 1.8750612633917,
+"coast_straight": 0.0,
+"road_straight": null,
+"river_straight": 0.0
 },
 "Battle of the Sexes Allied.h3m": {
 "size": 108,
@@ -3091,7 +3721,14 @@
 "sc_loss": -1,
 "sc_events": 25,
 "sc_rumors": 0,
-"sc_desc_len": 291
+"sc_desc_len": 291,
+"obst_native": 0.7969701702327034,
+"obst_big": 0.19709511166640636,
+"obst_variety": 0.8600928323487204,
+"obst_range": 3.258876629372131,
+"coast_straight": null,
+"road_straight": 0.21359223300970873,
+"river_straight": 0.14666666666666667
 },
 "Battle of the Sexes.h3m": {
 "size": 108,
@@ -3125,7 +3762,14 @@
 "sc_loss": -1,
 "sc_events": 25,
 "sc_rumors": 0,
-"sc_desc_len": 291
+"sc_desc_len": 291,
+"obst_native": 0.7969701702327034,
+"obst_big": 0.19709511166640636,
+"obst_variety": 0.8600928323487204,
+"obst_range": 3.258876629372131,
+"coast_straight": null,
+"road_straight": 0.21359223300970873,
+"river_straight": 0.14666666666666667
 },
 "Beachen.h3m": {
 "size": 108,
@@ -3159,7 +3803,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 281
+"sc_desc_len": 281,
+"obst_native": 0.6500827662313776,
+"obst_big": 0.18732757035129666,
+"obst_variety": 0.8941245650923073,
+"obst_range": 2.3443922736851106,
+"coast_straight": 0.07643312101910828,
+"road_straight": 0.08596491228070176,
+"river_straight": 0.07581967213114754
 },
 "Bow of the Sharpshooter.h3m": {
 "size": 144,
@@ -3193,7 +3844,14 @@
 "sc_loss": 2,
 "sc_events": 11,
 "sc_rumors": 12,
-"sc_desc_len": 219
+"sc_desc_len": 219,
+"obst_native": 0.6234877544998525,
+"obst_big": 0.41000295072292714,
+"obst_variety": 0.9017633176183405,
+"obst_range": 2.3242824552976926,
+"coast_straight": 0.10236220472440945,
+"road_straight": 0.2903225806451613,
+"river_straight": 0.2603036876355748
 },
 "Brave New World(Allies).h3m": {
 "size": 108,
@@ -3227,7 +3885,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 19,
-"sc_desc_len": 259
+"sc_desc_len": 259,
+"obst_native": 0.8577355460385439,
+"obst_big": 0.16809421841541755,
+"obst_variety": 0.9452686191441325,
+"obst_range": 2.1367205671564067,
+"coast_straight": 0.027218934911242602,
+"road_straight": 0.1202113606340819,
+"river_straight": 0.038461538461538464
 },
 "Brave New World.h3m": {
 "size": 108,
@@ -3261,7 +3926,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 19,
-"sc_desc_len": 259
+"sc_desc_len": 259,
+"obst_native": 0.8577355460385439,
+"obst_big": 0.16809421841541755,
+"obst_variety": 0.9452686191441325,
+"obst_range": 2.1367205671564067,
+"coast_straight": 0.027218934911242602,
+"road_straight": 0.1202113606340819,
+"river_straight": 0.038461538461538464
 },
 "Buried Treasure.h3m": {
 "size": 72,
@@ -3295,7 +3967,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 212
+"sc_desc_len": 212,
+"obst_native": 0.709350150808884,
+"obst_big": 0.1310666301069372,
+"obst_variety": 0.825619262688765,
+"obst_range": 1.4913616938342726,
+"coast_straight": 0.02252252252252252,
+"road_straight": 0.2736842105263158,
+"river_straight": 0.0
 },
 "Carpe Diem - Allied.h3m": {
 "size": 72,
@@ -3329,7 +4008,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 268
+"sc_desc_len": 268,
+"obst_native": 0.9563816072195961,
+"obst_big": 0.22926514825956168,
+"obst_variety": 0.8358780844076552,
+"obst_range": 1.6434526764861874,
+"coast_straight": 0.07005253940455342,
+"road_straight": 0.14992503748125938,
+"river_straight": 0.22580645161290322
 },
 "Carpe Diem.h3m": {
 "size": 72,
@@ -3363,7 +4049,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 254
+"sc_desc_len": 254,
+"obst_native": 0.9563816072195961,
+"obst_big": 0.22926514825956168,
+"obst_variety": 0.8358780844076552,
+"obst_range": 1.6434526764861874,
+"coast_straight": 0.07005253940455342,
+"road_straight": 0.14992503748125938,
+"river_straight": 0.22580645161290322
 },
 "Caught in the Middle.h3m": {
 "size": 72,
@@ -3397,7 +4090,14 @@
 "sc_loss": -1,
 "sc_events": 14,
 "sc_rumors": 0,
-"sc_desc_len": 262
+"sc_desc_len": 262,
+"obst_native": 0.940385122658929,
+"obst_big": 0.27618042732788184,
+"obst_variety": 0.8424453879453879,
+"obst_range": 1.8573324964312685,
+"coast_straight": 0.19599109131403117,
+"road_straight": 0.162534435261708,
+"river_straight": 0.2923076923076923
 },
 "Challenge.h3m": {
 "size": 72,
@@ -3431,7 +4131,14 @@
 "sc_loss": -1,
 "sc_events": 4,
 "sc_rumors": 0,
-"sc_desc_len": 240
+"sc_desc_len": 240,
+"obst_native": 0.8987130600571973,
+"obst_big": 0.3510486177311725,
+"obst_variety": 0.84666425454887,
+"obst_range": 1.9777236052888478,
+"coast_straight": 0.3333333333333333,
+"road_straight": 0.226,
+"river_straight": null
 },
 "Charlatans.h3m": {
 "size": 144,
@@ -3465,7 +4172,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 262
+"sc_desc_len": 262,
+"obst_native": 0.8233532205040789,
+"obst_big": 0.5063679532448557,
+"obst_variety": 0.7853960220632424,
+"obst_range": 2.9253120914996495,
+"coast_straight": 0.467395706763872,
+"road_straight": 0.6872556684910086,
+"river_straight": 0.614468085106383
 },
 "Chasing a Dream.h3m": {
 "size": 36,
@@ -3499,7 +4213,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 193
+"sc_desc_len": 193,
+"obst_native": 0.6994584837545126,
+"obst_big": 0.05956678700361011,
+"obst_variety": 0.9039802369347824,
+"obst_range": 2.786041210242554,
+"coast_straight": null,
+"road_straight": 0.0,
+"river_straight": null
 },
 "Chunks Of War.h3m": {
 "size": 144,
@@ -3533,7 +4254,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 66
+"sc_desc_len": 66,
+"obst_native": 0.6564943015917868,
+"obst_big": 0.2638692662710747,
+"obst_variety": 0.8667714188394732,
+"obst_range": 3.621176281775035,
+"coast_straight": null,
+"road_straight": 0.3771712158808933,
+"river_straight": null
 },
 "Clash of Kings 2.0.h3m": {
 "size": 144,
@@ -3567,7 +4295,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 263
+"sc_desc_len": 263,
+"obst_native": 0.9736517448008459,
+"obst_big": 0.31970391258371517,
+"obst_variety": 0.5896258554547561,
+"obst_range": 2.3384564936046046,
+"coast_straight": 0.11332007952286283,
+"road_straight": 0.2880080280983442,
+"river_straight": 0.3113854595336077
 },
 "Cold Therapy.h3m": {
 "size": 144,
@@ -3601,7 +4336,14 @@
 "sc_loss": -1,
 "sc_events": 6,
 "sc_rumors": 0,
-"sc_desc_len": 277
+"sc_desc_len": 277,
+"obst_native": 0.8511713367018833,
+"obst_big": 0.3022154694180418,
+"obst_variety": 0.7726521644955961,
+"obst_range": 2.7134905430939424,
+"coast_straight": null,
+"road_straight": 0.7898832684824902,
+"river_straight": 0.45
 },
 "Crapcore_bt_teams.h3m": {
 "size": 252,
@@ -3635,7 +4377,14 @@
 "sc_loss": -1,
 "sc_events": 16,
 "sc_rumors": 0,
-"sc_desc_len": 210
+"sc_desc_len": 210,
+"obst_native": 0.6897762111405679,
+"obst_big": 0.16475362490558212,
+"obst_variety": 0.9105651358821456,
+"obst_range": 3.0034605321095067,
+"coast_straight": 0.09132024634334103,
+"road_straight": 0.1645123384253819,
+"river_straight": 0.18472963564632167
 },
 "Crime Cities.h3m": {
 "size": 144,
@@ -3669,7 +4418,14 @@
 "sc_loss": -1,
 "sc_events": 63,
 "sc_rumors": 0,
-"sc_desc_len": 167
+"sc_desc_len": 167,
+"obst_native": 0.9195277173002847,
+"obst_big": 0.06389214536928488,
+"obst_variety": 0.902117117574902,
+"obst_range": 1.4471580313422192,
+"coast_straight": 0.1097972972972973,
+"road_straight": 0.1,
+"river_straight": 0.30357142857142855
 },
 "Crimson and Clover.h3m": {
 "size": 72,
@@ -3703,7 +4459,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 265
+"sc_desc_len": 265,
+"obst_native": 0.8497727880245923,
+"obst_big": 0.1710772520716386,
+"obst_variety": 0.9243599942837276,
+"obst_range": 1.568201724066995,
+"coast_straight": 0.08743169398907104,
+"road_straight": 0.07563025210084033,
+"river_straight": 0.0
 },
 "Crimson and CloverA.h3m": {
 "size": 72,
@@ -3737,7 +4500,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 265
+"sc_desc_len": 265,
+"obst_native": 0.8497727880245923,
+"obst_big": 0.1710772520716386,
+"obst_variety": 0.9243599942837276,
+"obst_range": 1.568201724066995,
+"coast_straight": 0.08743169398907104,
+"road_straight": 0.07563025210084033,
+"river_straight": 0.0
 },
 "Darwin's Prize(Allies).h3m": {
 "size": 72,
@@ -3771,7 +4541,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 278
+"sc_desc_len": 278,
+"obst_native": 0.868366201699535,
+"obst_big": 0.135321468654802,
+"obst_variety": 0.8413167292281983,
+"obst_range": 3.2232362731029975,
+"coast_straight": 0.0,
+"road_straight": null,
+"river_straight": 0.22598870056497175
 },
 "Darwin's Prize.h3m": {
 "size": 72,
@@ -3805,7 +4582,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 274
+"sc_desc_len": 274,
+"obst_native": 0.868366201699535,
+"obst_big": 0.135321468654802,
+"obst_variety": 0.8413167292281983,
+"obst_range": 3.222456336679247,
+"coast_straight": 0.0,
+"road_straight": null,
+"river_straight": 0.22598870056497175
 },
 "Dawn of War.h3m": {
 "size": 72,
@@ -3839,7 +4623,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 280
+"sc_desc_len": 280,
+"obst_native": 0.9145610836155249,
+"obst_big": 0.1359729096118781,
+"obst_variety": 0.828905651401971,
+"obst_range": 3.3312247810207323,
+"coast_straight": 0.033482142857142856,
+"road_straight": null,
+"river_straight": 0.075
 },
 "Dead and Buried.h3m": {
 "size": 36,
@@ -3873,7 +4664,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 57
+"sc_desc_len": 57,
+"obst_native": 0.9114391143911439,
+"obst_big": 0.06642066420664207,
+"obst_variety": 0.8314157141599775,
+"obst_range": 1.6232492903979006,
+"coast_straight": 0.0,
+"road_straight": null,
+"river_straight": 0.16666666666666666
 },
 "Deluge.h3m": {
 "size": 36,
@@ -3907,7 +4705,14 @@
 "sc_loss": -1,
 "sc_events": 4,
 "sc_rumors": 0,
-"sc_desc_len": 276
+"sc_desc_len": 276,
+"obst_native": 0.9843587069864442,
+"obst_big": 0.1835245046923879,
+"obst_variety": 0.8407610588645071,
+"obst_range": 1.5185139398778875,
+"coast_straight": 0.03825136612021859,
+"road_straight": 0.13432835820895522,
+"river_straight": null
 },
 "Descent to Malkuth.h3m": {
 "size": 108,
@@ -3941,7 +4746,14 @@
 "sc_loss": 2,
 "sc_events": 1,
 "sc_rumors": 5,
-"sc_desc_len": 299
+"sc_desc_len": 299,
+"obst_native": 0.8520095821133883,
+"obst_big": 0.17061485227575193,
+"obst_variety": 0.935437792366192,
+"obst_range": 2.0530784434834195,
+"coast_straight": 0.003861003861003861,
+"road_straight": 0.022748815165876776,
+"river_straight": 0.0
 },
 "Deserts and Tunnels.h3m": {
 "size": 72,
@@ -3975,7 +4787,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 259
+"sc_desc_len": 259,
+"obst_native": 0.9932318104906938,
+"obst_big": 0.10152284263959391,
+"obst_variety": 0.5288579699870022,
+"obst_range": 1.6812412373755872,
+"coast_straight": null,
+"road_straight": 0.8,
+"river_straight": null
 },
 "Discovery.h3m": {
 "size": 108,
@@ -4009,7 +4828,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 298
+"sc_desc_len": 298,
+"obst_native": 0.7280052985980793,
+"obst_big": 0.1336792140412849,
+"obst_variety": 0.9476418366316098,
+"obst_range": 2.6693168805661123,
+"coast_straight": 0.03451407811080836,
+"road_straight": 0.1467065868263473,
+"river_straight": 0.22093023255813954
 },
 "Divided And Hateful.h3m": {
 "size": 72,
@@ -4043,7 +4869,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 239
+"sc_desc_len": 239,
+"obst_native": 0.8172128539611836,
+"obst_big": 0.3089405027044225,
+"obst_variety": 0.9063940412860533,
+"obst_range": 2.662757831681574,
+"coast_straight": 0.02526595744680851,
+"road_straight": 0.0,
+"river_straight": 0.0625
 },
 "Divided Loyalties.h3m": {
 "size": 72,
@@ -4077,7 +4910,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 171
+"sc_desc_len": 171,
+"obst_native": 0.8538490145035329,
+"obst_big": 0.10908640138837238,
+"obst_variety": 0.8143687350725988,
+"obst_range": 2.0569048513364727,
+"coast_straight": 0.02857142857142857,
+"road_straight": 0.10071942446043164,
+"river_straight": 0.14754098360655737
 },
 "Divided LoyaltiesA.h3m": {
 "size": 72,
@@ -4111,7 +4951,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 1,
-"sc_desc_len": 189
+"sc_desc_len": 189,
+"obst_native": 0.8538490145035329,
+"obst_big": 0.10908640138837238,
+"obst_variety": 0.8143687350725988,
+"obst_range": 2.0569048513364727,
+"coast_straight": 0.02857142857142857,
+"road_straight": 0.10071942446043164,
+"river_straight": 0.14754098360655737
 },
 "Dragon Orb.h3m": {
 "size": 72,
@@ -4145,7 +4992,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 1,
-"sc_desc_len": 193
+"sc_desc_len": 193,
+"obst_native": 0.7564666549357734,
+"obst_big": 0.05155727608657399,
+"obst_variety": 0.8284035155174105,
+"obst_range": 2.4899584794248346,
+"coast_straight": 0.0,
+"road_straight": null,
+"river_straight": 0.09375
 },
 "Dragon Pass (Allies).h3m": {
 "size": 72,
@@ -4179,7 +5033,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 213
+"sc_desc_len": 213,
+"obst_native": 0.868361153262519,
+"obst_big": 0.1676783004552352,
+"obst_variety": 0.864042487330881,
+"obst_range": 3.497758718287268,
+"coast_straight": null,
+"road_straight": 0.0,
+"river_straight": 0.12264150943396226
 },
 "Dragon Pass.h3m": {
 "size": 72,
@@ -4213,7 +5074,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 165
+"sc_desc_len": 165,
+"obst_native": 0.8690047393364929,
+"obst_big": 0.1675829383886256,
+"obst_variety": 0.8644143527960104,
+"obst_range": 3.49789674291322,
+"coast_straight": null,
+"road_straight": 0.0,
+"river_straight": 0.12264150943396226
 },
 "Dune 2000.h3m": {
 "size": 144,
@@ -4247,7 +5115,14 @@
 "sc_loss": -1,
 "sc_events": 14,
 "sc_rumors": 0,
-"sc_desc_len": 300
+"sc_desc_len": 300,
+"obst_native": 0.43192310603193823,
+"obst_big": 0.2217513055324302,
+"obst_variety": 0.8088568945614686,
+"obst_range": 2.296665190261531,
+"coast_straight": 0.361763022323984,
+"road_straight": 0.7012121212121212,
+"river_straight": 0.690200210748156
 },
 "Dungeon Keeper.h3m": {
 "size": 36,
@@ -4281,7 +5156,14 @@
 "sc_loss": -1,
 "sc_events": 6,
 "sc_rumors": 0,
-"sc_desc_len": 218
+"sc_desc_len": 218,
+"obst_native": 0.7855121675155631,
+"obst_big": 0.09111488398415393,
+"obst_variety": 0.9119006378588759,
+"obst_range": 2.2329961103921536,
+"coast_straight": 0.0,
+"road_straight": null,
+"river_straight": 0.0
 },
 "Dungeon Ovelords.h3m": {
 "size": 108,
@@ -4315,7 +5197,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 270
+"sc_desc_len": 270,
+"obst_native": 0.6481963555224991,
+"obst_big": 0.18129416139828933,
+"obst_variety": 0.8787416590556775,
+"obst_range": 2.294466226161593,
+"coast_straight": 0.08955223880597014,
+"road_straight": 0.08566433566433566,
+"river_straight": 0.07551020408163266
 },
 "Dwarven Gold.h3m": {
 "size": 36,
@@ -4349,7 +5238,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 2,
-"sc_desc_len": 241
+"sc_desc_len": 241,
+"obst_native": 0.7594070695553021,
+"obst_big": 0.1653363740022805,
+"obst_variety": 0.868520802065331,
+"obst_range": 2.8027737252919755,
+"coast_straight": null,
+"road_straight": null,
+"river_straight": 0.08433734939759036
 },
 "Dwarven Tunnels(Allies).h3m": {
 "size": 72,
@@ -4383,7 +5279,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 241
+"sc_desc_len": 241,
+"obst_native": 0.9045971329708354,
+"obst_big": 0.25914483440435,
+"obst_variety": 0.8371266645500717,
+"obst_range": 3.464042205438811,
+"coast_straight": null,
+"road_straight": 0.2718631178707224,
+"river_straight": 0.08
 },
 "Dwarven Tunnels.h3m": {
 "size": 72,
@@ -4417,7 +5320,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 227
+"sc_desc_len": 227,
+"obst_native": 0.9045971329708354,
+"obst_big": 0.25914483440435,
+"obst_variety": 0.8371266645500717,
+"obst_range": 3.464042205438811,
+"coast_straight": null,
+"road_straight": 0.2718631178707224,
+"river_straight": 0.08
 },
 "Elbow Room(Allies).h3m": {
 "size": 36,
@@ -4451,7 +5361,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 43
+"sc_desc_len": 43,
+"obst_native": 0.9992383853769993,
+"obst_big": 0.1744097486671744,
+"obst_variety": 0.8013297945093947,
+"obst_range": 2.829946695941636,
+"coast_straight": null,
+"road_straight": null,
+"river_straight": 0.0
 },
 "Elbow Room.h3m": {
 "size": 36,
@@ -4485,7 +5402,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 43
+"sc_desc_len": 43,
+"obst_native": 0.9992383853769993,
+"obst_big": 0.1744097486671744,
+"obst_variety": 0.8013297945093947,
+"obst_range": 2.829946695941636,
+"coast_straight": null,
+"road_straight": null,
+"river_straight": 0.0
 },
 "Element Land - Allied.h3m": {
 "size": 252,
@@ -4519,7 +5443,14 @@
 "sc_loss": -1,
 "sc_events": 21,
 "sc_rumors": 0,
-"sc_desc_len": 232
+"sc_desc_len": 232,
+"obst_native": 0.8617063335178303,
+"obst_big": 0.19520439629951766,
+"obst_variety": 0.9397895264548672,
+"obst_range": 2.220108088040055,
+"coast_straight": 0.0884219286383023,
+"road_straight": 0.12792642140468227,
+"river_straight": 0.13953488372093023
 },
 "Element Land MINE.h3m": {
 "size": 252,
@@ -4553,7 +5484,14 @@
 "sc_loss": -1,
 "sc_events": 21,
 "sc_rumors": 0,
-"sc_desc_len": 232
+"sc_desc_len": 232,
+"obst_native": 0.8617063335178303,
+"obst_big": 0.19520439629951766,
+"obst_variety": 0.9397895264548672,
+"obst_range": 2.220108088040055,
+"coast_straight": 0.0884219286383023,
+"road_straight": 0.12792642140468227,
+"river_straight": 0.13953488372093023
 },
 "Element Land.h3m": {
 "size": 252,
@@ -4587,7 +5525,14 @@
 "sc_loss": -1,
 "sc_events": 21,
 "sc_rumors": 0,
-"sc_desc_len": 232
+"sc_desc_len": 232,
+"obst_native": 0.8617063335178303,
+"obst_big": 0.19520439629951766,
+"obst_variety": 0.9397895264548672,
+"obst_range": 2.220108088040055,
+"coast_straight": 0.0884219286383023,
+"road_straight": 0.12792642140468227,
+"river_straight": 0.13953488372093023
 },
 "Emerald Isles.h3m": {
 "size": 72,
@@ -4621,7 +5566,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 181
+"sc_desc_len": 181,
+"obst_native": 0.9155206286836935,
+"obst_big": 0.25736738703339884,
+"obst_variety": 0.7727052172085923,
+"obst_range": 2.278753600952829,
+"coast_straight": 0.051932367149758456,
+"road_straight": 0.22317596566523606,
+"river_straight": null
 },
 "Emerald IslesA.h3m": {
 "size": 72,
@@ -4655,7 +5607,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 190
+"sc_desc_len": 190,
+"obst_native": 0.9155206286836935,
+"obst_big": 0.25736738703339884,
+"obst_variety": 0.7727052172085923,
+"obst_range": 2.278753600952829,
+"coast_straight": 0.051932367149758456,
+"road_straight": 0.22317596566523606,
+"river_straight": null
 },
 "Endless Struggle.h3m": {
 "size": 144,
@@ -4689,7 +5648,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 189
+"sc_desc_len": 189,
+"obst_native": 0.8752997601918465,
+"obst_big": 0.2695074709463199,
+"obst_variety": 0.8886482127259061,
+"obst_range": 1.8976270912904414,
+"coast_straight": 0.0989951618905843,
+"road_straight": 0.13513513513513514,
+"river_straight": 0.1868421052631579
 },
 "Epic.h3m": {
 "size": 144,
@@ -4723,7 +5689,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 289
+"sc_desc_len": 289,
+"obst_native": 0.7371222201102452,
+"obst_big": 0.14020148260786922,
+"obst_variety": 0.8748241335925943,
+"obst_range": 2.2833012287035497,
+"coast_straight": 0.01952807160292921,
+"road_straight": 0.2191780821917808,
+"river_straight": 0.1277330264672037
 },
 "Eternal Love.h3m": {
 "size": 144,
@@ -4757,7 +5730,14 @@
 "sc_loss": -1,
 "sc_events": 38,
 "sc_rumors": 27,
-"sc_desc_len": 115
+"sc_desc_len": 115,
+"obst_native": 0.8995877814184547,
+"obst_big": 0.26825916922101256,
+"obst_variety": 0.711156848969151,
+"obst_range": 2.3201462861110542,
+"coast_straight": 0.22888283378746593,
+"road_straight": 0.2318840579710145,
+"river_straight": 0.4391771019677997
 },
 "Faeries.h3m": {
 "size": 72,
@@ -4791,7 +5771,14 @@
 "sc_loss": -1,
 "sc_events": 12,
 "sc_rumors": 3,
-"sc_desc_len": 112
+"sc_desc_len": 112,
+"obst_native": 0.8773109243697479,
+"obst_big": 0.19327731092436976,
+"obst_variety": 0.840021366344388,
+"obst_range": 3.452553063228925,
+"coast_straight": 0.07209302325581396,
+"road_straight": 0.2664756446991404,
+"river_straight": 0.4304635761589404
 },
 "Fawn's Labyrinth MAS.h3m": {
 "size": 252,
@@ -4825,7 +5812,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.9515158059552412,
+"obst_big": 0.34902680668412384,
+"obst_variety": 0.879491006469434,
+"obst_range": 3.353916230920363,
+"coast_straight": 0.11908177905308465,
+"road_straight": 0.11962616822429907,
+"river_straight": 0.09803921568627451
 },
 "Fear the Teal.h3m": {
 "size": 144,
@@ -4859,7 +5853,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 192
+"sc_desc_len": 192,
+"obst_native": 0.9627379143954964,
+"obst_big": 0.2123134661781789,
+"obst_variety": 0.8836599391556132,
+"obst_range": 2.012837224705172,
+"coast_straight": 0.13248039620305407,
+"road_straight": 0.2997159090909091,
+"river_straight": 0.2545201668984701
 },
 "For Sale.h3m": {
 "size": 36,
@@ -4893,7 +5894,14 @@
 "sc_loss": 0,
 "sc_events": 5,
 "sc_rumors": 0,
-"sc_desc_len": 210
+"sc_desc_len": 210,
+"obst_native": 0.6542137271937446,
+"obst_big": 0.15117289313640314,
+"obst_variety": 0.9396178055542314,
+"obst_range": 2.846955325019824,
+"coast_straight": 0.0,
+"road_straight": 0.0,
+"river_straight": null
 },
 "Fort Noxis.h3m": {
 "size": 36,
@@ -4927,7 +5935,14 @@
 "sc_loss": 0,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 160
+"sc_desc_len": 160,
+"obst_native": 0.9292883211678832,
+"obst_big": 0.04927007299270073,
+"obst_variety": 0.8627282523002586,
+"obst_range": 2.56702636615906,
+"coast_straight": 0.0,
+"road_straight": 0.47928994082840237,
+"river_straight": 0.0
 },
 "Fountain of Doom.h3m": {
 "size": 108,
@@ -4961,7 +5976,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 128
+"sc_desc_len": 128,
+"obst_native": 0.7260934819897084,
+"obst_big": 0.2591123499142367,
+"obst_variety": 0.8423126147320773,
+"obst_range": 3.3600250891893975,
+"coast_straight": 0.14705882352941177,
+"road_straight": 0.34627329192546585,
+"river_straight": 0.17857142857142858
 },
 "Four Seasons.h3m": {
 "size": 108,
@@ -4995,7 +6017,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 257
+"sc_desc_len": 257,
+"obst_native": 0.6932734604105572,
+"obst_big": 0.17357038123167157,
+"obst_variety": 0.9335577814532534,
+"obst_range": 2.960470777534299,
+"coast_straight": 0.07678571428571429,
+"road_straight": 0.03646237393328161,
+"river_straight": 0.14864864864864866
 },
 "Free for All.h3m": {
 "size": 108,
@@ -5029,7 +6058,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 215
+"sc_desc_len": 215,
+"obst_native": 0.7913759771370934,
+"obst_big": 0.17021097755736742,
+"obst_variety": 0.804805601659621,
+"obst_range": 2.110589710299249,
+"coast_straight": 0.2,
+"road_straight": null,
+"river_straight": 0.03828483920367534
 },
 "Freedom.h3m": {
 "size": 36,
@@ -5063,7 +6099,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 232
+"sc_desc_len": 232,
+"obst_native": 0.921875,
+"obst_big": 0.328125,
+"obst_variety": 0.8744141779084768,
+"obst_range": 2.4345689040341987,
+"coast_straight": 0.0,
+"road_straight": 0.525,
+"river_straight": 0.06593406593406594
 },
 "Fulfilling Destiny.h3m": {
 "size": 144,
@@ -5097,7 +6140,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 299
+"sc_desc_len": 299,
+"obst_native": 0.8949869164026993,
+"obst_big": 0.25898636551439197,
+"obst_variety": 0.8047050054707178,
+"obst_range": 2.2355284469075487,
+"coast_straight": 0.031413612565445025,
+"road_straight": 0.0,
+"river_straight": 0.1865671641791045
 },
 "Gate to Hell.h3m": {
 "size": 144,
@@ -5131,7 +6181,14 @@
 "sc_loss": -1,
 "sc_events": 9,
 "sc_rumors": 0,
-"sc_desc_len": 296
+"sc_desc_len": 296,
+"obst_native": 0.6226007436438549,
+"obst_big": 0.37850467289719625,
+"obst_variety": 0.8874520945490307,
+"obst_range": 3.859258417467307,
+"coast_straight": 0.0,
+"road_straight": 0.08333333333333333,
+"river_straight": 0.14545454545454545
 },
 "Gateway.h3m": {
 "size": 36,
@@ -5165,7 +6222,14 @@
 "sc_loss": 1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 164
+"sc_desc_len": 164,
+"obst_native": 0.7759259259259259,
+"obst_big": 0.2222222222222222,
+"obst_variety": 0.5713841713841714,
+"obst_range": 1.8808135922807914,
+"coast_straight": 0.18446601941747573,
+"road_straight": 0.0,
+"river_straight": null
 },
 "Gelea's Champions (Allies).h3m": {
 "size": 72,
@@ -5199,7 +6263,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 102
+"sc_desc_len": 102,
+"obst_native": 0.8579323358943254,
+"obst_big": 0.24518129127914814,
+"obst_variety": 0.8827190964837665,
+"obst_range": 3.123851640967086,
+"coast_straight": 0.0325497287522604,
+"road_straight": 0.25752508361204013,
+"river_straight": 0.21352313167259787
 },
 "Gelea's Champions.h3m": {
 "size": 72,
@@ -5233,7 +6304,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 191
+"sc_desc_len": 191,
+"obst_native": 0.8579514824797844,
+"obst_big": 0.24514824797843665,
+"obst_variety": 0.8836775824422525,
+"obst_range": 3.123524980942732,
+"coast_straight": 0.0325497287522604,
+"road_straight": 0.28859060402684567,
+"river_straight": 0.2517985611510791
 },
 "Gelu the Necromancer.h3m": {
 "size": 144,
@@ -5267,7 +6345,14 @@
 "sc_loss": 1,
 "sc_events": 4,
 "sc_rumors": 0,
-"sc_desc_len": 214
+"sc_desc_len": 214,
+"obst_native": 0.564638783269962,
+"obst_big": 0.22203738910012674,
+"obst_variety": 0.8612610638450731,
+"obst_range": 1.6720978579357175,
+"coast_straight": 0.18861607142857142,
+"road_straight": 0.8110599078341014,
+"river_straight": 0.18042813455657492
 },
 "Goblins in the Pantry.h3m": {
 "size": 72,
@@ -5301,7 +6386,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 117
+"sc_desc_len": 117,
+"obst_native": 0.8824115595416044,
+"obst_big": 0.19431988041853512,
+"obst_variety": 0.8861784117371455,
+"obst_range": 2.271841606536499,
+"coast_straight": 0.010771992818671455,
+"road_straight": 0.18333333333333332,
+"river_straight": 0.1497005988023952
 },
 "Golden Harbour.h3m": {
 "size": 144,
@@ -5335,7 +6427,14 @@
 "sc_loss": -1,
 "sc_events": 9,
 "sc_rumors": 0,
-"sc_desc_len": 207
+"sc_desc_len": 207,
+"obst_native": 0.8359709365979895,
+"obst_big": 0.1911018214392356,
+"obst_variety": 0.8822973492884548,
+"obst_range": 1.8864907251724818,
+"coast_straight": 0.14909847434119278,
+"road_straight": 0.09803921568627451,
+"river_straight": 0.03468208092485549
 },
 "Golems Aplenty Allied.h3m": {
 "size": 72,
@@ -5369,7 +6468,14 @@
 "sc_loss": -1,
 "sc_events": 4,
 "sc_rumors": 0,
-"sc_desc_len": 287
+"sc_desc_len": 287,
+"obst_native": 0.8724802804557406,
+"obst_big": 0.11349693251533742,
+"obst_variety": 0.8378259258840187,
+"obst_range": 2.0530784434834195,
+"coast_straight": null,
+"road_straight": null,
+"river_straight": 0.1631578947368421
 },
 "Golems Aplenty.h3m": {
 "size": 72,
@@ -5403,7 +6509,14 @@
 "sc_loss": -1,
 "sc_events": 4,
 "sc_rumors": 0,
-"sc_desc_len": 287
+"sc_desc_len": 287,
+"obst_native": 0.8724802804557406,
+"obst_big": 0.11349693251533742,
+"obst_variety": 0.8378259258840187,
+"obst_range": 2.0530784434834195,
+"coast_straight": null,
+"road_straight": null,
+"river_straight": 0.1631578947368421
 },
 "Good to Go.h3m": {
 "size": 36,
@@ -5437,7 +6550,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.9572413793103448,
+"obst_big": 0.1820689655172414,
+"obst_variety": 0.7831639969237124,
+"obst_range": 1.5185139398778875,
+"coast_straight": null,
+"road_straight": null,
+"river_straight": null
 },
 "Good Witch, Bad Witch.h3m": {
 "size": 108,
@@ -5471,7 +6591,14 @@
 "sc_loss": 2,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 259
+"sc_desc_len": 259,
+"obst_native": 0.8061105825140078,
+"obst_big": 0.25013214927582195,
+"obst_variety": 0.8569196157613242,
+"obst_range": 3.6500159524718385,
+"coast_straight": 0.13074204946996468,
+"road_straight": 0.1824175824175824,
+"river_straight": 0.0
 },
 "Gorlam's Tentacle Swampland.h3m": {
 "size": 72,
@@ -5505,7 +6632,14 @@
 "sc_loss": 2,
 "sc_events": 5,
 "sc_rumors": 2,
-"sc_desc_len": 222
+"sc_desc_len": 222,
+"obst_native": 0.8638642499035866,
+"obst_big": 0.04627844195912071,
+"obst_variety": 0.7875921926370842,
+"obst_range": 1.7075701760979363,
+"coast_straight": 0.11308767471410419,
+"road_straight": 0.144,
+"river_straight": 0.0
 },
 "Grim Reaper.h3m": {
 "size": 144,
@@ -5539,7 +6673,14 @@
 "sc_loss": -1,
 "sc_events": 7,
 "sc_rumors": 10,
-"sc_desc_len": 219
+"sc_desc_len": 219,
+"obst_native": 0.8312952898550725,
+"obst_big": 0.09269323671497584,
+"obst_variety": 0.7497722116514363,
+"obst_range": 2.1903316981702914,
+"coast_straight": 0.12089810017271158,
+"road_straight": 0.12156862745098039,
+"river_straight": 0.2558746736292428
 },
 "Hatchet Axe and Saw.h3m": {
 "size": 72,
@@ -5573,7 +6714,14 @@
 "sc_loss": -1,
 "sc_events": 5,
 "sc_rumors": 0,
-"sc_desc_len": 181
+"sc_desc_len": 181,
+"obst_native": 0.8878794593396854,
+"obst_big": 0.23266120097496124,
+"obst_variety": 0.9084236900479429,
+"obst_range": 2.807535028068853,
+"coast_straight": 0.09236947791164658,
+"road_straight": 0.2078853046594982,
+"river_straight": 0.37037037037037035
 },
 "Hell Bursts.h3m": {
 "size": 144,
@@ -5607,7 +6755,14 @@
 "sc_loss": 2,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 297
+"sc_desc_len": 297,
+"obst_native": 0.9247722928145733,
+"obst_big": 0.20757899471494434,
+"obst_variety": 0.8871051975837834,
+"obst_range": 3.402089350572097,
+"coast_straight": 0.06548279689234185,
+"road_straight": 0.0,
+"river_straight": 0.10020449897750511
 },
 "Heroes of Might and Magic.h3m": {
 "size": 144,
@@ -5641,7 +6796,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 48
+"sc_desc_len": 48,
+"obst_native": 0.7637752318603382,
+"obst_big": 0.14566284779050737,
+"obst_variety": 0.9234994783226325,
+"obst_range": 1.9444826721501687,
+"coast_straight": 0.10220588235294117,
+"road_straight": 0.22332506203473945,
+"river_straight": 0.38461538461538464
 },
 "Heroes of Might not Magic Allied.h3m": {
 "size": 72,
@@ -5675,7 +6837,14 @@
 "sc_loss": -1,
 "sc_events": 6,
 "sc_rumors": 0,
-"sc_desc_len": 248
+"sc_desc_len": 248,
+"obst_native": 0.8561246677941532,
+"obst_big": 0.29813964725779174,
+"obst_variety": 0.8646379446034135,
+"obst_range": 3.42781057267599,
+"coast_straight": null,
+"road_straight": 0.041884816753926704,
+"river_straight": 0.0
 },
 "Heroes of Might not Magic.h3m": {
 "size": 72,
@@ -5709,7 +6878,14 @@
 "sc_loss": -1,
 "sc_events": 6,
 "sc_rumors": 0,
-"sc_desc_len": 248
+"sc_desc_len": 248,
+"obst_native": 0.8561246677941532,
+"obst_big": 0.29813964725779174,
+"obst_variety": 0.8646379446034135,
+"obst_range": 3.42781057267599,
+"coast_straight": null,
+"road_straight": 0.041884816753926704,
+"river_straight": 0.0
 },
 "Heroes.h3m": {
 "size": 144,
@@ -5743,7 +6919,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 90
+"sc_desc_len": 90,
+"obst_native": 0.9739573182615474,
+"obst_big": 0.04935685051646852,
+"obst_variety": 0.45845654084970106,
+"obst_range": 4.017492446477275,
+"coast_straight": null,
+"road_straight": 0.28890427557555826,
+"river_straight": 0.1873589164785553
 },
 "Hoard(Allies).h3m": {
 "size": 72,
@@ -5777,7 +6960,14 @@
 "sc_loss": -1,
 "sc_events": 6,
 "sc_rumors": 0,
-"sc_desc_len": 255
+"sc_desc_len": 255,
+"obst_native": 0.8242240215924427,
+"obst_big": 0.15637651821862347,
+"obst_variety": 0.810391968826214,
+"obst_range": 2.0170333392987803,
+"coast_straight": 0.12135922330097088,
+"road_straight": 0.24105011933174225,
+"river_straight": 0.075
 },
 "Hoard.h3m": {
 "size": 72,
@@ -5811,7 +7001,14 @@
 "sc_loss": -1,
 "sc_events": 7,
 "sc_rumors": 0,
-"sc_desc_len": 254
+"sc_desc_len": 254,
+"obst_native": 0.8242240215924427,
+"obst_big": 0.15637651821862347,
+"obst_variety": 0.810391968826214,
+"obst_range": 2.0170333392987803,
+"coast_straight": 0.12135922330097088,
+"road_straight": 0.24105011933174225,
+"river_straight": 0.075
 },
 "Hobbit or There and Back Again.h3m": {
 "size": 144,
@@ -5845,7 +7042,14 @@
 "sc_loss": 1,
 "sc_events": 1,
 "sc_rumors": 5,
-"sc_desc_len": 137
+"sc_desc_len": 137,
+"obst_native": 0.8070469798657718,
+"obst_big": 0.17262519359834796,
+"obst_variety": 0.8536199667660244,
+"obst_range": 2.9469432706978256,
+"coast_straight": 0.19692307692307692,
+"road_straight": 0.13493975903614458,
+"river_straight": 0.17570093457943925
 },
 "Hold the middle.h3m": {
 "size": 72,
@@ -5879,7 +7083,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 94
+"sc_desc_len": 94,
+"obst_native": 0.9049671592775042,
+"obst_big": 0.16091954022988506,
+"obst_variety": 0.7750331888748807,
+"obst_range": 1.806179973983887,
+"coast_straight": 0.15,
+"road_straight": 0.04054054054054054,
+"river_straight": 0.0425531914893617
 },
 "Hugalonia.h3m": {
 "size": 144,
@@ -5913,7 +7124,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 129
+"sc_desc_len": 129,
+"obst_native": 0.850516683757987,
+"obst_big": 0.2584996450264258,
+"obst_variety": 0.8644289551132998,
+"obst_range": 2.4899584794248346,
+"coast_straight": 0.08904109589041095,
+"road_straight": 0.2952961672473868,
+"river_straight": 0.19134396355353075
 },
 "Infernal Conquest.h3m": {
 "size": 144,
@@ -5947,7 +7165,14 @@
 "sc_loss": -1,
 "sc_events": 22,
 "sc_rumors": 30,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.9150572962577129,
+"obst_big": 0.1551005689558458,
+"obst_variety": 0.8488171441604953,
+"obst_range": 4.062920263732663,
+"coast_straight": 0.037102473498233215,
+"road_straight": 0.08971704623878538,
+"river_straight": 0.16793893129770993
 },
 "Infinite World.h3m": {
 "size": 144,
@@ -5981,7 +7206,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 10
+"sc_desc_len": 10,
+"obst_native": 0.738584779706275,
+"obst_big": 0.27116154873164217,
+"obst_variety": 0.9063795853269537,
+"obst_range": 1.3979400086720377,
+"coast_straight": 0.171571072319202,
+"road_straight": 0.10878885316184352,
+"river_straight": 0.153918791312559
 },
 "Inheritance.h3m": {
 "size": 36,
@@ -6015,7 +7247,14 @@
 "sc_loss": 2,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 285
+"sc_desc_len": 285,
+"obst_native": 0.7429643527204502,
+"obst_big": 0.10412757973733583,
+"obst_variety": 0.9387143730672616,
+"obst_range": 2.2095150145426308,
+"coast_straight": null,
+"road_straight": 0.12254901960784313,
+"river_straight": null
 },
 "Iron to Bend.h3m": {
 "size": 144,
@@ -6049,7 +7288,14 @@
 "sc_loss": 0,
 "sc_events": 11,
 "sc_rumors": 0,
-"sc_desc_len": 300
+"sc_desc_len": 300,
+"obst_native": 0.5278514588859416,
+"obst_big": 0.18514588859416445,
+"obst_variety": 0.9881368333574216,
+"obst_range": 1.462397997898956,
+"coast_straight": 0.18027210884353742,
+"road_straight": null,
+"river_straight": null
 },
 "Irrational Hostility.h3m": {
 "size": 36,
@@ -6083,7 +7329,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 179
+"sc_desc_len": 179,
+"obst_native": 0.9230355220667384,
+"obst_big": 0.15231431646932186,
+"obst_variety": 0.8027543397035442,
+"obst_range": 1.8260748027008264,
+"coast_straight": null,
+"road_straight": 0.0,
+"river_straight": 0.0
 },
 "Island King Allied.h3m": {
 "size": 108,
@@ -6117,7 +7370,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 292
+"sc_desc_len": 292,
+"obst_native": 0.6657588512007923,
+"obst_big": 0.22777915325575637,
+"obst_variety": 0.9176641312705704,
+"obst_range": 3.527887565952705,
+"coast_straight": 0.06732117812061711,
+"road_straight": 0.12322274881516587,
+"river_straight": 0.09375
 },
 "Island King.h3m": {
 "size": 108,
@@ -6151,7 +7411,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 292
+"sc_desc_len": 292,
+"obst_native": 0.6657588512007923,
+"obst_big": 0.22777915325575637,
+"obst_variety": 0.9176641312705704,
+"obst_range": 3.527887565952705,
+"coast_straight": 0.06732117812061711,
+"road_straight": 0.12322274881516587,
+"river_straight": 0.09375
 },
 "Island of Fire.h3m": {
 "size": 72,
@@ -6185,7 +7452,14 @@
 "sc_loss": 2,
 "sc_events": 2,
 "sc_rumors": 1,
-"sc_desc_len": 147
+"sc_desc_len": 147,
+"obst_native": 0.8571428571428571,
+"obst_big": 0.08925802879291252,
+"obst_variety": 0.8583510959928581,
+"obst_range": 2.4082399653118496,
+"coast_straight": 0.032,
+"road_straight": 0.40948275862068967,
+"river_straight": 0.08450704225352113
 },
 "Islands and Caves.h3m": {
 "size": 108,
@@ -6219,7 +7493,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 259
+"sc_desc_len": 259,
+"obst_native": 0.8792563960979202,
+"obst_big": 0.11190870605558623,
+"obst_variety": 0.9367533908845086,
+"obst_range": 1.4913616938342726,
+"coast_straight": 0.040787623066104076,
+"road_straight": null,
+"river_straight": 0.0
 },
 "Jedi Story.h3m": {
 "size": 144,
@@ -6253,7 +7534,14 @@
 "sc_loss": 1,
 "sc_events": 7,
 "sc_rumors": 0,
-"sc_desc_len": 224
+"sc_desc_len": 224,
+"obst_native": 0.44180334693197904,
+"obst_big": 0.4357255848805262,
+"obst_variety": 0.7112100830360156,
+"obst_range": 4.114911084081892,
+"coast_straight": 0.1818482941371315,
+"road_straight": 0.3613312202852615,
+"river_straight": 0.327313769751693
 },
 "Jihad.h3m": {
 "size": 36,
@@ -6287,7 +7575,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 300
+"sc_desc_len": 300,
+"obst_native": 0.5980243161094225,
+"obst_big": 0.182370820668693,
+"obst_variety": 0.9681771209982495,
+"obst_range": 2.482873583608754,
+"coast_straight": null,
+"road_straight": 0.11333333333333333,
+"river_straight": null
 },
 "Judgement Day.h3m": {
 "size": 36,
@@ -6321,7 +7616,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 174
+"sc_desc_len": 174,
+"obst_native": 0.9531615925058547,
+"obst_big": 0.03747072599531616,
+"obst_variety": 0.9042857142857142,
+"obst_range": 1.0413926851582251,
+"coast_straight": null,
+"road_straight": null,
+"river_straight": 0.25
 },
 "Just A Visit.h3m": {
 "size": 72,
@@ -6355,7 +7657,14 @@
 "sc_loss": -1,
 "sc_events": 16,
 "sc_rumors": 0,
-"sc_desc_len": 275
+"sc_desc_len": 275,
+"obst_native": 0.9318346627991299,
+"obst_big": 0.23096446700507614,
+"obst_variety": 0.8063935843856536,
+"obst_range": 1.7634279935629373,
+"coast_straight": 0.09746588693957114,
+"road_straight": 0.09574468085106383,
+"river_straight": 0.0
 },
 "Key to Victory.h3m": {
 "size": 36,
@@ -6389,7 +7698,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 97
+"sc_desc_len": 97,
+"obst_native": 0.9934548854604955,
+"obst_big": 0.28517999064983635,
+"obst_variety": 0.8108696462910608,
+"obst_range": 2.797959643737196,
+"coast_straight": null,
+"road_straight": null,
+"river_straight": 0.2087912087912088
 },
 "King of Pain.h3m": {
 "size": 72,
@@ -6423,7 +7739,14 @@
 "sc_loss": -1,
 "sc_events": 11,
 "sc_rumors": 0,
-"sc_desc_len": 221
+"sc_desc_len": 221,
+"obst_native": 0.9072681704260651,
+"obst_big": 0.24105718842560947,
+"obst_variety": 0.9171546821357622,
+"obst_range": 2.60959440922522,
+"coast_straight": null,
+"road_straight": 0.3013392857142857,
+"river_straight": 0.296875
 },
 "Kingdom for sale(allies).h3m": {
 "size": 108,
@@ -6457,7 +7780,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 1,
-"sc_desc_len": 156
+"sc_desc_len": 156,
+"obst_native": 0.9102866779089376,
+"obst_big": 0.08251826869027544,
+"obst_variety": 0.786825819349794,
+"obst_range": 2.621176281775035,
+"coast_straight": 0.04974489795918367,
+"road_straight": 0.14012738853503184,
+"river_straight": 0.04316546762589928
 },
 "Kingdom for sale.h3m": {
 "size": 108,
@@ -6491,7 +7821,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 1,
-"sc_desc_len": 156
+"sc_desc_len": 156,
+"obst_native": 0.9102866779089376,
+"obst_big": 0.08251826869027544,
+"obst_variety": 0.786825819349794,
+"obst_range": 2.621176281775035,
+"coast_straight": 0.04974489795918367,
+"road_straight": 0.14012738853503184,
+"river_straight": 0.04316546762589928
 },
 "Knee Deep in the Dead.h3m": {
 "size": 36,
@@ -6525,7 +7862,14 @@
 "sc_loss": -1,
 "sc_events": 4,
 "sc_rumors": 0,
-"sc_desc_len": 104
+"sc_desc_len": 104,
+"obst_native": 0.9723889555822329,
+"obst_big": 0.3589435774309724,
+"obst_variety": 0.8382100637580514,
+"obst_range": 2.326335860928751,
+"coast_straight": 0.0,
+"road_straight": null,
+"river_straight": 0.34210526315789475
 },
 "Knight of Darkness.h3m": {
 "size": 72,
@@ -6559,7 +7903,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 89
+"sc_desc_len": 89,
+"obst_native": 0.8084259065185496,
+"obst_big": 0.16893732970027248,
+"obst_variety": 0.8493095315955684,
+"obst_range": 2.2227164711475833,
+"coast_straight": 0.046255506607929514,
+"road_straight": 0.3261390887290168,
+"river_straight": 0.16847826086956522
 },
 "Knotty Quest 1.02.h3m": {
 "size": 72,
@@ -6593,7 +7944,14 @@
 "sc_loss": -1,
 "sc_events": 6,
 "sc_rumors": 1,
-"sc_desc_len": 80
+"sc_desc_len": 80,
+"obst_native": 0.4084257206208426,
+"obst_big": 0.21108647450110865,
+"obst_variety": 0.6001543226558111,
+"obst_range": 2.173186268412274,
+"coast_straight": 0.5172413793103449,
+"road_straight": 0.6317991631799164,
+"river_straight": 1.0
 },
 "Land of Titans (Allied).h3m": {
 "size": 108,
@@ -6627,7 +7985,14 @@
 "sc_loss": 2,
 "sc_events": 4,
 "sc_rumors": 2,
-"sc_desc_len": 195
+"sc_desc_len": 195,
+"obst_native": 0.8498408718294918,
+"obst_big": 0.09750216992959784,
+"obst_variety": 0.8522928429903238,
+"obst_range": 3.747567162737625,
+"coast_straight": 0.05444444444444444,
+"road_straight": 0.2677165354330709,
+"river_straight": 0.10471204188481675
 },
 "Land of Titans.h3m": {
 "size": 108,
@@ -6661,7 +8026,14 @@
 "sc_loss": 2,
 "sc_events": 4,
 "sc_rumors": 2,
-"sc_desc_len": 195
+"sc_desc_len": 195,
+"obst_native": 0.8500868223036852,
+"obst_big": 0.0975303878062898,
+"obst_variety": 0.8522928429903238,
+"obst_range": 3.747567162737625,
+"coast_straight": 0.05444444444444444,
+"road_straight": 0.2677165354330709,
+"river_straight": 0.10471204188481675
 },
 "Last Chance Allies.h3m": {
 "size": 36,
@@ -6695,7 +8067,14 @@
 "sc_loss": 2,
 "sc_events": 13,
 "sc_rumors": 0,
-"sc_desc_len": 209
+"sc_desc_len": 209,
+"obst_native": 0.8695652173913043,
+"obst_big": 0.10869565217391304,
+"obst_variety": 0.9056018767557229,
+"obst_range": 2.1398790864012365,
+"coast_straight": null,
+"road_straight": 0.19858156028368795,
+"river_straight": null
 },
 "Last Chance.h3m": {
 "size": 36,
@@ -6729,7 +8108,14 @@
 "sc_loss": 2,
 "sc_events": 13,
 "sc_rumors": 0,
-"sc_desc_len": 213
+"sc_desc_len": 213,
+"obst_native": 0.8695652173913043,
+"obst_big": 0.10869565217391304,
+"obst_variety": 0.9056018767557229,
+"obst_range": 2.1398790864012365,
+"coast_straight": null,
+"road_straight": 0.19858156028368795,
+"river_straight": null
 },
 "Legends of Draggona.h3m": {
 "size": 144,
@@ -6763,7 +8149,14 @@
 "sc_loss": -1,
 "sc_events": 17,
 "sc_rumors": 23,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.7286061820263309,
+"obst_big": 0.19869776760160274,
+"obst_variety": 0.8720880672876286,
+"obst_range": 1.9493900066449128,
+"coast_straight": 0.06009615384615385,
+"road_straight": 0.2015732546705998,
+"river_straight": 0.16423712342079688
 },
 "Legends of the Wasteland.h3m": {
 "size": 144,
@@ -6797,7 +8190,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 114
+"sc_desc_len": 114,
+"obst_native": 0.9992824419053927,
+"obst_big": 0.5292818899376276,
+"obst_variety": 0.8159546416166741,
+"obst_range": 2.4771212547196626,
+"coast_straight": 0.0,
+"road_straight": null,
+"river_straight": 0.25706940874035994
 },
 "Long Journey.h3m": {
 "size": 144,
@@ -6831,7 +8231,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 92
+"sc_desc_len": 92,
+"obst_native": 0.9146301297674725,
+"obst_big": 0.2739608721428101,
+"obst_variety": 0.8863316976892384,
+"obst_range": 1.9912260756924949,
+"coast_straight": 0.05985205110961668,
+"road_straight": 0.17326732673267325,
+"river_straight": 0.16981132075471697
 },
 "Loss of Innocence(Allies).h3m": {
 "size": 108,
@@ -6865,7 +8272,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 299
+"sc_desc_len": 299,
+"obst_native": 0.9489857160004801,
+"obst_big": 0.14247989437042372,
+"obst_variety": 0.811852272270662,
+"obst_range": 2.824776462475546,
+"coast_straight": 0.11006018916595013,
+"road_straight": 0.0,
+"river_straight": 0.23737373737373738
 },
 "Loss of Innocence.h3m": {
 "size": 108,
@@ -6899,7 +8313,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 218
+"sc_desc_len": 218,
+"obst_native": 0.949471915506481,
+"obst_big": 0.14246279404704754,
+"obst_variety": 0.811727486151578,
+"obst_range": 2.8260748027008264,
+"coast_straight": 0.11006018916595013,
+"road_straight": 0.0,
+"river_straight": 0.23737373737373738
 },
 "Lyramion.h3m": {
 "size": 144,
@@ -6933,7 +8354,14 @@
 "sc_loss": 2,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 192
+"sc_desc_len": 192,
+"obst_native": 0.9103932963914042,
+"obst_big": 0.2791593458575483,
+"obst_variety": 0.7472881101199685,
+"obst_range": 1.9030899869919435,
+"coast_straight": 0.009943181818181818,
+"road_straight": 0.0,
+"river_straight": 0.3946360153256705
 },
 "Manifest Destiny.h3m": {
 "size": 36,
@@ -6967,7 +8395,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 195
+"sc_desc_len": 195,
+"obst_native": 0.6849865951742627,
+"obst_big": 0.05160857908847185,
+"obst_variety": 0.8895207480453242,
+"obst_range": 1.414973347970818,
+"coast_straight": null,
+"road_straight": null,
+"river_straight": 0.03225806451612903
 },
 "Marshland Menace.h3m": {
 "size": 72,
@@ -7001,7 +8436,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 234
+"sc_desc_len": 234,
+"obst_native": 0.7740903638544582,
+"obst_big": 0.16073570571771292,
+"obst_variety": 0.9659904640530608,
+"obst_range": 3.072249897613515,
+"coast_straight": 0.04239766081871345,
+"road_straight": 0.2370617696160267,
+"river_straight": 0.19230769230769232
 },
 "Maze.h3m": {
 "size": 72,
@@ -7035,7 +8477,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 135
+"sc_desc_len": 135,
+"obst_native": 0.9009692372524231,
+"obst_big": 0.0,
+"obst_variety": 0.08742169468587116,
+"obst_range": 3.3044905277734875,
+"coast_straight": null,
+"road_straight": 0.0,
+"river_straight": null
 },
 "Mazerunner.h3m": {
 "size": 108,
@@ -7069,7 +8518,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 8
+"sc_desc_len": 8,
+"obst_native": 1.0,
+"obst_big": 0.0,
+"obst_variety": 0.34450135209256444,
+"obst_range": 2.826722520168992,
+"coast_straight": null,
+"road_straight": null,
+"river_straight": null
 },
 "Meeting in Muzgob(Allies).h3m": {
 "size": 108,
@@ -7103,7 +8559,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 265
+"sc_desc_len": 265,
+"obst_native": 0.936560090989511,
+"obst_big": 0.17439656261847591,
+"obst_variety": 0.8769641384049672,
+"obst_range": 2.808885867359812,
+"coast_straight": 0.04661654135338346,
+"road_straight": 0.0944,
+"river_straight": 0.10743801652892562
 },
 "Meeting in Muzgob.h3m": {
 "size": 108,
@@ -7137,7 +8600,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 265
+"sc_desc_len": 265,
+"obst_native": 0.9359282193858208,
+"obst_big": 0.17439656261847591,
+"obst_variety": 0.876846608875673,
+"obst_range": 2.808885867359812,
+"coast_straight": 0.04661654135338346,
+"road_straight": 0.0944,
+"river_straight": 0.10743801652892562
 },
 "Merchant Princes Allied.h3m": {
 "size": 72,
@@ -7171,7 +8641,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 118
+"sc_desc_len": 118,
+"obst_native": 0.8829826504245109,
+"obst_big": 0.2369878183831672,
+"obst_variety": 0.9104442994478963,
+"obst_range": 3.017450729510536,
+"coast_straight": 0.027896995708154508,
+"road_straight": 0.15358361774744028,
+"river_straight": 0.32558139534883723
 },
 "Merchant Princes.h3m": {
 "size": 72,
@@ -7205,7 +8682,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 118
+"sc_desc_len": 118,
+"obst_native": 0.8829826504245109,
+"obst_big": 0.2369878183831672,
+"obst_variety": 0.9104442994478963,
+"obst_range": 3.017450729510536,
+"coast_straight": 0.027896995708154508,
+"road_straight": 0.15358361774744028,
+"river_straight": 0.32558139534883723
 },
 "Middletown.h3m": {
 "size": 108,
@@ -7239,7 +8723,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 204
+"sc_desc_len": 204,
+"obst_native": 0.9305949008498584,
+"obst_big": 0.21444759206798866,
+"obst_variety": 0.7868032004079043,
+"obst_range": 1.8260748027008264,
+"coast_straight": 0.07467532467532467,
+"road_straight": 0.07727272727272727,
+"river_straight": 0.07291666666666666
 },
 "Monk's Retreat Allied.h3m": {
 "size": 108,
@@ -7273,7 +8764,14 @@
 "sc_loss": -1,
 "sc_events": 5,
 "sc_rumors": 0,
-"sc_desc_len": 234
+"sc_desc_len": 234,
+"obst_native": 0.7830300165445521,
+"obst_big": 0.05317891751359017,
+"obst_variety": 0.8643349658287575,
+"obst_range": 1.7708520116421442,
+"coast_straight": 0.01827485380116959,
+"road_straight": 0.11838006230529595,
+"river_straight": 0.10256410256410256
 },
 "Monk's Retreat.h3m": {
 "size": 108,
@@ -7307,7 +8805,14 @@
 "sc_loss": -1,
 "sc_events": 5,
 "sc_rumors": 0,
-"sc_desc_len": 228
+"sc_desc_len": 228,
+"obst_native": 0.7830300165445521,
+"obst_big": 0.05317891751359017,
+"obst_variety": 0.8643349658287575,
+"obst_range": 1.7708520116421442,
+"coast_straight": 0.01827485380116959,
+"road_straight": 0.11838006230529595,
+"river_straight": 0.10256410256410256
 },
 "Monstery Slayer.h3m": {
 "size": 36,
@@ -7341,7 +8846,14 @@
 "sc_loss": 2,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 189
+"sc_desc_len": 189,
+"obst_native": 0.7459970887918487,
+"obst_big": 0.32241630276564776,
+"obst_variety": 0.8043126665141741,
+"obst_range": 2.946452265013073,
+"coast_straight": 0.2222222222222222,
+"road_straight": 0.3372093023255814,
+"river_straight": 0.0
 },
 "Myth and Legend.h3m": {
 "size": 144,
@@ -7375,7 +8887,14 @@
 "sc_loss": -1,
 "sc_events": 7,
 "sc_rumors": 0,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.7803729938133238,
+"obst_big": 0.3819151797722586,
+"obst_variety": 0.8607480109420347,
+"obst_range": 2.4727564493172123,
+"coast_straight": 0.08195397658457812,
+"road_straight": 0.08315565031982942,
+"river_straight": 0.07049608355091384
 },
 "Myth and Legend333.h3m": {
 "size": 144,
@@ -7409,7 +8928,14 @@
 "sc_loss": -1,
 "sc_events": 7,
 "sc_rumors": 0,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.7803729938133238,
+"obst_big": 0.3819151797722586,
+"obst_variety": 0.8607480109420347,
+"obst_range": 2.4727564493172123,
+"coast_straight": 0.08195397658457812,
+"road_straight": 0.08315565031982942,
+"river_straight": 0.07049608355091384
 },
 "Myth and Legendl.h3m": {
 "size": 144,
@@ -7443,7 +8969,14 @@
 "sc_loss": -1,
 "sc_events": 7,
 "sc_rumors": 0,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.7803729938133238,
+"obst_big": 0.3819151797722586,
+"obst_variety": 0.8607480109420347,
+"obst_range": 2.4727564493172123,
+"coast_straight": 0.08195397658457812,
+"road_straight": 0.08315565031982942,
+"river_straight": 0.07049608355091384
 },
 "Nexus Polaris.h3m": {
 "size": 144,
@@ -7477,7 +9010,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 1,
-"sc_desc_len": 71
+"sc_desc_len": 71,
+"obst_native": 0.7868811881188119,
+"obst_big": 0.358230198019802,
+"obst_variety": 0.5644911385229857,
+"obst_range": 2.3283796034387376,
+"coast_straight": 0.19820589491670226,
+"road_straight": 0.4410828025477707,
+"river_straight": 0.30919765166340507
 },
 "No Way Back.h3m": {
 "size": 144,
@@ -7511,7 +9051,14 @@
 "sc_loss": 0,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 208
+"sc_desc_len": 208,
+"obst_native": 0.708698661744347,
+"obst_big": 0.12621135209967696,
+"obst_variety": 0.8848190892856247,
+"obst_range": 2.5403294747908736,
+"coast_straight": 0.1650893796004206,
+"road_straight": 0.2056151940545004,
+"river_straight": 0.2413793103448276
 },
 "Noahs Ark.h3m": {
 "size": 108,
@@ -7545,7 +9092,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 2,
-"sc_desc_len": 106
+"sc_desc_len": 106,
+"obst_native": 0.7068046886892982,
+"obst_big": 0.23519561577104584,
+"obst_variety": 0.7809935473542139,
+"obst_range": 1.8388490907372552,
+"coast_straight": 0.05408388520971302,
+"road_straight": 0.24,
+"river_straight": 0.38461538461538464
 },
 "One Bad Day - Allied.h3m": {
 "size": 72,
@@ -7579,7 +9133,14 @@
 "sc_loss": -1,
 "sc_events": 15,
 "sc_rumors": 0,
-"sc_desc_len": 294
+"sc_desc_len": 294,
+"obst_native": 0.8852126941255908,
+"obst_big": 0.37947332883187035,
+"obst_variety": 0.8647656348961495,
+"obst_range": 2.1522883443830563,
+"coast_straight": 0.11428571428571428,
+"road_straight": 0.22448979591836735,
+"river_straight": 0.09022556390977443
 },
 "Overthrow Thy Neighbors.h3m": {
 "size": 72,
@@ -7613,7 +9174,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 2,
-"sc_desc_len": 40
+"sc_desc_len": 40,
+"obst_native": 0.8905426356589148,
+"obst_big": 0.20155038759689922,
+"obst_variety": 0.7996477213229449,
+"obst_range": 2.3283796034387376,
+"coast_straight": 0.09415584415584416,
+"road_straight": 0.07758620689655173,
+"river_straight": null
 },
 "Pandora's Box .h3m": {
 "size": 144,
@@ -7647,7 +9215,14 @@
 "sc_loss": 2,
 "sc_events": 100,
 "sc_rumors": 5,
-"sc_desc_len": 280
+"sc_desc_len": 280,
+"obst_native": 0.8501749902783179,
+"obst_big": 0.1522693183712016,
+"obst_variety": 0.8295654443559147,
+"obst_range": 2.2095150145426308,
+"coast_straight": 0.08,
+"road_straight": 0.2591587516960651,
+"river_straight": 0.08142493638676845
 },
 "Passage 2.h3m": {
 "size": 72,
@@ -7681,7 +9256,14 @@
 "sc_loss": -1,
 "sc_events": 8,
 "sc_rumors": 4,
-"sc_desc_len": 207
+"sc_desc_len": 207,
+"obst_native": 0.8306388012618297,
+"obst_big": 0.28962933753943215,
+"obst_variety": 0.8202457663682294,
+"obst_range": 1.8512583487190752,
+"coast_straight": 0.125,
+"road_straight": 0.46747967479674796,
+"river_straight": 0.25165562913907286
 },
 "Peaceful Ending - Allied.h3m": {
 "size": 108,
@@ -7715,7 +9297,14 @@
 "sc_loss": -1,
 "sc_events": 7,
 "sc_rumors": 0,
-"sc_desc_len": 283
+"sc_desc_len": 283,
+"obst_native": 0.804045751016164,
+"obst_big": 0.342565459873334,
+"obst_variety": 0.821495362879165,
+"obst_range": 2.399673721481038,
+"coast_straight": 0.0,
+"road_straight": 0.20344456404736275,
+"river_straight": 0.1836734693877551
 },
 "Peaceful Ending.h3m": {
 "size": 108,
@@ -7749,7 +9338,14 @@
 "sc_loss": -1,
 "sc_events": 8,
 "sc_rumors": 0,
-"sc_desc_len": 283
+"sc_desc_len": 283,
+"obst_native": 0.804045751016164,
+"obst_big": 0.342565459873334,
+"obst_variety": 0.821495362879165,
+"obst_range": 2.399673721481038,
+"coast_straight": 0.0,
+"road_straight": 0.20344456404736275,
+"river_straight": 0.1836734693877551
 },
 "Peacemaker.h3m": {
 "size": 72,
@@ -7783,7 +9379,14 @@
 "sc_loss": 2,
 "sc_events": 4,
 "sc_rumors": 2,
-"sc_desc_len": 157
+"sc_desc_len": 157,
+"obst_native": 0.8882191780821918,
+"obst_big": 0.0,
+"obst_variety": 0.7148837339696048,
+"obst_range": 1.9590413923210936,
+"coast_straight": 0.078125,
+"road_straight": 0.11486486486486487,
+"river_straight": 0.06306306306306306
 },
 "Pestilence Lake Allies.h3m": {
 "size": 108,
@@ -7817,7 +9420,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 279
+"sc_desc_len": 279,
+"obst_native": 0.7843416370106762,
+"obst_big": 0.24187425860023726,
+"obst_variety": 0.8508708827052569,
+"obst_range": 3.237040791379191,
+"coast_straight": 0.15151515151515152,
+"road_straight": 0.34627329192546585,
+"river_straight": 0.17857142857142858
 },
 "Pestilence Lake.h3m": {
 "size": 108,
@@ -7851,7 +9461,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 280
+"sc_desc_len": 280,
+"obst_native": 0.7843416370106762,
+"obst_big": 0.24187425860023726,
+"obst_variety": 0.8508708827052569,
+"obst_range": 3.237040791379191,
+"coast_straight": 0.15151515151515152,
+"road_straight": 0.34627329192546585,
+"river_straight": 0.17857142857142858
 },
 "Pirates of the Caribbean.h3m": {
 "size": 144,
@@ -7885,7 +9502,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 1,
-"sc_desc_len": 123
+"sc_desc_len": 123,
+"obst_native": 0.6354675722686988,
+"obst_big": 0.4755238962975234,
+"obst_variety": 0.8822175545139761,
+"obst_range": 1.8864907251724818,
+"coast_straight": 0.10573752473071005,
+"road_straight": 0.4599686028257457,
+"river_straight": 0.1092896174863388
 },
 "Pirates.h3m": {
 "size": 72,
@@ -7919,7 +9543,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 249
+"sc_desc_len": 249,
+"obst_native": 0.9804141018466704,
+"obst_big": 0.09289311695579183,
+"obst_variety": 0.7742461485882538,
+"obst_range": 1.568201724066995,
+"coast_straight": 0.051932367149758456,
+"road_straight": 0.14210526315789473,
+"river_straight": 0.1935483870967742
 },
 "Race for Ardintinny.h3m": {
 "size": 144,
@@ -7953,7 +9584,14 @@
 "sc_loss": 2,
 "sc_events": 13,
 "sc_rumors": 2,
-"sc_desc_len": 194
+"sc_desc_len": 194,
+"obst_native": 0.8814356768382847,
+"obst_big": 0.18335797822287941,
+"obst_variety": 0.8690635036179103,
+"obst_range": 3.4632956099620027,
+"coast_straight": 0.0998389694041868,
+"road_straight": 0.12702702702702703,
+"river_straight": 0.1365079365079365
 },
 "Race for the Town.h3m": {
 "size": 72,
@@ -7987,7 +9625,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 264
+"sc_desc_len": 264,
+"obst_native": 0.6558394160583941,
+"obst_big": 0.3177007299270073,
+"obst_variety": 0.9018233288262528,
+"obst_range": 3.34908316877959,
+"coast_straight": 0.0,
+"road_straight": 0.054878048780487805,
+"river_straight": 0.7333333333333333
 },
 "Ragnar's Quest III.h3m": {
 "size": 144,
@@ -8021,7 +9666,14 @@
 "sc_loss": 1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 300
+"sc_desc_len": 300,
+"obst_native": 0.24902670582610478,
+"obst_big": 0.31835257154565944,
+"obst_variety": 0.6719945438821407,
+"obst_range": 4.068519806000912,
+"coast_straight": 0.18097447795823665,
+"road_straight": 0.32217261904761907,
+"river_straight": 0.45165945165945165
 },
 "Ray of light.h3m": {
 "size": 72,
@@ -8055,7 +9707,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 225
+"sc_desc_len": 225,
+"obst_native": 0.6929928741092637,
+"obst_big": 0.17109560570071258,
+"obst_variety": 0.7118578429827339,
+"obst_range": 2.8715729355458786,
+"coast_straight": 0.28597122302158273,
+"road_straight": 0.29411764705882354,
+"river_straight": 0.2573932092004381
 },
 "Ready or Not.h3m": {
 "size": 72,
@@ -8089,7 +9748,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 159
+"sc_desc_len": 159,
+"obst_native": 0.8136057812110641,
+"obst_big": 0.05681535011213556,
+"obst_variety": 0.9162586789077298,
+"obst_range": 3.330819466495837,
+"coast_straight": 0.016483516483516484,
+"road_straight": null,
+"river_straight": 0.16433566433566432
 },
 "Realm of Chaos.h3m": {
 "size": 72,
@@ -8123,7 +9789,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 200
+"sc_desc_len": 200,
+"obst_native": 0.7904841402337228,
+"obst_big": 0.2020033388981636,
+"obst_variety": 0.9146316256220012,
+"obst_range": 1.9590413923210936,
+"coast_straight": 0.022222222222222223,
+"road_straight": 0.21514818880351264,
+"river_straight": 0.20994475138121546
 },
 "Realm of ChaosA.h3m": {
 "size": 72,
@@ -8157,7 +9830,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 202
+"sc_desc_len": 202,
+"obst_native": 0.7904841402337228,
+"obst_big": 0.2020033388981636,
+"obst_variety": 0.9146316256220012,
+"obst_range": 1.9590413923210936,
+"coast_straight": 0.022222222222222223,
+"road_straight": 0.21514818880351264,
+"river_straight": 0.20994475138121546
 },
 "Rebellion.h3m": {
 "size": 72,
@@ -8191,7 +9871,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 119
+"sc_desc_len": 119,
+"obst_native": 0.8775910364145658,
+"obst_big": 0.21176470588235294,
+"obst_variety": 0.8177094330998974,
+"obst_range": 2.1271047983648077,
+"coast_straight": 0.16438356164383558,
+"road_straight": 0.2077922077922078,
+"river_straight": 0.16230366492146597
 },
 "Reclamation Allied.h3m": {
 "size": 144,
@@ -8225,7 +9912,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 297
+"sc_desc_len": 297,
+"obst_native": 0.7288697381504806,
+"obst_big": 0.3022870401060656,
+"obst_variety": 0.8730171541579858,
+"obst_range": 3.833210880282609,
+"coast_straight": 0.10598031794095382,
+"road_straight": 0.06605922551252848,
+"river_straight": 0.15053763440860216
 },
 "Reclamation.h3m": {
 "size": 144,
@@ -8259,7 +9953,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 297
+"sc_desc_len": 297,
+"obst_native": 0.7288697381504806,
+"obst_big": 0.3022870401060656,
+"obst_variety": 0.8730171541579858,
+"obst_range": 3.833210880282609,
+"coast_straight": 0.10598031794095382,
+"road_straight": 0.06605922551252848,
+"river_straight": 0.15053763440860216
 },
 "Rediscovery.h3m": {
 "size": 72,
@@ -8293,7 +9994,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 236
+"sc_desc_len": 236,
+"obst_native": 0.9174797225814035,
+"obst_big": 0.13835664746679205,
+"obst_variety": 0.823246004658062,
+"obst_range": 3.3941013020400446,
+"coast_straight": 0.09649122807017543,
+"road_straight": 0.1449511400651466,
+"river_straight": 0.0933852140077821
 },
 "Resource War Allies.h3m": {
 "size": 72,
@@ -8327,7 +10035,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 280
+"sc_desc_len": 280,
+"obst_native": 0.697986577181208,
+"obst_big": 0.2821029082774049,
+"obst_variety": 0.9051637495921546,
+"obst_range": 3.3215984304653436,
+"coast_straight": 0.0,
+"road_straight": 0.0,
+"river_straight": 0.2
 },
 "Resource War.h3m": {
 "size": 72,
@@ -8361,7 +10076,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 280
+"sc_desc_len": 280,
+"obst_native": 0.697986577181208,
+"obst_big": 0.2821029082774049,
+"obst_variety": 0.9051637495921546,
+"obst_range": 3.3215984304653436,
+"coast_straight": 0.0,
+"road_straight": 0.0,
+"river_straight": 0.2
 },
 "Return The Dragon Father Power.h3m": {
 "size": 144,
@@ -8395,7 +10117,14 @@
 "sc_loss": 1,
 "sc_events": 9,
 "sc_rumors": 0,
-"sc_desc_len": 300
+"sc_desc_len": 300,
+"obst_native": 0.7672108077680833,
+"obst_big": 0.4148888263439347,
+"obst_variety": 0.711223324472702,
+"obst_range": 3.8914259428479943,
+"coast_straight": 0.059637912673056445,
+"road_straight": 0.24293785310734464,
+"river_straight": 0.2240365774003919
 },
 "Rise of the Phoenix Allied.h3m": {
 "size": 108,
@@ -8429,7 +10158,14 @@
 "sc_loss": -1,
 "sc_events": 6,
 "sc_rumors": 0,
-"sc_desc_len": 287
+"sc_desc_len": 287,
+"obst_native": 0.8440311937612478,
+"obst_big": 0.2432941983031965,
+"obst_variety": 0.8499116605650511,
+"obst_range": 3.674952948048565,
+"coast_straight": 0.07035175879396985,
+"road_straight": 0.20606060606060606,
+"river_straight": 0.17079889807162535
 },
 "Rise of the Phoenix.h3m": {
 "size": 108,
@@ -8463,7 +10199,14 @@
 "sc_loss": -1,
 "sc_events": 6,
 "sc_rumors": 0,
-"sc_desc_len": 261
+"sc_desc_len": 261,
+"obst_native": 0.8440311937612478,
+"obst_big": 0.2432941983031965,
+"obst_variety": 0.8499116605650511,
+"obst_range": 3.674952948048565,
+"coast_straight": 0.07035175879396985,
+"road_straight": 0.20606060606060606,
+"river_straight": 0.17079889807162535
 },
 "Rumble in the Bogs.h3m": {
 "size": 72,
@@ -8497,7 +10240,14 @@
 "sc_loss": -1,
 "sc_events": 5,
 "sc_rumors": 0,
-"sc_desc_len": 178
+"sc_desc_len": 178,
+"obst_native": 0.7264736297828335,
+"obst_big": 0.14503619441571872,
+"obst_variety": 0.8611466490251665,
+"obst_range": 1.7558748556724915,
+"coast_straight": 0.0,
+"road_straight": 0.0,
+"river_straight": 0.0
 },
 "Rumble in the BogsA.h3m": {
 "size": 72,
@@ -8531,7 +10281,14 @@
 "sc_loss": -1,
 "sc_events": 5,
 "sc_rumors": 0,
-"sc_desc_len": 198
+"sc_desc_len": 198,
+"obst_native": 0.7264736297828335,
+"obst_big": 0.14503619441571872,
+"obst_variety": 0.8611466490251665,
+"obst_range": 1.7558748556724915,
+"coast_straight": 0.0,
+"road_straight": 0.0,
+"river_straight": 0.0
 },
 "Sandro's Revenge.h3m": {
 "size": 108,
@@ -8565,7 +10322,14 @@
 "sc_loss": 2,
 "sc_events": 8,
 "sc_rumors": 0,
-"sc_desc_len": 159
+"sc_desc_len": 159,
+"obst_native": 0.752849516664262,
+"obst_big": 0.3008223921512047,
+"obst_variety": 0.785646024181056,
+"obst_range": 1.9590413923210936,
+"coast_straight": 0.06984866123399301,
+"road_straight": 0.26634844868735086,
+"river_straight": 0.24330357142857142
 },
 "Sands of Blood.h3m": {
 "size": 36,
@@ -8599,7 +10363,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 212
+"sc_desc_len": 212,
+"obst_native": 0.6033898305084746,
+"obst_big": 0.11299435028248588,
+"obst_variety": 0.9576677281994024,
+"obst_range": 1.7075701760979363,
+"coast_straight": null,
+"road_straight": null,
+"river_straight": null
 },
 "Sangraal's Thief Allied.h3m": {
 "size": 72,
@@ -8633,7 +10404,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 209
+"sc_desc_len": 209,
+"obst_native": 0.7068991208463716,
+"obst_big": 0.26836537028758756,
+"obst_variety": 0.9308130057704854,
+"obst_range": 3.423737249982329,
+"coast_straight": 0.0,
+"road_straight": 0.0427807486631016,
+"river_straight": 0.41379310344827586
 },
 "Sangraal's Thief.h3m": {
 "size": 72,
@@ -8667,7 +10445,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 209
+"sc_desc_len": 209,
+"obst_native": 0.7068991208463716,
+"obst_big": 0.26836537028758756,
+"obst_variety": 0.9308130057704854,
+"obst_range": 3.423737249982329,
+"coast_straight": 0.0,
+"road_straight": 0.0427807486631016,
+"river_straight": 0.41379310344827586
 },
 "Scars of Old Wars.h3m": {
 "size": 144,
@@ -8701,7 +10486,14 @@
 "sc_loss": -1,
 "sc_events": 25,
 "sc_rumors": 0,
-"sc_desc_len": 233
+"sc_desc_len": 233,
+"obst_native": 0.5206691789425603,
+"obst_big": 0.16384035628639945,
+"obst_variety": 0.8204053015809623,
+"obst_range": 4.002813779224673,
+"coast_straight": 0.07649513212795549,
+"road_straight": 0.19661971830985916,
+"river_straight": 0.23331015299026425
 },
 "Search for the Grail.h3m": {
 "size": 72,
@@ -8735,7 +10527,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 161
+"sc_desc_len": 161,
+"obst_native": 0.7418086500655308,
+"obst_big": 0.17889908256880735,
+"obst_variety": 0.7459975496353205,
+"obst_range": 1.7160033436347992,
+"coast_straight": 0.027261462205700124,
+"road_straight": 0.386986301369863,
+"river_straight": 0.31958762886597936
 },
 "Seek and Destroy.h3m": {
 "size": 144,
@@ -8769,7 +10568,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 179
+"sc_desc_len": 179,
+"obst_native": 0.628659600161009,
+"obst_big": 0.49247282973299344,
+"obst_variety": 0.8298106860880867,
+"obst_range": 3.939419403329317,
+"coast_straight": null,
+"road_straight": 0.3864562118126273,
+"river_straight": 0.4829467939972715
 },
 "Seekers of Eternity.h3m": {
 "size": 144,
@@ -8803,7 +10609,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 246
+"sc_desc_len": 246,
+"obst_native": 0.9842913979969817,
+"obst_big": 0.2640279873782412,
+"obst_variety": 0.8946241264644085,
+"obst_range": 2.315970345456918,
+"coast_straight": 0.13303341902313626,
+"road_straight": 0.345066358915176,
+"river_straight": 0.28725165562913907
 },
 "Serpents Treasure.h3m": {
 "size": 144,
@@ -8837,7 +10650,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 86
+"sc_desc_len": 86,
+"obst_native": 0.9391434148581926,
+"obst_big": 0.15351934780112528,
+"obst_variety": 0.630729538940836,
+"obst_range": 1.8129133566428555,
+"coast_straight": 0.14863303812090875,
+"road_straight": 0.19290465631929046,
+"river_straight": 0.1225
 },
 "Shadow Valleys.h3m": {
 "size": 72,
@@ -8871,7 +10691,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 259
+"sc_desc_len": 259,
+"obst_native": 0.6672337529772031,
+"obst_big": 0.20823409322898945,
+"obst_variety": 0.8993145133255024,
+"obst_range": 2.4638929889859074,
+"coast_straight": null,
+"road_straight": 0.30145530145530147,
+"river_straight": 0.13725490196078433
 },
 "Slay the Beast.h3m": {
 "size": 108,
@@ -8905,7 +10732,14 @@
 "sc_loss": 2,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 59
+"sc_desc_len": 59,
+"obst_native": 0.7084368958851146,
+"obst_big": 0.2801021817177575,
+"obst_variety": 0.8837614003889179,
+"obst_range": 2.673020907128896,
+"coast_straight": 0.18421052631578946,
+"road_straight": 0.22593320235756384,
+"river_straight": 0.29457364341085274
 },
 "Smell of War.h3m": {
 "size": 144,
@@ -8939,7 +10773,14 @@
 "sc_loss": -1,
 "sc_events": 7,
 "sc_rumors": 14,
-"sc_desc_len": 210
+"sc_desc_len": 210,
+"obst_native": 0.8248488534325474,
+"obst_big": 0.20466497334812006,
+"obst_variety": 0.9258700276953596,
+"obst_range": 3.4913616938342726,
+"coast_straight": 0.15695067264573992,
+"road_straight": 0.08130434782608698,
+"river_straight": 0.1908284023668639
 },
 "South of Hell (Allies).h3m": {
 "size": 108,
@@ -8973,7 +10814,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 1,
-"sc_desc_len": 234
+"sc_desc_len": 234,
+"obst_native": 0.915289711390174,
+"obst_big": 0.17426745979290592,
+"obst_variety": 0.8496592668570465,
+"obst_range": 3.539201599294128,
+"coast_straight": 0.030716723549488054,
+"road_straight": 0.1393939393939394,
+"river_straight": 0.04477611940298507
 },
 "South of Hell.h3m": {
 "size": 108,
@@ -9007,7 +10855,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 1,
-"sc_desc_len": 234
+"sc_desc_len": 234,
+"obst_native": 0.9157848324514991,
+"obst_big": 0.17339065255731922,
+"obst_variety": 0.8506757694445146,
+"obst_range": 3.5359267413955693,
+"coast_straight": 0.030716723549488054,
+"road_straight": 0.12396694214876033,
+"river_straight": 0.04477611940298507
 },
 "Southern Cross.h3m": {
 "size": 108,
@@ -9041,7 +10896,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 142
+"sc_desc_len": 142,
+"obst_native": 0.8015605875152999,
+"obst_big": 0.11704406364749081,
+"obst_variety": 0.9171074759805503,
+"obst_range": 2.622214022966295,
+"coast_straight": 0.030027932960893854,
+"road_straight": 0.0,
+"river_straight": 0.26785714285714285
 },
 "Step by Step (Allies).h3m": {
 "size": 72,
@@ -9075,7 +10937,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 140
+"sc_desc_len": 140,
+"obst_native": 0.8805901337021669,
+"obst_big": 0.14553557707084677,
+"obst_variety": 0.812510195252625,
+"obst_range": 2.814913181275074,
+"coast_straight": 0.042505592841163314,
+"road_straight": 0.264,
+"river_straight": 0.25471698113207547
 },
 "Step by Step.h3m": {
 "size": 72,
@@ -9109,7 +10978,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 140
+"sc_desc_len": 140,
+"obst_native": 0.880436453050561,
+"obst_big": 0.14553557707084677,
+"obst_variety": 0.8117278196275721,
+"obst_range": 2.814913181275074,
+"coast_straight": 0.042505592841163314,
+"road_straight": 0.264,
+"river_straight": 0.25471698113207547
 },
 "Story of the Fool.h3m": {
 "size": 108,
@@ -9143,7 +11019,14 @@
 "sc_loss": -1,
 "sc_events": 22,
 "sc_rumors": 0,
-"sc_desc_len": 218
+"sc_desc_len": 218,
+"obst_native": 0.7169029791301578,
+"obst_big": 0.19717487122298338,
+"obst_variety": 0.7785877200023853,
+"obst_range": 3.325720858019412,
+"coast_straight": 0.0743801652892562,
+"road_straight": 0.1529535864978903,
+"river_straight": 0.17312348668280872
 },
 "Tale of two lands (Allies).h3m": {
 "size": 144,
@@ -9177,7 +11060,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 258
+"sc_desc_len": 258,
+"obst_native": 0.8860767946577629,
+"obst_big": 0.1533889816360601,
+"obst_variety": 0.826428900190709,
+"obst_range": 3.3370597263205246,
+"coast_straight": 0.0649746192893401,
+"road_straight": 0.13548387096774195,
+"river_straight": 0.0
 },
 "Tale of two lands.h3m": {
 "size": 144,
@@ -9211,7 +11101,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 202
+"sc_desc_len": 202,
+"obst_native": 0.8860767946577629,
+"obst_big": 0.1533889816360601,
+"obst_variety": 0.826428900190709,
+"obst_range": 3.3370597263205246,
+"coast_straight": 0.0649746192893401,
+"road_straight": 0.13548387096774195,
+"river_straight": 0.0
 },
 "Terrible Rumor.h3m": {
 "size": 36,
@@ -9245,7 +11142,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 291
+"sc_desc_len": 291,
+"obst_native": 0.6624284806102988,
+"obst_big": 0.16274634456452639,
+"obst_variety": 0.9236917890841703,
+"obst_range": 2.2174839442139063,
+"coast_straight": null,
+"road_straight": 0.06802721088435375,
+"river_straight": null
 },
 "Test for Brave.h3m": {
 "size": 144,
@@ -9279,7 +11183,14 @@
 "sc_loss": -1,
 "sc_events": 7,
 "sc_rumors": 0,
-"sc_desc_len": 101
+"sc_desc_len": 101,
+"obst_native": 0.5939108823007279,
+"obst_big": 0.05742943369430144,
+"obst_variety": 0.8981410881619677,
+"obst_range": 2.9258275746247424,
+"coast_straight": 0.19081551860649248,
+"road_straight": 0.20676691729323307,
+"river_straight": 0.05303030303030303
 },
 "The  Empire of the World.h3m": {
 "size": 144,
@@ -9313,7 +11224,14 @@
 "sc_loss": 1,
 "sc_events": 10,
 "sc_rumors": 0,
-"sc_desc_len": 149
+"sc_desc_len": 149,
+"obst_native": 0.5507707551304282,
+"obst_big": 0.18642937444027363,
+"obst_variety": 0.5644083451107289,
+"obst_range": 4.084790691407905,
+"coast_straight": 0.15461943513642892,
+"road_straight": 0.5025545750116117,
+"river_straight": 0.23076923076923078
 },
 "The Battle of Daeyan's Ford.h3m": {
 "size": 108,
@@ -9347,7 +11265,14 @@
 "sc_loss": -1,
 "sc_events": 19,
 "sc_rumors": 0,
-"sc_desc_len": 260
+"sc_desc_len": 260,
+"obst_native": 0.7035721334122755,
+"obst_big": 0.20110519044799685,
+"obst_variety": 0.9503735028806568,
+"obst_range": 2.0863598306747484,
+"coast_straight": 0.04954128440366973,
+"road_straight": 0.22970479704797048,
+"river_straight": 0.2765957446808511
 },
 "The Big Map.h3m": {
 "size": 144,
@@ -9381,7 +11306,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 1,
-"sc_desc_len": 146
+"sc_desc_len": 146,
+"obst_native": 0.8339859464678432,
+"obst_big": 0.196373974145792,
+"obst_variety": 0.8974566962302137,
+"obst_range": 2.3729120029701067,
+"coast_straight": 0.11529933481152993,
+"road_straight": 0.14192495921696574,
+"river_straight": 0.193359375
 },
 "The Challenge.h3m": {
 "size": 72,
@@ -9415,7 +11347,14 @@
 "sc_loss": 2,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 299
+"sc_desc_len": 299,
+"obst_native": 0.8020561073357728,
+"obst_big": 0.16989022477783586,
+"obst_variety": 0.7830835269464538,
+"obst_range": 3.4139699717480614,
+"coast_straight": 0.16075156576200417,
+"road_straight": 0.3157894736842105,
+"river_straight": 0.0
 },
 "The Daywalker.h3m": {
 "size": 72,
@@ -9449,7 +11388,14 @@
 "sc_loss": 1,
 "sc_events": 7,
 "sc_rumors": 0,
-"sc_desc_len": 88
+"sc_desc_len": 88,
+"obst_native": 0.9184491978609626,
+"obst_big": 0.31517379679144386,
+"obst_variety": 0.7535011251003898,
+"obst_range": 2.3404441148401185,
+"coast_straight": 0.04223433242506811,
+"road_straight": null,
+"river_straight": 0.0
 },
 "The Divide.h3m": {
 "size": 36,
@@ -9483,7 +11429,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 279
+"sc_desc_len": 279,
+"obst_native": 0.7824116047144152,
+"obst_big": 0.3318223028105168,
+"obst_variety": 0.8630779217127902,
+"obst_range": 2.290034611362518,
+"coast_straight": null,
+"road_straight": 0.11904761904761904,
+"river_straight": 0.5813953488372093
 },
 "The Dragon Father.h3m": {
 "size": 144,
@@ -9517,7 +11470,14 @@
 "sc_loss": -1,
 "sc_events": 4,
 "sc_rumors": 0,
-"sc_desc_len": 202
+"sc_desc_len": 202,
+"obst_native": 0.600398494576046,
+"obst_big": 0.23599734336949302,
+"obst_variety": 0.8987838485852631,
+"obst_range": 2.3384564936046046,
+"coast_straight": 0.142433234421365,
+"road_straight": null,
+"river_straight": 0.0
 },
 "The Dragon Shadow.h3m": {
 "size": 108,
@@ -9551,7 +11511,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 151
+"sc_desc_len": 151,
+"obst_native": 0.8004306284483919,
+"obst_big": 0.03081684833804333,
+"obst_variety": 0.7678353217361695,
+"obst_range": 2.847572659142112,
+"coast_straight": 0.0,
+"road_straight": 0.0,
+"river_straight": 0.39429928741092635
 },
 "The Fall of Atlantis.h3m": {
 "size": 144,
@@ -9585,7 +11552,14 @@
 "sc_loss": -1,
 "sc_events": 41,
 "sc_rumors": 30,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.893312101910828,
+"obst_big": 0.2549363057324841,
+"obst_variety": 0.6241907815811717,
+"obst_range": 1.792391689498254,
+"coast_straight": 0.33313834454518865,
+"road_straight": 0.5169712793733682,
+"river_straight": 0.3125
 },
 "The Final Test.h3m": {
 "size": 144,
@@ -9619,7 +11593,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 271
+"sc_desc_len": 271,
+"obst_native": 0.7142857142857143,
+"obst_big": 0.13996138996138996,
+"obst_variety": 0.9529716210304257,
+"obst_range": 1.662757831681574,
+"coast_straight": 0.07840236686390532,
+"road_straight": 0.08797653958944282,
+"river_straight": 0.7222222222222222
 },
 "The Five Rings.h3m": {
 "size": 108,
@@ -9653,7 +11634,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 4,
-"sc_desc_len": 129
+"sc_desc_len": 129,
+"obst_native": 0.6070553650171484,
+"obst_big": 0.2602645761881431,
+"obst_variety": 0.8330489923058829,
+"obst_range": 3.645815118296642,
+"coast_straight": 0.0696969696969697,
+"road_straight": 0.186887716654107,
+"river_straight": 0.23433242506811988
 },
 "The Forgotten River.h3m": {
 "size": 144,
@@ -9687,7 +11675,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 297
+"sc_desc_len": 297,
+"obst_native": 0.8026798825256976,
+"obst_big": 0.2100312041116006,
+"obst_variety": 0.9195365558412261,
+"obst_range": 2.143014800254095,
+"coast_straight": 0.017922457937088514,
+"road_straight": 0.09329829172141918,
+"river_straight": 0.19117647058823528
 },
 "The Four Elements.h3m": {
 "size": 144,
@@ -9721,7 +11716,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 266
+"sc_desc_len": 266,
+"obst_native": 0.8233608782194343,
+"obst_big": 0.14337414801857773,
+"obst_variety": 0.8674197385660951,
+"obst_range": 2.3710678622717363,
+"coast_straight": 0.06204231082180635,
+"road_straight": 0.0,
+"river_straight": 0.05921052631578947
 },
 "The Gauntlet.h3m": {
 "size": 108,
@@ -9755,7 +11757,14 @@
 "sc_loss": 2,
 "sc_events": 1,
 "sc_rumors": 3,
-"sc_desc_len": 247
+"sc_desc_len": 247,
+"obst_native": 0.8428599880501892,
+"obst_big": 0.20075682135032863,
+"obst_variety": 0.8325835392708658,
+"obst_range": 3.037426497940624,
+"coast_straight": 0.07850707850707851,
+"road_straight": 0.07516339869281045,
+"river_straight": 0.19444444444444445
 },
 "The Gholam.h3m": {
 "size": 144,
@@ -9789,7 +11798,14 @@
 "sc_loss": 2,
 "sc_events": 74,
 "sc_rumors": 14,
-"sc_desc_len": 272
+"sc_desc_len": 272,
+"obst_native": 0.7414612281488122,
+"obst_big": 0.3108023307933662,
+"obst_variety": 0.7589558353148207,
+"obst_range": 2.629409599102719,
+"coast_straight": 0.05458089668615985,
+"road_straight": 0.3616666666666667,
+"river_straight": 0.3445378151260504
 },
 "The Great Race.h3m": {
 "size": 72,
@@ -9823,7 +11839,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 1,
-"sc_desc_len": 296
+"sc_desc_len": 296,
+"obst_native": 0.646314349238926,
+"obst_big": 0.3150333504361211,
+"obst_variety": 0.9087038101754241,
+"obst_range": 3.373095987078727,
+"coast_straight": null,
+"road_straight": 0.05521472392638037,
+"river_straight": 0.21875
 },
 "The Kingdom of Mirkwood.h3m": {
 "size": 144,
@@ -9857,7 +11880,14 @@
 "sc_loss": -1,
 "sc_events": 9,
 "sc_rumors": 12,
-"sc_desc_len": 298
+"sc_desc_len": 298,
+"obst_native": 0.958160208715818,
+"obst_big": 0.1379843463136535,
+"obst_variety": 0.9473197389185183,
+"obst_range": 1.863322860120456,
+"coast_straight": 0.017269293038316244,
+"road_straight": 0.15274463007159905,
+"river_straight": 0.0
 },
 "The Labirynth.h3m": {
 "size": 144,
@@ -9891,7 +11921,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 1,
-"sc_desc_len": 228
+"sc_desc_len": 228,
+"obst_native": 0.9781712813908564,
+"obst_big": 0.1403090792015454,
+"obst_variety": 0.8254929449939437,
+"obst_range": 1.9731278535996986,
+"coast_straight": 0.53774385072095,
+"road_straight": 0.19811320754716982,
+"river_straight": 0.3108399138549892
 },
 "The Lands of Long time Ago.h3m": {
 "size": 144,
@@ -9925,7 +11962,14 @@
 "sc_loss": 1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 218
+"sc_desc_len": 218,
+"obst_native": 0.7544786063268025,
+"obst_big": 0.21635493263583871,
+"obst_variety": 0.8009766261037696,
+"obst_range": 3.926856708949692,
+"coast_straight": 0.1722689075630252,
+"road_straight": 0.08098271155595996,
+"river_straight": 0.21390374331550802
 },
 "The Longest Quest.h3m": {
 "size": 144,
@@ -9959,7 +12003,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 4,
-"sc_desc_len": 294
+"sc_desc_len": 294,
+"obst_native": 0.7197848682620256,
+"obst_big": 0.21053903795020545,
+"obst_variety": 0.9163541841043384,
+"obst_range": 2.0644579892269186,
+"coast_straight": 0.08781190019193857,
+"road_straight": 0.1619246861924686,
+"river_straight": 0.2679474216380182
 },
 "The Mandate of Heaven.h3m": {
 "size": 144,
@@ -9993,7 +12044,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 108
+"sc_desc_len": 108,
+"obst_native": 0.8418208463088478,
+"obst_big": 0.20360871954570434,
+"obst_variety": 0.8394054942828998,
+"obst_range": 2.2671717284030137,
+"coast_straight": 0.02495201535508637,
+"road_straight": 0.1324599708879185,
+"river_straight": 0.17575757575757575
 },
 "The Map.h3m": {
 "size": 144,
@@ -10027,7 +12085,14 @@
 "sc_loss": 1,
 "sc_events": 9,
 "sc_rumors": 4,
-"sc_desc_len": 299
+"sc_desc_len": 299,
+"obst_native": 0.6621215810405,
+"obst_big": 0.2767632497362227,
+"obst_variety": 0.8490389442621822,
+"obst_range": 2.278753600952829,
+"coast_straight": 0.05106100795755968,
+"road_straight": 0.26901140684410646,
+"river_straight": 0.20848056537102475
 },
 "The Newcomers.h3m": {
 "size": 36,
@@ -10061,7 +12126,14 @@
 "sc_loss": -1,
 "sc_events": 7,
 "sc_rumors": 0,
-"sc_desc_len": 289
+"sc_desc_len": 289,
+"obst_native": 0.8518518518518519,
+"obst_big": 0.10997732426303855,
+"obst_variety": 0.8011037941840471,
+"obst_range": 2.8987251815894934,
+"coast_straight": 0.0,
+"road_straight": null,
+"river_straight": 0.0
 },
 "The Rebirth.h3m": {
 "size": 144,
@@ -10095,7 +12167,14 @@
 "sc_loss": -1,
 "sc_events": 28,
 "sc_rumors": 12,
-"sc_desc_len": 282
+"sc_desc_len": 282,
+"obst_native": 0.8294374267482745,
+"obst_big": 0.305280635499414,
+"obst_variety": 0.8020767713277027,
+"obst_range": 4.091526272631091,
+"coast_straight": 0.04803270311701584,
+"road_straight": 0.11711711711711711,
+"river_straight": 0.08923076923076922
 },
 "The World Turns.h3m": {
 "size": 144,
@@ -10129,7 +12208,14 @@
 "sc_loss": -1,
 "sc_events": 7,
 "sc_rumors": 5,
-"sc_desc_len": 183
+"sc_desc_len": 183,
+"obst_native": 0.5685057856783499,
+"obst_big": 0.29221868187154115,
+"obst_variety": 0.8994485944968573,
+"obst_range": 2.8188854145940097,
+"coast_straight": 0.3508095605242868,
+"road_straight": 0.7417664670658682,
+"river_straight": 0.4204255319148936
 },
 "There Be Dragons.h3m": {
 "size": 144,
@@ -10163,7 +12249,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.610180919204405,
+"obst_big": 0.42381166423193617,
+"obst_variety": 0.8905771861969034,
+"obst_range": 3.881213416255019,
+"coast_straight": 0.0,
+"road_straight": 0.2794348508634223,
+"river_straight": 0.32666666666666666
 },
 "This is Legion 7 Chaos.h3m": {
 "size": 144,
@@ -10197,7 +12290,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 294
+"sc_desc_len": 294,
+"obst_native": 0.6829956278501246,
+"obst_big": 0.17338159936063186,
+"obst_variety": 0.883299743643652,
+"obst_range": 2.5550944485783194,
+"coast_straight": 0.08161953727506427,
+"road_straight": 0.307920059215396,
+"river_straight": 0.32168186423505574
 },
 "Thousand Islands (allies).h3m": {
 "size": 144,
@@ -10231,7 +12331,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 253
+"sc_desc_len": 253,
+"obst_native": 0.7944995491433724,
+"obst_big": 0.16321009918845808,
+"obst_variety": 0.9134130512608238,
+"obst_range": 2.0827853703164503,
+"coast_straight": 0.043287510968119336,
+"road_straight": null,
+"river_straight": 0.0
 },
 "Thousand Islands.h3m": {
 "size": 144,
@@ -10265,7 +12372,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 253
+"sc_desc_len": 253,
+"obst_native": 0.7946106705118962,
+"obst_big": 0.16312184571016583,
+"obst_variety": 0.9125888410182128,
+"obst_range": 2.0827853703164503,
+"coast_straight": 0.043287510968119336,
+"road_straight": null,
+"river_straight": 0.0
 },
 "Threesome.h3m": {
 "size": 108,
@@ -10299,7 +12413,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 8
+"sc_desc_len": 8,
+"obst_native": 0.6939047112057493,
+"obst_big": 0.3632330760358442,
+"obst_variety": 0.9255079894788576,
+"obst_range": 3.1696744340588068,
+"coast_straight": null,
+"road_straight": 0.3099352051835853,
+"river_straight": null
 },
 "Time's Up.h3m": {
 "size": 36,
@@ -10333,7 +12454,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 176
+"sc_desc_len": 176,
+"obst_native": 0.6965688300950806,
+"obst_big": 0.10665564282761472,
+"obst_variety": 0.7949060388121165,
+"obst_range": 1.9294189257142926,
+"coast_straight": null,
+"road_straight": null,
+"river_straight": null
 },
 "Titans Winter.h3m": {
 "size": 108,
@@ -10367,7 +12495,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 167
+"sc_desc_len": 167,
+"obst_native": 0.9075030209820938,
+"obst_big": 0.13314291991651103,
+"obst_variety": 0.7883157929224222,
+"obst_range": 2.482873583608754,
+"coast_straight": 0.13987138263665594,
+"road_straight": 0.24455205811138014,
+"river_straight": 0.06896551724137931
 },
 "Too Many Monsters.h3m": {
 "size": 36,
@@ -10401,7 +12536,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 218
+"sc_desc_len": 218,
+"obst_native": 0.6423751686909581,
+"obst_big": 0.13157894736842105,
+"obst_variety": 0.8627905953164543,
+"obst_range": 2.9116901587538613,
+"coast_straight": null,
+"road_straight": 0.0,
+"river_straight": null
 },
 "Total War 1.1.h3m": {
 "size": 144,
@@ -10435,7 +12577,14 @@
 "sc_loss": -1,
 "sc_events": 6,
 "sc_rumors": 0,
-"sc_desc_len": 129
+"sc_desc_len": 129,
+"obst_native": 0.9718713374137258,
+"obst_big": 0.1132215876323182,
+"obst_variety": 0.4968635627505696,
+"obst_range": 4.105407985809177,
+"coast_straight": null,
+"road_straight": 0.3183787917410145,
+"river_straight": 0.2242152466367713
 },
 "Tovar's Fortress (Allies).h3m": {
 "size": 72,
@@ -10469,7 +12618,14 @@
 "sc_loss": -1,
 "sc_events": 5,
 "sc_rumors": 0,
-"sc_desc_len": 228
+"sc_desc_len": 228,
+"obst_native": 0.8367569532812216,
+"obst_big": 0.11416106162515906,
+"obst_variety": 0.8392928605984884,
+"obst_range": 3.4435758797502576,
+"coast_straight": 0.1696969696969697,
+"road_straight": 0.0,
+"river_straight": 0.275
 },
 "Tovar's Fortress.h3m": {
 "size": 72,
@@ -10503,7 +12659,14 @@
 "sc_loss": -1,
 "sc_events": 5,
 "sc_rumors": 0,
-"sc_desc_len": 228
+"sc_desc_len": 228,
+"obst_native": 0.8367569532812216,
+"obst_big": 0.11416106162515906,
+"obst_variety": 0.8392928605984884,
+"obst_range": 3.4435758797502576,
+"coast_straight": 0.1696969696969697,
+"road_straight": 0.0,
+"river_straight": 0.275
 },
 "Tradewinds.h3m": {
 "size": 72,
@@ -10537,7 +12700,14 @@
 "sc_loss": -1,
 "sc_events": 10,
 "sc_rumors": 2,
-"sc_desc_len": 125
+"sc_desc_len": 125,
+"obst_native": 0.5611379138246548,
+"obst_big": 0.18765596406587923,
+"obst_variety": 0.8797444123729957,
+"obst_range": 2.4727564493172123,
+"coast_straight": 0.15906432748538013,
+"road_straight": 0.1913109756097561,
+"river_straight": 0.31666666666666665
 },
 "Treasure Hunt.h3m": {
 "size": 72,
@@ -10571,7 +12741,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 174
+"sc_desc_len": 174,
+"obst_native": 0.7102392344497608,
+"obst_big": 0.11253588516746411,
+"obst_variety": 0.8466747338857917,
+"obst_range": 3.3066394410242617,
+"coast_straight": 0.060674157303370786,
+"road_straight": null,
+"river_straight": 0.0
 },
 "Twins.h3m": {
 "size": 36,
@@ -10605,7 +12782,14 @@
 "sc_loss": 2,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 186
+"sc_desc_len": 186,
+"obst_native": 0.778743961352657,
+"obst_big": 0.3106280193236715,
+"obst_variety": 0.7914578487031859,
+"obst_range": 2.4265112613645754,
+"coast_straight": null,
+"road_straight": null,
+"river_straight": 0.4375
 },
 "Two Sites.h3m": {
 "size": 72,
@@ -10639,7 +12823,14 @@
 "sc_loss": 2,
 "sc_events": 3,
 "sc_rumors": 1,
-"sc_desc_len": 192
+"sc_desc_len": 192,
+"obst_native": 0.7013601419278533,
+"obst_big": 0.3630987581312833,
+"obst_variety": 0.8856179223826283,
+"obst_range": 1.9444826721501687,
+"coast_straight": 0.25903614457831325,
+"road_straight": 0.336996336996337,
+"river_straight": null
 },
 "Undead Apocalypse.h3m": {
 "size": 144,
@@ -10673,7 +12864,14 @@
 "sc_loss": -1,
 "sc_events": 14,
 "sc_rumors": 0,
-"sc_desc_len": 255
+"sc_desc_len": 255,
+"obst_native": 0.663258480649785,
+"obst_big": 0.24574773053033921,
+"obst_variety": 0.867418681798155,
+"obst_range": 4.108023509346088,
+"coast_straight": 0.22866894197952217,
+"road_straight": 0.6749688667496887,
+"river_straight": 0.3518052057094878
 },
 "Undead Unrest.h3m": {
 "size": 72,
@@ -10707,7 +12905,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 148
+"sc_desc_len": 148,
+"obst_native": 0.9095280498664292,
+"obst_big": 0.20035618878005343,
+"obst_variety": 0.7933699588984914,
+"obst_range": 3.3884564527002667,
+"coast_straight": 0.038461538461538464,
+"road_straight": 0.2624113475177305,
+"river_straight": 0.1165644171779141
 },
 "Underground River.h3m": {
 "size": 108,
@@ -10741,7 +12946,14 @@
 "sc_loss": -1,
 "sc_events": 5,
 "sc_rumors": 0,
-"sc_desc_len": 238
+"sc_desc_len": 238,
+"obst_native": 0.7664224738148574,
+"obst_big": 0.2028213355936308,
+"obst_variety": 0.6236179148540298,
+"obst_range": 3.7834747875822465,
+"coast_straight": null,
+"road_straight": 0.08629441624365482,
+"river_straight": 0.2824858757062147
 },
 "Underworld Malice.h3m": {
 "size": 144,
@@ -10775,7 +12987,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 287
+"sc_desc_len": 287,
+"obst_native": 0.9119802453401307,
+"obst_big": 0.3649036163772503,
+"obst_variety": 0.6403744401109727,
+"obst_range": 1.9242792860618816,
+"coast_straight": 0.13430758524704245,
+"road_straight": 0.3674418604651163,
+"river_straight": 0.1102514506769826
 },
 "Unexpected Inheritance.h3m": {
 "size": 72,
@@ -10809,7 +13028,14 @@
 "sc_loss": -1,
 "sc_events": 27,
 "sc_rumors": 3,
-"sc_desc_len": 167
+"sc_desc_len": 167,
+"obst_native": 0.8488477180298237,
+"obst_big": 0.12155445097153186,
+"obst_variety": 0.866992422724883,
+"obst_range": 3.315130317183602,
+"coast_straight": null,
+"road_straight": 0.1461038961038961,
+"river_straight": 0.06862745098039216
 },
 "Unholy Quest.h3m": {
 "size": 144,
@@ -10843,7 +13069,14 @@
 "sc_loss": 1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 275
+"sc_desc_len": 275,
+"obst_native": 0.8521500770943978,
+"obst_big": 0.18160013705670722,
+"obst_variety": 0.9472161900078598,
+"obst_range": 2.292256071356476,
+"coast_straight": 0.0,
+"road_straight": 0.1803921568627451,
+"river_straight": 0.4117647058823529
 },
 "Valleys of War.h3m": {
 "size": 72,
@@ -10877,7 +13110,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 280
+"sc_desc_len": 280,
+"obst_native": 0.91134163208852,
+"obst_big": 0.15311203319502076,
+"obst_variety": 0.8682797134334963,
+"obst_range": 2.6414741105040997,
+"coast_straight": 0.07358490566037736,
+"road_straight": 0.14258188824662812,
+"river_straight": 0.15416666666666667
 },
 "Vial of Life.h3m": {
 "size": 108,
@@ -10911,7 +13151,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 3,
-"sc_desc_len": 159
+"sc_desc_len": 159,
+"obst_native": 0.8575883575883576,
+"obst_big": 0.20504158004158005,
+"obst_variety": 0.8540856458053109,
+"obst_range": 1.9242792860618816,
+"coast_straight": 0.02973568281938326,
+"road_straight": 0.31088082901554404,
+"river_straight": 0.0759493670886076
 },
 "Virtar Expansion.h3m": {
 "size": 144,
@@ -10945,7 +13192,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 275
+"sc_desc_len": 275,
+"obst_native": 0.7777257472879107,
+"obst_big": 0.15421837196597207,
+"obst_variety": 0.906651584439093,
+"obst_range": 1.8195439355418688,
+"coast_straight": 0.11463187325256291,
+"road_straight": 0.03636363636363636,
+"river_straight": 0.0
 },
 "War of the Mighty (Allies).h3m": {
 "size": 144,
@@ -10979,7 +13233,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 278
+"sc_desc_len": 278,
+"obst_native": 0.9012918600275931,
+"obst_big": 0.09939796814248088,
+"obst_variety": 0.9094520184056911,
+"obst_range": 3.5789828427027905,
+"coast_straight": 0.0,
+"road_straight": 0.08937960042060988,
+"river_straight": 0.17051792828685258
 },
 "War of the Mighty.h3m": {
 "size": 144,
@@ -11013,7 +13274,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 284
+"sc_desc_len": 284,
+"obst_native": 0.9012918600275931,
+"obst_big": 0.09939796814248088,
+"obst_variety": 0.9094520184056911,
+"obst_range": 3.5789828427027905,
+"coast_straight": 0.0,
+"road_straight": 0.08937960042060988,
+"river_straight": 0.17051792828685258
 },
 "War of Titans.h3m": {
 "size": 144,
@@ -11047,7 +13315,14 @@
 "sc_loss": -1,
 "sc_events": 9,
 "sc_rumors": 0,
-"sc_desc_len": 264
+"sc_desc_len": 264,
+"obst_native": 0.765658111608194,
+"obst_big": 0.26689427831410406,
+"obst_variety": 0.8861127234765006,
+"obst_range": 1.7781512503836436,
+"coast_straight": 0.11727748691099477,
+"road_straight": 0.14591439688715954,
+"river_straight": 0.07704918032786885
 },
 "Warlords.h3m": {
 "size": 108,
@@ -11081,7 +13356,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 222
+"sc_desc_len": 222,
+"obst_native": 0.9972127968977218,
+"obst_big": 0.3128938439166263,
+"obst_variety": 0.6964652783599661,
+"obst_range": 2.3541084391474008,
+"coast_straight": 0.18136439267886856,
+"road_straight": 0.38858988159311086,
+"river_straight": 0.32926829268292684
 },
 "WarlordsA.h3m": {
 "size": 108,
@@ -11115,7 +13397,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 231
+"sc_desc_len": 231,
+"obst_native": 0.9972127968977218,
+"obst_big": 0.3128938439166263,
+"obst_variety": 0.6964652783599661,
+"obst_range": 2.3541084391474008,
+"coast_straight": 0.18136439267886856,
+"road_straight": 0.38858988159311086,
+"river_straight": 0.32926829268292684
 },
 "Warmongers.h3m": {
 "size": 144,
@@ -11149,7 +13438,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 1,
-"sc_desc_len": 201
+"sc_desc_len": 201,
+"obst_native": 0.8754374687522319,
+"obst_big": 0.24255410327833726,
+"obst_variety": 0.7650267476444762,
+"obst_range": 2.1931245983544616,
+"coast_straight": 0.06337271750805586,
+"road_straight": 0.28225806451612906,
+"river_straight": 0.11538461538461539
 },
 "Wayfarer(E).h3m": {
 "size": 144,
@@ -11183,7 +13479,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 124
+"sc_desc_len": 124,
+"obst_native": 0.5670222672395484,
+"obst_big": 0.2698697946447534,
+"obst_variety": 0.5350584842106476,
+"obst_range": 4.184379080658596,
+"coast_straight": 0.17643312101910827,
+"road_straight": 0.6156716417910447,
+"river_straight": 0.38055555555555554
 },
 "When Dragons Clash.h3m": {
 "size": 72,
@@ -11217,7 +13520,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 136
+"sc_desc_len": 136,
+"obst_native": 0.9613201597645575,
+"obst_big": 0.18414967416438932,
+"obst_variety": 0.7122630556000474,
+"obst_range": 2.143014800254095,
+"coast_straight": 0.07291666666666667,
+"road_straight": 0.21399730820995963,
+"river_straight": 0.3458646616541353
 },
 "When Hell Freezes Over.h3m": {
 "size": 144,
@@ -11251,7 +13561,14 @@
 "sc_loss": -1,
 "sc_events": 53,
 "sc_rumors": 1,
-"sc_desc_len": 281
+"sc_desc_len": 281,
+"obst_native": 0.8894033837934106,
+"obst_big": 0.3416740872662511,
+"obst_variety": 0.8069021200409068,
+"obst_range": 2.113943352306837,
+"coast_straight": 0.2526690391459075,
+"road_straight": 0.43283582089552236,
+"river_straight": 0.42777777777777776
 },
 "Wings of War.h3m": {
 "size": 72,
@@ -11285,7 +13602,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 3,
-"sc_desc_len": 132
+"sc_desc_len": 132,
+"obst_native": 0.5788288288288288,
+"obst_big": 0.14752252252252251,
+"obst_variety": 0.7495169864457137,
+"obst_range": 1.6020599913279623,
+"coast_straight": 0.10838150289017341,
+"road_straight": 0.0,
+"river_straight": 0.21428571428571427
 },
 "World War.h3m": {
 "size": 144,
@@ -11319,7 +13643,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 2,
-"sc_desc_len": 183
+"sc_desc_len": 183,
+"obst_native": 0.9309181897302001,
+"obst_big": 0.3373585726718886,
+"obst_variety": 0.8628951731050968,
+"obst_range": 1.6720978579357175,
+"coast_straight": 0.144116122343183,
+"road_straight": 0.3114754098360656,
+"river_straight": 0.2073170731707317
 },
 "Xathras Prize.h3m": {
 "size": 108,
@@ -11353,7 +13684,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 186
+"sc_desc_len": 186,
+"obst_native": 0.8610763454317898,
+"obst_big": 0.12585175914337365,
+"obst_variety": 0.865169208237958,
+"obst_range": 1.7993405494535817,
+"coast_straight": 0.06274131274131274,
+"road_straight": 0.2673469387755102,
+"river_straight": 0.17560975609756097
 },
 "famousMaps/[HotA] Gelu and Hota 2.0.h3m": {
 "size": 216,
@@ -11387,7 +13725,14 @@
 "sc_loss": -1,
 "sc_events": 32,
 "sc_rumors": 1,
-"sc_desc_len": 62
+"sc_desc_len": 62,
+"obst_native": 0.6343423213654602,
+"obst_big": 0.4474231304962475,
+"obst_variety": 0.7858988647333259,
+"obst_range": 4.1038379160256095,
+"coast_straight": 0.05722460658082976,
+"road_straight": 0.6157818632513944,
+"river_straight": 0.30700146627565983
 },
 "famousMaps/[HotA] Gelu and Hota.h3m": {
 "size": 180,
@@ -11421,7 +13766,14 @@
 "sc_loss": 1,
 "sc_events": 16,
 "sc_rumors": 0,
-"sc_desc_len": 59
+"sc_desc_len": 59,
+"obst_native": 0.690924061055165,
+"obst_big": 0.38260814491101397,
+"obst_variety": 0.7539226034010442,
+"obst_range": 3.9430986230054854,
+"coast_straight": 0.15059015059015057,
+"road_straight": 0.4863451481696688,
+"river_straight": 0.5881401617250673
 },
 "famousMaps/[HotA] Finding Leena II.h3m": {
 "size": 144,
@@ -11455,7 +13807,14 @@
 "sc_loss": -1,
 "sc_events": 2,
 "sc_rumors": 0,
-"sc_desc_len": 241
+"sc_desc_len": 241,
+"obst_native": 0.450133948990482,
+"obst_big": 0.3312351621545096,
+"obst_variety": 0.8274007403310015,
+"obst_range": 4.104726044109975,
+"coast_straight": 0.10692271218587007,
+"road_straight": 0.14505494505494507,
+"river_straight": 0.20413122721749696
 },
 "famousMaps/[HotA] Purgatory.h3m": {
 "size": 252,
@@ -11489,7 +13848,14 @@
 "sc_loss": -1,
 "sc_events": 13,
 "sc_rumors": 23,
-"sc_desc_len": 193
+"sc_desc_len": 193,
+"obst_native": 0.919616106009305,
+"obst_big": 0.040873992156480646,
+"obst_variety": 0.8561429512087539,
+"obst_range": 2.3443922736851106,
+"coast_straight": 0.1261963053638994,
+"road_straight": 0.21202046035805627,
+"river_straight": 0.1812206572769953
 },
 "famousMaps/[HotA] A Gambling place.h3m": {
 "size": 144,
@@ -11523,7 +13889,14 @@
 "sc_loss": -1,
 "sc_events": 9,
 "sc_rumors": 12,
-"sc_desc_len": 135
+"sc_desc_len": 135,
+"obst_native": 0.6178039051018266,
+"obst_big": 0.1725383161872769,
+"obst_variety": 0.9037252171763402,
+"obst_range": 2.0863598306747484,
+"coast_straight": 0.1755223880597015,
+"road_straight": 0.11487758945386065,
+"river_straight": 0.15188172043010753
 },
 "famousMaps/[HotA] Valiant Beast Hunting (Allied).h3m": {
 "size": 180,
@@ -11557,7 +13930,14 @@
 "sc_loss": -1,
 "sc_events": 55,
 "sc_rumors": 9,
-"sc_desc_len": 285
+"sc_desc_len": 285,
+"obst_native": 0.7715512424095667,
+"obst_big": 0.08634467086391238,
+"obst_variety": 0.5652626406009795,
+"obst_range": 4.093561757565289,
+"coast_straight": 0.15675198587819947,
+"road_straight": 0.09501274117218785,
+"river_straight": 0.07792207792207792
 },
 "famousMaps/[HotA] The Mysterious Island (Allied).h3m": {
 "size": 252,
@@ -11591,7 +13971,14 @@
 "sc_loss": -1,
 "sc_events": 189,
 "sc_rumors": 26,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.7601405454501996,
+"obst_big": 0.18089251141334226,
+"obst_variety": 0.871567934010377,
+"obst_range": 2.9934362304976116,
+"coast_straight": 0.029375951293759514,
+"road_straight": 0.10423825887743414,
+"river_straight": 0.15875081327260898
 },
 "famousMaps/[HotA] Fawn's Labyrinth.h3m": {
 "size": 252,
@@ -11625,7 +14012,14 @@
 "sc_loss": -1,
 "sc_events": 3,
 "sc_rumors": 0,
-"sc_desc_len": 51
+"sc_desc_len": 51,
+"obst_native": 0.9515720217871974,
+"obst_big": 0.34862212155530387,
+"obst_variety": 0.8797751406755535,
+"obst_range": 4.273186531523475,
+"coast_straight": 0.11908177905308465,
+"road_straight": 0.11962616822429907,
+"river_straight": 0.09803921568627451
 },
 "famousMaps/[HotA] Might and Magic.h3m": {
 "size": 252,
@@ -11659,7 +14053,14 @@
 "sc_loss": 2,
 "sc_events": 131,
 "sc_rumors": 0,
-"sc_desc_len": 297
+"sc_desc_len": 297,
+"obst_native": 0.8089542312420646,
+"obst_big": 0.08578367157741994,
+"obst_variety": 0.7699638512010994,
+"obst_range": 3.0073209529227447,
+"coast_straight": 0.06985810073288633,
+"road_straight": 0.18379505510872804,
+"river_straight": 0.20773809523809525
 },
 "famousMaps/[HotA] The Mysterious Island.h3m": {
 "size": 252,
@@ -11693,7 +14094,14 @@
 "sc_loss": -1,
 "sc_events": 188,
 "sc_rumors": 26,
-"sc_desc_len": 295
+"sc_desc_len": 295,
+"obst_native": 0.7601405454501996,
+"obst_big": 0.18089251141334226,
+"obst_variety": 0.871567934010377,
+"obst_range": 2.9934362304976116,
+"coast_straight": 0.029375951293759514,
+"road_straight": 0.10423825887743414,
+"river_straight": 0.15875081327260898
 },
 "famousMaps/[HotA] Portishead.h3m": {
 "size": 252,
@@ -11727,7 +14135,14 @@
 "sc_loss": -1,
 "sc_events": 1,
 "sc_rumors": 0,
-"sc_desc_len": 230
+"sc_desc_len": 230,
+"obst_native": 0.677603434349478,
+"obst_big": 0.3358288210129536,
+"obst_variety": 0.8245717482858996,
+"obst_range": 4.628317393303045,
+"coast_straight": 0.10401230253040682,
+"road_straight": 0.08347529812606473,
+"river_straight": 0.2113323124042879
 },
 "famousMaps/[HotA] Supremacy of the Lich King.h3m": {
 "size": 252,
@@ -11761,7 +14176,14 @@
 "sc_loss": -1,
 "sc_events": 18,
 "sc_rumors": 0,
-"sc_desc_len": 192
+"sc_desc_len": 192,
+"obst_native": 0.8987381976727399,
+"obst_big": 0.17207576588802587,
+"obst_variety": 0.7899746904086826,
+"obst_range": 2.7126497016272113,
+"coast_straight": 0.16612317152706607,
+"road_straight": 0.44370860927152317,
+"river_straight": null
 },
 "famousMaps/[HotA] Element Land.h3m": {
 "size": 252,
@@ -11795,7 +14217,14 @@
 "sc_loss": -1,
 "sc_events": 21,
 "sc_rumors": 0,
-"sc_desc_len": 232
+"sc_desc_len": 232,
+"obst_native": 0.8617063335178303,
+"obst_big": 0.19520439629951766,
+"obst_variety": 0.9397895264548672,
+"obst_range": 2.220108088040055,
+"coast_straight": 0.0884219286383023,
+"road_straight": 0.12792642140468227,
+"river_straight": 0.13953488372093023
 },
 "famousMaps/[HotA] Finding Leena.h3m": {
 "size": 144,
@@ -11829,7 +14258,14 @@
 "sc_loss": -1,
 "sc_events": 0,
 "sc_rumors": 0,
-"sc_desc_len": 201
+"sc_desc_len": 201,
+"obst_native": 0.5611557120164856,
+"obst_big": 0.3089554801871807,
+"obst_variety": 0.7910391454248419,
+"obst_range": 3.9132308711135604,
+"coast_straight": 0.16277128547579298,
+"road_straight": 0.1910958904109589,
+"river_straight": 0.19654714475431606
 },
 "famousMaps/[HotA] Valiant Beast Hunting.h3m": {
 "size": 180,
@@ -11863,6 +14299,13 @@
 "sc_loss": -1,
 "sc_events": 55,
 "sc_rumors": 9,
-"sc_desc_len": 285
+"sc_desc_len": 285,
+"obst_native": 0.7715512424095667,
+"obst_big": 0.08634467086391238,
+"obst_variety": 0.5652626406009795,
+"obst_range": 4.093561757565289,
+"coast_straight": 0.15675198587819947,
+"road_straight": 0.09501274117218785,
+"river_straight": 0.07792207792207792
 }
 }

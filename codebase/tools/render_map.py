@@ -4,7 +4,7 @@
         [--h3data "<HoMM 3 Complete>/Data"] [--hota "<My Games>/vcmi/Mods/hota"]
 
 32 px per tile, as in the game (an XL map is 4608 x 4608 px). `--half` also writes a
-half-size copy. Needs Pillow (`pip install pillow`).
+half-size copy. Needs Pillow and numpy (`pip install pillow numpy`).
 
 Sprite sources, all read-only:
   * HoMM3 Complete `H3sprite.lod` and `H3ab_spr.lod` (.def sprites);
@@ -167,7 +167,7 @@ class Sprites:
                         raw = self.zips[hit[0]].read(folder + "/" + f) if folder + "/" + f in self.zips[hit[0]].namelist() else None
                     if raw is None:
                         continue
-                    groups.setdefault(im.get("group", 0), []).append(Image.open(io.BytesIO(raw)).convert("RGBA"))
+                    groups.setdefault(im.get("group", 0), []).append(_png_rgba(raw))
                 if groups:
                     return groups
             except Exception:  # noqa: BLE001
@@ -186,6 +186,16 @@ class Sprites:
     def png(self, filename):
         raw = self.raw(filename)
         return Image.open(io.BytesIO(raw)).convert("RGBA") if raw else None
+
+
+def _png_rgba(raw):
+    """PNG frame as RGBA; HoMM3-style key colours (pure cyan, magenta) become transparent."""
+    import numpy as np
+    a = np.array(Image.open(io.BytesIO(raw)).convert("RGBA"))
+    rgb = a[..., :3]
+    key = ((rgb == (0, 255, 255)).all(-1)) | ((rgb == (255, 0, 255)).all(-1))
+    a[key] = 0
+    return Image.fromarray(a, "RGBA")
 
 
 def _flip(img, flags, bx, by):

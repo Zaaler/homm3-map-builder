@@ -197,9 +197,11 @@ def value_noise(size, rng, cell=9, amp=4.0):
     for y in range(size):
         gy, fy = divmod(y / cell, 1)
         gy = int(gy)
+        fy = fy * fy * (3 - 2 * fy)          # smoothstep: no straight ridges along the grid lines
         for x in range(size):
             gx, fx = divmod(x / cell, 1)
             gx = int(gx)
+            fx = fx * fx * (3 - 2 * fx)
             a = g[gy][gx] * (1 - fx) + g[gy][gx + 1] * fx
             b = g[gy + 1][gx] * (1 - fx) + g[gy + 1][gx + 1] * fx
             out[y][x] = a * (1 - fy) + b * fy
@@ -858,30 +860,59 @@ def prune_road_ends(w):
     return removed
 
 
+ROAD_WANDER = 3.0          # extra land cost range of the road noise (map-refinement-visual)
+
+
+def road_noise(w, z):
+    """[y][x] smooth extra road cost in [0, ROAD_WANDER], fixed per world and level."""
+    cache = w.__dict__.setdefault("_road_noise", {})
+    if z not in cache:
+        rng = random.Random(f"road-{w.S}-{z}-{getattr(w, 'seed', 0)}")
+        n = value_noise(w.S, rng, cell=4, amp=1.0)
+        lo = min(min(r) for r in n)
+        hi = max(max(r) for r in n)
+        cache[z] = [[ROAD_WANDER * (v - lo) / ((hi - lo) or 1) for v in r] for r in n]
+    return cache[z]
+
+
+RUN_FREE = 5               # straight road tiles that cost nothing extra (XL+: size // 24); tile k
+RUN_PENALTY = 1.5          # beyond costs k x RUN_PENALTY x min(1, 72 / size): XL roads run straighter
+DIRS = ((0, 1), (1, 0), (0, -1), (-1, 0))
+
+
 def road_route(w, z, src, goal, through=(), to_road=False):
     """4-connected least-cost road path src -> goal (or, with to_road, to the nearest road tile).
 
     Walkable: free land tiles off walls, reserved corridor tiles, and `through` (a passage's
     guard and mouth). Existing road is cheap so routes merge; rivers are avoided.
+    map-refinement-visual: smooth cost noise makes roads wander, and the search state carries
+    the current straight run so long straight runs cost extra; diagonal routes then become
+    staircases, as on hand-made maps (design_gap road_straight).
     """
     import heapq
     through = set(through)
-    dist = {src: 0}
-    prev = {src: None}
-    pq = [(0, src)]
+    noise = road_noise(w, z)
+    river = getattr(w, "river", None)
     S = w.S
+    run_free = max(RUN_FREE, S // 24)          # hand-made XL roads have longer straight stretches
+    step = RUN_PENALTY * min(1.0, 72 / S)
+    start = (src, -1, 0)
+    dist = {start: 0}
+    prev = {start: None}
+    pq = [(0, start)]
     while pq:
-        d, p = heapq.heappop(pq)
-        if d > dist[p]:
+        d, st = heapq.heappop(pq)
+        if d > dist[st]:
             continue
+        p, pd, run = st
         if p == goal or (to_road and p != src and w.road[z][p[1]][p[0]]):
             path = []
-            while p is not None:
-                path.append(p)
-                p = prev[p]
+            while st is not None:
+                path.append(st[0])
+                st = prev[st]
             return path[::-1]
         x, y = p
-        for dx, dy in ((0, 1), (1, 0), (0, -1), (-1, 0)):
+        for k, (dx, dy) in enumerate(DIRS):
             n = (x + dx, y + dy)
             nx, ny = n
             if not (0 <= nx < S and 0 <= ny < S):
@@ -891,13 +922,19 @@ def road_route(w, z, src, goal, through=(), to_road=False):
                     continue
                 if w.border[z][ny][nx] and not w.reserved[z][ny][nx]:
                     continue
-            river = getattr(w, "river", None)
-            c = 1 if w.road[z][ny][nx] else (3 if not (river and river[z][ny][nx]) else 6)
+            on_road = w.road[z][ny][nx]
+            c = 1 if on_road else (3 if not (river and river[z][ny][nx]) else 6)
+            nrun = min(run + 1, run_free + 8) if k == pd else 1
+            if not on_road:
+                c += noise[ny][nx]
+                if nrun > run_free:
+                    c += step * (nrun - run_free)
+            ns = (n, k, nrun)
             nd = d + c
-            if nd < dist.get(n, 1 << 30):
-                dist[n] = nd
-                prev[n] = p
-                heapq.heappush(pq, (nd, n))
+            if nd < dist.get(ns, 1 << 30):
+                dist[ns] = nd
+                prev[ns] = st
+                heapq.heappush(pq, (nd, ns))
     return None
 
 
@@ -1059,8 +1096,25 @@ def connect_everything(w: World):
 _obst_cache = {}
 
 
+NATIVE_FLOOR = 0.05        # never place a sprite on a terrain with < 5% of its reference placements
+
+
+def _native_table():
+    if "native" not in _obst_cache:
+        p = Path(__file__).parent / "data" / "obstacle_terrain.json"
+        _obst_cache["native"] = json.loads(p.read_text()) if p.exists() else {}
+    return _obst_cache["native"]
+
+
 def obstacles_for(terrain):
+    """[(template, weight, n blocked)] of obstacles usable on a terrain (map-refinement-visual).
+
+    The weight is how often the hand-made maps put that sprite on this terrain, not its total
+    use, so sprites appear on a terrain as often as in the references. A sprite with less than
+    NATIVE_FLOOR of its placements on this terrain is never used there.
+    """
     if terrain not in _obst_cache:
+        nat = _native_table()
         lst = []
         for (tid, sub), e in L.load().items():
             for r in e["templates"]:
@@ -1069,12 +1123,20 @@ def obstacles_for(terrain):
                     continue
                 if not (t["terrain_allowed"] >> terrain & 1):
                     continue
-                if not r["terrains"].get(str(terrain)) and not r["terrains"].get(terrain):
-                    continue
                 bl, _ = tmpl_tiles(t, 0, 0)
                 if not bl or tid in (26, 0):
                     continue
-                lst.append((t, r["uses"], len(bl)))
+                row = nat.get(t["def"].lower())
+                if row:
+                    n_here = row.get(str(terrain), 0)
+                    if n_here / sum(row.values()) < NATIVE_FLOOR:
+                        continue
+                    weight = n_here           # P(sprite, terrain) as in the references
+                else:
+                    weight = r["terrains"].get(str(terrain), 0)
+                if weight <= 0:
+                    continue
+                lst.append((t, weight, len(bl)))
         _obst_cache[terrain] = lst
     return _obst_cache[terrain]
 
@@ -1105,10 +1167,23 @@ def pick_family(fams, rng):
     return rng.choices(ks, [sum(o[1] for o in fams[k]) for k in ks])[0]
 
 
+SIZE_BIAS = 1.0            # sprite weight x (blocked tiles ** bias): favours mountains over pebbles
+
+
 def try_family(w, z, x, y, fam, rng, big_first=True):
-    """Place one obstacle of the family so that a blocked tile covers (x, y)."""
-    opts = sorted(fam, key=lambda o: -o[2]) if big_first else list(fam)
-    opts = rng.sample(opts[:8], min(len(opts), 8)) + sorted(fam, key=lambda o: o[2])[:3]
+    """Place one obstacle of the family so that a blocked tile covers (x, y).
+
+    Candidates are drawn by reference weight x size bias (map-refinement-visual), then the
+    three smallest sprites as a fallback for tight spots.
+    """
+    bias = SIZE_BIAS if big_first else SIZE_BIAS / 3
+    pool = list(fam)
+    opts = []
+    for _ in range(min(8, len(pool))):
+        o = rng.choices(pool, [max(p[1], 1) * p[2] ** bias for p in pool])[0]
+        pool.remove(o)
+        opts.append(o)
+    opts += sorted(fam, key=lambda o: o[2])[:3]
     for t, _, _ in opts:
         bl, _ = tmpl_tiles(t, 0, 0)
         for (bx, by) in rng.sample(bl, len(bl)):
@@ -1118,8 +1193,72 @@ def try_family(w, z, x, y, fam, rng, big_first=True):
     return False
 
 
+BIG_TILES = 8              # a "big" sprite blocks >= 8 tiles (design_gap obst_big)
+BIG_SHARE = 0.20           # aim: share of obstacle tiles in big sprites (references p50 0.18)
+
+
+def _place_big(w, z, x, y, cands, rng):
+    """Place one big sprite covering (x, y); returns its blocked tile count or 0."""
+    pool = list(cands)
+    for _ in range(min(6, len(pool))):
+        o = rng.choices(pool, [max(p[1], 1) for p in pool])[0]
+        pool.remove(o)
+        t = o[0]
+        bl, _ = tmpl_tiles(t, 0, 0)
+        for (bx, by) in rng.sample(bl, len(bl)):
+            if obstacle_fits(w, t, x - bx, y - by, z):
+                put_obstacle(w, t, x - bx, y - by, z)
+                return len(bl)
+    return 0
+
+
+def place_ranges(w: World, z, rng, land, target_share):
+    """Mountain ranges and forests: chains of big native sprites (map-refinement-visual S3).
+
+    Placed before walls and clumps, on any free unreserved land (walls included), until
+    BIG_SHARE of the expected obstacle tiles are in big sprites. A chain keeps one object
+    family most of the time and walks in a slowly turning direction.
+    """
+    goal = BIG_SHARE * target_share * land
+    big = {}
+    seeds = [(x, y) for y in range(w.S) for x in range(w.S)
+             if w.occ[z][y][x] == -1 and not w.reserved[z][y][x] and w.terrain[z][y][x] not in (WATER, ROCK)]
+    rng.shuffle(seeds)
+    done = 0
+    for (sx, sy) in seeds:
+        if done >= goal:
+            break
+        if w.occ[z][sy][sx] != -1:
+            continue
+        ter = w.terrain[z][sy][sx]
+        if ter not in big:
+            big[ter] = [o for o in obstacles_for(ter) if o[2] >= BIG_TILES]
+        cands = big[ter]
+        if not cands:
+            continue
+        ang = rng.uniform(0, 2 * math.pi)
+        x, y = sx, sy
+        fam = None
+        for _ in range(rng.randint(2, 5)):
+            pool = [o for o in cands if fam is None or o[0]["id"] == fam] if rng.random() < 0.7 else cands
+            n = _place_big(w, z, x, y, pool or cands, rng)
+            if not n:
+                break
+            done += n
+            if fam is None:
+                fam = w.objects[-1][0]
+            ang += rng.uniform(-0.6, 0.6)
+            step = rng.uniform(2.5, 4.0)
+            x, y = int(round(x + step * math.cos(ang))), int(round(y + step * math.sin(ang)))
+            if not w.inside(x, y) or w.terrain[z][y][x] != ter:
+                break
+    return done
+
+
 def place_obstacles(w: World, rng, target_share):
     for z in range(w.levels):
+        land = sum(1 for y in range(w.S) for x in range(w.S) if w.terrain[z][y][x] not in (WATER, ROCK))
+        place_ranges(w, z, rng, land, target_share)
         # walls: every unreserved border tile must end up blocked
         border_tiles = [(x, y) for y in range(w.S) for x in range(w.S)
                         if w.border[z][y][x] and not w.reserved[z][y][x] and w.occ[z][y][x] == -1]
@@ -1186,6 +1325,15 @@ def obstacle_fits(w, t, ax, ay, z):
         if not w.inside(x, y) or w.occ[z][y][x] != -1 or w.reserved[z][y][x]:
             return False
         if w.terrain[z][y][x] in (WATER, ROCK):
+            return False
+    # the terrain under most of the sprite must be one it is native to (map-refinement-visual)
+    row = _native_table().get(t["def"].lower())
+    if row and bl:
+        cnt = {}
+        for (x, y) in bl:
+            cnt[w.terrain[z][y][x]] = cnt.get(w.terrain[z][y][x], 0) + 1
+        ter = max(cnt, key=cnt.get)
+        if row.get(str(ter), 0) / sum(row.values()) < NATIVE_FLOOR:
             return False
     return True
 
@@ -1369,6 +1517,7 @@ def generate_once(st: Settings, seed):
     _uid[0] = 1000
     tm, layout = zone_graph(st, rng)
     w = World(st)
+    w.seed = seed
     w.start_zones = {zn.id for zn in tm.zones if zn.kind == "human"}
     w.obstacle_tiles = {}
     shape_zones(w, layout, rng)

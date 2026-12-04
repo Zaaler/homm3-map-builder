@@ -85,6 +85,70 @@ def _keep_connected(w, z, hubs, fill):
 
 
 # ------------------------------------------------------------------------------ surface water
+COAST_ROUGH = (0.18, 0.14)   # per pass, per shore tile: P(erode a 2x2 block), P(add a 2x2 block)
+
+
+def open_water(w, z):
+    """Morphological opening of the sea (3x3): water strips narrower than 3 tiles become land.
+
+    Thin slivers (often one tile along the map edge) make long straight coasts that no
+    hand-made map has (map-refinement-visual S4). Tiles outside the map count as water.
+    """
+    S = w.S
+    wet = [[w.terrain[z][y][x] == WATER for x in range(S)] for y in range(S)]
+
+    def is_wet(x, y):
+        return not (0 <= x < S and 0 <= y < S) or wet[y][x]
+    core = [[wet[y][x] and all(is_wet(x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+             for x in range(S)] for y in range(S)]
+    for y in range(S):
+        for x in range(S):
+            if wet[y][x] and not any(0 <= x + dx < S and 0 <= y + dy < S and core[y + dy][x + dx]
+                                     for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                w.terrain[z][y][x] = w.zone_terrain[w.zone[z][y][x]]
+
+
+def roughen_coast(w, z, rng, hubs, radius, passes=5):
+    """Zigzag along the shore (map-refinement-visual S4): hand-drawn coasts rarely run straight
+    for 6 tiles. Works in 2x2 blocks, because smooth_terrain erases 1-tile bumps (the tile set
+    cannot draw them). Zone cores, corridors and reserved tiles are never flooded."""
+    S = w.S
+
+    def floodable(x, y):
+        if w.terrain[z][y][x] == WATER:
+            return True
+        if w.reserved[z][y][x] or _protected(w, z, x, y, 2):
+            return False
+        zone = w.zone[z][y][x]
+        hx, hy = hubs.get(zone, (x, y))
+        return math.hypot(x - hx, y - hy) / radius.get(zone, 8) >= 1.0
+
+    for _ in range(passes):
+        flips = {}
+        for y in range(1, S - 1):
+            for x in range(1, S - 1):
+                wet = w.terrain[z][y][x] == WATER
+                nb = sum(1 for dx, dy in NB4 if (w.terrain[z][y + dy][x + dx] == WATER) != wet)
+                if not nb or rng.random() >= COAST_ROUGH[1 if wet else 0] * nb / 2:
+                    continue
+                ox, oy = x - rng.randint(0, 1), y - rng.randint(0, 1)
+                block = [(ox + a, oy + b) for a in (0, 1) for b in (0, 1)]
+                if not all(0 < bx < S - 1 and 0 < by < S - 1 for bx, by in block):
+                    continue
+                if wet:                                    # accretion: the block becomes land
+                    for bx, by in block:
+                        if w.terrain[z][by][bx] == WATER:
+                            flips[(bx, by)] = w.zone_terrain[w.zone[z][by][bx]]
+                elif all(floodable(bx, by) for bx, by in block):   # erosion: the block becomes sea
+                    for bx, by in block:
+                        flips[(bx, by)] = WATER
+        for (x, y), t in flips.items():
+            w.terrain[z][y][x] = t
+
+
+COAST_WARP = 0.07          # edge-distance warp, as a share of the map size
+
+
 def add_sea(w, rng, share):
     """Turn `share` of the surface into water, preferring map edges and zone borders."""
     if share < 0.02:
@@ -95,6 +159,10 @@ def add_sea(w, rng, share):
     radius = {zone: _core_radius(w, zone) for zone in hubs}
     low = _noise(S, rng, cell=max(10, S // 5), amp=1.0)
     mid = _noise(S, rng, cell=7, amp=0.35)
+    # map-refinement-visual: the distance to the map edge is warped by noise and fine noise roughens
+    # the coast, so coastlines do not run straight and parallel to the map border
+    warp = _noise(S, rng, cell=max(6, S // 9), amp=1.0)
+    fine = _noise(S, rng, cell=3, amp=0.25)
     border_d = _dist_field(S, [(x, y) for y in range(S) for x in range(S) if w.border[z][y][x]],
                            lambda x, y: True)
     cand = []
@@ -107,8 +175,8 @@ def add_sea(w, rng, share):
             core = math.hypot(x - hx, y - hy) / radius.get(zone, 8)
             if core < 1.0:
                 continue                     # the zone's heart stays land
-            edge = min(x, y, S - 1 - x, S - 1 - y) / S          # 0 at the map edge
-            score = (low[y][x] + mid[y][x] + 2.2 * edge + 0.10 * (border_d[y][x] or 0)
+            edge = min(x, y, S - 1 - x, S - 1 - y) / S + COAST_WARP * warp[y][x]   # ~0 at the map edge
+            score = (low[y][x] + mid[y][x] + fine[y][x] + 2.2 * edge + 0.10 * (border_d[y][x] or 0)
                      - 0.35 * min(core, 3.0))
             cand.append((score, x, y))
     cand.sort()
@@ -117,6 +185,8 @@ def add_sea(w, rng, share):
     for _, x, y in cand[:want]:
         w.terrain[z][y][x] = WATER
         made += 1
+    open_water(w, z)
+    roughen_coast(w, z, rng, hubs, radius)
     from .generate import smooth_terrain
     smooth_terrain(w, z)
     for y in range(S):
@@ -251,6 +321,52 @@ def river_type(ter):
     return {SNOW: RIVER_ICY, SWAMP: RIVER_MUDDY, LAVA: RIVER_LAVA}.get(ter, RIVER_CLEAR)
 
 
+RIVER_WANDER, RIVER_RUN_FREE, RIVER_RUN_PENALTY, RIVER_BORDER_COST = 3.0, 3, 2.0, 2.0
+
+
+def meander_path(w, z, src, goal, ok, noise):
+    """Least-cost 4-connected path from src to a tile where goal(x, y) (map-refinement-visual S4).
+
+    Cost per tile: 1 + smooth noise + a penalty past RIVER_RUN_FREE straight tiles + a cost for
+    tiles next to a zone border, so rivers meander through the zone instead of hugging its wall.
+    """
+    import heapq
+    lo = min(min(r) for r in noise)
+    hi = max(max(r) for r in noise) - lo or 1
+    start = (src, -1, 0)
+    dist = {start: 0}
+    prev = {start: None}
+    pq = [(0, start)]
+    while pq:
+        d, st = heapq.heappop(pq)
+        if d > dist[st]:
+            continue
+        p, pd, run = st
+        if goal(*p):
+            out = []
+            while st is not None:
+                out.append(st[0])
+                st = prev[st]
+            return out
+        x, y = p
+        for k, (dx, dy) in enumerate(NB4):
+            nx, ny = x + dx, y + dy
+            if not (w.inside(nx, ny) and ok(nx, ny)):
+                continue
+            nrun = min(run + 1, RIVER_RUN_FREE + 1) if k == pd else 1
+            c = 1 + RIVER_WANDER * (noise[ny][nx] - lo) / hi
+            if nrun > RIVER_RUN_FREE:
+                c += RIVER_RUN_PENALTY
+            if any(w.inside(nx + ex, ny + ey) and w.border[z][ny + ey][nx + ex] for ex, ey in NB4):
+                c += RIVER_BORDER_COST
+            ns = ((nx, ny), k, nrun)
+            if d + c < dist.get(ns, 1 << 30):
+                dist[ns] = d + c
+                prev[ns] = st
+                heapq.heappush(pq, (d + c, ns))
+    return None
+
+
 def add_rivers(w, rng, share=0.02):
     """Rivers from a zone's border (its hills) to the nearest water of the same zone.
 
@@ -265,6 +381,7 @@ def add_rivers(w, rng, share=0.02):
     hubs = zone_hubs(w, z)
     zones = list(hubs)
     rng.shuffle(zones)
+    noise = _noise(S, rng, cell=4, amp=1.0)
     made, tries = 0, 0
     while made < want and tries < 6 * len(zones):
         zone = zones[tries % len(zones)]
@@ -282,31 +399,14 @@ def add_rivers(w, rng, share=0.02):
         if not src:
             continue
         sx, sy = rng.choice(src)
-        # goal: water touching the zone (river mouth), else another border far away
-        prev = {(sx, sy): None}
-        q = deque([(sx, sy)])
-        end = None
-        while q:
-            p = q.popleft()
-            x, y = p
-            if any(w.inside(x + dx, y + dy) and w.terrain[z][y + dy][x + dx] == WATER for dx, dy in NB4) \
-                    and abs(x - sx) + abs(y - sy) >= 8:
-                end = p
-                break
-            nbs = list(NB4)
-            rng.shuffle(nbs)
-            for dx, dy in nbs:
-                n = (x + dx, y + dy)
-                if w.inside(*n) and n not in prev and ok(*n):
-                    prev[n] = p
-                    q.append(n)
-        if end is None:
+
+        # goal: water touching the zone (river mouth), at least 8 tiles from the source
+        def goal(x, y, sx=sx, sy=sy):
+            return (any(w.inside(x + dx, y + dy) and w.terrain[z][y + dy][x + dx] == WATER for dx, dy in NB4)
+                    and abs(x - sx) + abs(y - sy) >= 8)
+        path = meander_path(w, z, (sx, sy), goal, ok, noise)
+        if path is None:
             continue
-        path = []
-        p = end
-        while p is not None:
-            path.append(p)
-            p = prev[p]
         if len(path) > max(45, S // 2):
             continue
         for (x, y) in path:

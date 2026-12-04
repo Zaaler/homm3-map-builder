@@ -44,13 +44,17 @@ Maps are built to look like the hand-made HoMM3 Complete and HotA **scenario** m
 like the game's random maps. `tools/design_gap.py` measures how close they are (see below).
 
 * **Geography.** Sea around the edges and between regions (about a fifth of the surface by
-  default), coasts, rivers running to the sea, terrain patches inside each zone, organic zone
-  shapes. Underground levels are mostly solid rock with winding caves.
+  default) with ragged, hand-drawn-looking coasts, rivers that meander through a zone to the
+  sea, terrain patches inside each zone, organic zone shapes. Underground levels are mostly
+  solid rock with winding caves.
 * **Roads.** Each region has its own road network of up to three zones, joined through
   guarded passages, as on hand-made maps. Roads only join north/east/south/west, so they never
-  break into disconnected sprites. Road type (dirt, gravel, cobblestone) changes by zone.
-* **Obstacles.** Mountain ranges and forests in families (all pines together, all rocks
-  together) and in clumps, not scattered single objects.
+  break into disconnected sprites; they wander and step diagonally instead of running in long
+  straight lines. Road type (dirt, gravel, cobblestone) changes by zone.
+* **Obstacles.** Every obstacle belongs to the ground it stands on: sprites are drawn as often
+  as the hand-made maps put them on that terrain (dunes and palms on sand, snowy pines on
+  snow, lava rocks on lava). Big mountains and forests form ranges with open ground between
+  them; smaller pieces fill in as clumps of one family.
 * **Objects.** The mix of pickups, utilities, dwellings, creature banks, mines, quests and
   monoliths follows the counts over the reference maps.
 * **Starts and balance.** Each player starts in their own zone with a town of their faction
