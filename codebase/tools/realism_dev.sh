@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quick realism dev loop (map-refinement-visual): 6 configs x the given seeds, then the
-# realism features, the design gate and balance. Run from codebase/.
+# realism features, the design gate, balance and the placement features. Run from codebase/
 #   bash tools/realism_dev.sh <outdir> <seeds...>
 set -u
 OUT=$1; shift
@@ -20,3 +20,5 @@ python -m mapgen metrics "$OUT"/*.h3m --check 2>&1 | grep FAIL
 echo "== realism (value, band lo, band hi)"
 python tools/design_gap.py "$OUT"/*.h3m 2>&1 | grep -E "^[A-Za-z0-9_]+\.h3m|^  (obst_native|obst_big|obst_variety|obst_range|coast_straight|road_straight|obst_per_100|open_share) "
 python tools/design_gap.py "$OUT"/*.h3m --check --classify 2>&1 | tail -3
+echo "== placement (learned-terrain: entrance roads, treasure piles, guards; refs = 80 reference maps)"
+python tools/placement_check.py "$OUT" --refs 80 2>/dev/null | tail -2

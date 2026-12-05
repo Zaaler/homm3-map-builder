@@ -674,6 +674,102 @@ def guard_object(w, idx, value, rng):
     return None
 
 
+# Guarded treasure piles (learned-terrain S3). Offsets from the guard tile g:
+PILE_SLOTS = [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0)]       # items: inside g's zone of control
+PILE_FRONT = [(-1, 1), (0, 1), (1, 1)]                           # the only way in (kept open)
+PILE_WALL = [(dx, dy) for dx in range(-2, 3) for dy in range(-2, 2)
+             if max(abs(dx), abs(dy)) == 2]                       # 11 tiles: back and sides, walled
+
+
+def _pile_site(w, z, zone, g, n_items):
+    """Score a guard tile for a pile, or None if the nook cannot be built there."""
+    gx, gy = g
+    for dx, dy in [(0, 0)] + PILE_SLOTS + PILE_FRONT:
+        x, y = gx + dx, gy + dy
+        if (not w.inside(x, y) or w.occ[z][y][x] != -1 or w.reserved[z][y][x] or w.border[z][y][x]
+                or w.keepout[z][y][x] or w.zone[z][y][x] != zone
+                or w.terrain[z][y][x] in (WATER, ROCK)):
+            return None
+    walls = 0
+    for dx, dy in PILE_WALL:
+        x, y = gx + dx, gy + dy
+        if not w.inside(x, y):
+            return None
+        if w.terrain[z][y][x] in (WATER, ROCK) or (w.border[z][y][x] and not w.reserved[z][y][x]):
+            walls += 1                       # already a wall: the nook leans on it
+        elif w.occ[z][y][x] != -1 or w.reserved[z][y][x]:
+            return None
+    # the front must open onto ground a hero can walk to
+    fx, fy = gx, gy + 2
+    if not w.inside(fx, fy) or w.terrain[z][fy][fx] in (WATER, ROCK) or w.occ[z][fy][fx] != -1:
+        return None
+    return walls
+
+
+def place_pile(w, zone, z, target, items, strength, rng, rmax=8):
+    """A treasure pile in a walled nook with its guard in the mouth (learned-terrain S3).
+
+    items: [(tid, sub, value)], 2-5 one-tile pickups. Every tile next to an item is either in
+    the guard's 3x3 zone of control or a wall tile, so the treasure cannot be taken without
+    fighting the guard (as on hand-made maps). The wall tiles are marked as zone border, so the
+    obstacle pass fills them like any other wall. Returns the guard index, or None.
+    """
+    tmpls = []
+    for tid, sub, v in items:
+        t = pick_template(tid, sub, None)
+        bl, vi = tmpl_tiles(t, 0, 0)
+        if bl or len(vi) != 1:
+            return None
+        tmpls.append(t)
+    tx, ty = target
+    cands = []
+    for (x, y, tz) in w.zone_tiles.get(zone, []):
+        if tz != z:
+            continue
+        d = math.hypot(x - tx, y - ty)
+        if d <= rmax:
+            cands.append((d + rng.random() * 3, (x, y)))
+    cands.sort()
+    best = None
+    for k, (d, g) in enumerate(cands[:400]):
+        walls = _pile_site(w, z, zone, g, len(items))
+        if walls is None:
+            continue
+        score = d - 0.6 * walls
+        if best is None or score < best[0]:
+            best = (score, g)
+        if best and k > 60:
+            break
+    if best is None:
+        return None
+    gx, gy = best[1]
+    gi = place_guard(w, (gx, gy), z, max(1500, sum(v for _, _, v in items) * strength), rng)
+    if gi is None:
+        return None
+    # a monster template may cover the tile to its left as well: never put an item there
+    slots = [(dx, dy) for dx, dy in PILE_SLOTS if w.occ[z][gy + dy][gx + dx] == -1]
+    rng.shuffle(slots)
+    slots.sort(key=lambda s: s[1])           # back row first: the pile sits behind the guard
+    for (tid, sub, v), t, (dx, dy) in zip(items, tmpls, slots):    # (at most 4 items fit beside a 2-tile guard)
+        x, y = gx + dx, gy + dy
+        idx = len(w.objects)
+        w.objects.append((tid, sub, t, (x, y, z), simple_body(tid, sub)))
+        w.occ[z][y][x] = idx
+    for dx, dy in PILE_SLOTS + PILE_FRONT:
+        x, y = gx + dx, gy + dy
+        if w.occ[z][y][x] == -1:
+            w.reserved[z][y][x] = True       # stays open: inside the zone of control
+    for dx, dy in PILE_WALL:
+        x, y = gx + dx, gy + dy
+        if w.terrain[z][y][x] not in (WATER, ROCK):
+            w.border[z][y][x] = True         # filled by the wall pass of place_obstacles
+    for dx in range(-3, 4):
+        for dy in range(-3, 3):
+            if w.inside(gx + dx, gy + dy):
+                w.keepout[z][gy + dy][gx + dx] = True
+    return gi
+
+
 def treasure_items(rng, budget, lo, hi):
     """Yield (tid, sub, value) until budget is spent."""
     pool = [((RESOURCE, WOOD), 700), ((RESOURCE, ORE), 700), ((RESOURCE, MERCURY), 800),
@@ -744,14 +840,28 @@ def populate(w: World, tm: TemplateMap, layout, factions, rng):
         lo = min(t[0] for t in zn.treasure) if zn.treasure else 500
         hi = max(t[1] for t in zn.treasure) if zn.treasure else 5000
         budget = area * tpp * 0.5
-        for k, (tid, sub, v) in enumerate(treasure_items(rng, budget, lo, hi)):
-            if k >= pickup_cap:
-                break
+        items = list(treasure_items(rng, budget, lo, hi))[:pickup_cap]
+        thr = 2000 * (1.5 if zn.kind == "human" else 1.0)
+        valuable = [it for it in items if it[2] >= thr]
+        cheap = [it for it in items if it[2] < thr]
+        rng.shuffle(cheap)
+        # valuable treasure: guarded piles in walled nooks, topped up with cheap pickups (S3)
+        for it in valuable:
+            pile = [it] + [cheap.pop() for _ in range(min(len(cheap), rng.randint(1, 3)))]
             pos = rng.choice(w.zone_tiles[zn.id])
-            idx = place_near(w, tid, sub, simple_body(tid, sub), z, zn.id, pos[:2], rng, 0, 6)
-            # guard the valuable piles only (RMG-like: cheap piles are free pickings)
-            if idx is not None and v >= 2000 * (1.5 if zn.kind == "human" else 1.0):
-                guard_object(w, idx, max(1500, v * strength), rng)
+            if place_pile(w, zn.id, z, pos[:2], pile, strength, rng) is None:
+                for k, (tid, sub, v) in enumerate(pile):   # no room for a nook: as before
+                    idx = place_near(w, tid, sub, simple_body(tid, sub), z, zn.id, pos[:2], rng, 0, 6)
+                    if idx is not None and k == 0:
+                        guard_object(w, idx, max(1500, v * strength), rng)
+        # cheap treasure: free pickings, in small groups as on hand-made maps
+        while cheap:
+            pos = rng.choice(w.zone_tiles[zn.id])[:2]
+            for _ in range(min(len(cheap), rng.choice((1, 2, 2, 3)))):
+                tid, sub, v = cheap.pop()
+                idx = place_near(w, tid, sub, simple_body(tid, sub), z, zn.id, pos, rng, 0, 6, keep=0)
+                if idx is not None:
+                    pos = w.objects[idx][3][:2]
     place_monoliths(w, tm, layout, rng)
     return town_faction
 
@@ -974,6 +1084,22 @@ def remove_object(w: World, idx):
     w.objects[idx] = None
 
 
+def road_into_entrances(w: World):
+    """Run the road onto the entrance tile of towns and of sawmills / ore pits whose front tile
+    is on a road (learned-terrain S2). Hand-made maps draw the road under the town gate (median
+    1.00) and under 62% of the road-served wood/ore mines; other mines get roads only in passing."""
+    for o in w.objects:
+        if o is None:
+            continue
+        tid, sub, t, (ax, ay, z), body = o
+        if not (tid in (TOWN, 77) or (tid == MINE and sub in (WOOD, ORE))):
+            continue
+        _, visit = tmpl_tiles(t, ax, ay)
+        for (vx, vy) in visit[:1]:
+            if w.inside(vx, vy + 1) and w.road[z][vy + 1][vx] and not w.road[z][vy][vx]:
+                w.road[z][vy][vx] = w.road[z][vy + 1][vx]
+
+
 def connect_everything(w: World):
     """Reserve a sparse path tree per level: hubs -> passages (roads), then every object's
     approach tile joins the nearest tile already on the tree. Returns #unreachable."""
@@ -1049,9 +1175,9 @@ def connect_everything(w: World):
         zone = w.zone[z][a[1]][a[0]]
         if zone not in w.towns or w.objects[idx][1] not in (WOOD, ORE):
             continue                     # spurs only to a town's sawmill and ore pit (fairness)
-        if any(w.inside(a[0] + dx, a[1] + dy) and w.road[z][a[1] + dy][a[0] + dx]
-               for dx in range(-3, 4) for dy in range(-3, 4)):
-            continue                     # already beside a road: a spur would only add a dead end
+        if w.road[z][a[1]][a[0]]:
+            continue                     # the road already passes the entrance
+        # to the nearest road tile (a short spur when a road passes close by), else to the hub
         path = road_route(w, z, a, hubs[zone][:2], to_road=True)
         if path is None:
             continue
@@ -1060,6 +1186,7 @@ def connect_everything(w: World):
             trees[z].add((x, y))
             if not w.road[z][y][x]:
                 w.road[z][y][x] = rtype[zone]
+    road_into_entrances(w)
     # every visitable object's approach tile joins the tree (nearest objects first)
     jobs = []
     for idx, o in enumerate(w.objects):
