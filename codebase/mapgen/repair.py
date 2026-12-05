@@ -27,8 +27,15 @@ owner 0-7/255, guard value). Rules (check and repair):
                  repair: carve the cheapest corridor by removing obstacles (no entrance) in between
   C7 reach       every object with an entrance is reachable from some start (same movement rules)
                  repair: drop unreachable pickups and interactive objects after one carve attempt
-  C8 fairness    report only: per player, nearest other start, mines and treasure within 12 tiles,
-                 guard total within 12 tiles; max/min ratios
+  C8 fairness    report only: per player, mines, towns and treasure within 2 days of walking
+                 (2 x 15 tiles) of the start, guard total there, nearest other start; max/min ratios
+  C9 roads       no road dead end unless it touches an object entrance or the map edge
+                 repair: prune dead-end road tiles repeatedly
+  C10 borders    border guards/gates have a keymaster tent of the same colour
+                 repair: remove the guard/gate
+Movement (C6, C7): standard walking; neutral guards are passable (fight); quest guards block;
+border guards/gates block unless their keymaster exists; monoliths and gates join their pairs;
+water joins coasts on levels with a boat or shipyard.
 """
 import collections
 import copy
@@ -47,6 +54,9 @@ MINES = {53, 220}
 TREASURE = {5, 6, 12, 29, 76, 79, 81, 82, 86, 93, 101}
 MONSTERS = Z.MONSTERS
 SEA = {8, 87}            # boat, shipyard
+QUEST_GUARD, KEYMASTER = 215, 10
+BORDER = {9, 212}        # border guard, border gate
+DAY_TILES = 15           # tiles a hero walks per day on normal terrain (fairness radius = 2 days)
 
 
 @dataclass
@@ -118,7 +128,14 @@ class Spec:
         """Movement components (8-connected walkable tiles, through guards), merged across
         monoliths and gates. Returns (labels [L,S,S], find)."""
         blocked, visit, _ = self.masks()
+        S_ = self.S
         walk = (self.terrain != WATER) & (self.terrain != ROCK) & (~blocked | (visit >= 0))
+        for it in self.items:
+            if it.cls == QUEST_GUARD or (it.cls in BORDER and it.sub not in self.keymasters()):
+                for dx, dy, bl, vi in _fp(it.template):
+                    xx, yy = it.x - dx, it.y - dy
+                    if vi and 0 <= xx < S_ and 0 <= yy < S_:
+                        walk[it.z, yy, xx] = False
         # sea travel: on a level with a boat or shipyard, open water joins the coasts it touches
         for z in {it.z for it in self.items if it.cls in SEA}:
             walk[z] |= (self.terrain[z] == WATER) & ~blocked[z]
@@ -159,6 +176,9 @@ class Spec:
                 d = min(down, key=lambda q: (q[1] - x) ** 2 + (q[2] - y) ** 2)
                 union(c, d[0])
         return lab, find
+
+    def keymasters(self):
+        return {it.sub for it in self.items if it.cls == KEYMASTER}
 
     def entrance_comp(self, it, lab):
         for dx, dy, bl, vi in _fp(it.template):
@@ -266,20 +286,69 @@ def check(spec):
             if c < 0 or find(c) not in start_roots:
                 unreach += 1
     rep["C7"] = {"ok": unreach == 0, "unreachable": unreach}
+    de = road_dead_ends(spec)
+    rep["C9"] = {"ok": not de, "road_dead_ends": len(de)}
+    km = spec.keymasters()
+    bg = [it for it in spec.items if it.cls in BORDER and it.sub not in km]
+    rep["C10"] = {"ok": not bg, "border_guards_without_keymaster": len(bg)}
     rep["C8"] = fairness(spec, st)
     rep["ok"] = all(v["ok"] for k, v in rep.items() if k != "C8")
     return rep
 
 
+def walk_dist(spec, z, x, y, limit):
+    """BFS walking distance (8-neighbour steps) from (x, y) on level z over walkable tiles."""
+    blocked, visit, _ = spec.masks()
+    walk = (spec.terrain[z] != WATER) & (spec.terrain[z] != ROCK) & (~blocked[z] | (visit[z] >= 0))
+    S = spec.S
+    d = np.full((S, S), -1, np.int32)
+    if not (0 <= x < S and 0 <= y < S):
+        return d
+    d[y, x] = 0
+    dq = collections.deque([(y, x)])
+    while dq:
+        cy, cx = dq.popleft()
+        if d[cy, cx] >= limit:
+            continue
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                yy, xx = cy + dy, cx + dx
+                if 0 <= yy < S and 0 <= xx < S and d[yy, xx] < 0 and walk[yy, xx]:
+                    d[yy, xx] = d[cy, cx] + 1
+                    dq.append((yy, xx))
+    return d
+
+
 def fairness(spec, st):
+    """Per player: mines, towns and treasure whose entrance is within 2 days of walking
+    (2 x DAY_TILES steps) of the start town's entrance; guard total in that area; nearest start."""
     rows = {}
-    pos = {p: (spec.items[k].x, spec.items[k].y, spec.items[k].z) for p, k in st.items()}
+    pos = {}
+    for p, k in st.items():
+        it = spec.items[k]
+        ex = [(it.x - dx, it.y - dy) for dx, dy, bl, vi in _fp(it.template) if vi]
+        ex = ex[0] if ex else (it.x, it.y)
+        pos[p] = (min(max(ex[0], 0), spec.S - 1), min(max(ex[1] + 1, 0), spec.S - 1), it.z)
     for p, (x, y, z) in pos.items():
-        near = [it for it in spec.items if it.z == z and abs(it.x - x) <= 12 and abs(it.y - y) <= 12]
+        d = walk_dist(spec, z, x, y, 2 * DAY_TILES)
+
+        def near(it):
+            if it.z != z:
+                return False
+            for dx, dy, bl, vi in _fp(it.template):
+                xx, yy = it.x - dx, it.y - dy
+                for ax in (-1, 0, 1):
+                    for ay in (-1, 0, 1):
+                        X, Y = xx + ax, yy + ay
+                        if 0 <= X < spec.S and 0 <= Y < spec.S and d[Y, X] >= 0:
+                            return True
+            return False
+        close = [it for it in spec.items if it.cls in (MINES | TREASURE | TOWNS | MONSTERS) and near(it)]
         other = [((x - q[0]) ** 2 + (y - q[1]) ** 2) ** 0.5 for pp, q in pos.items() if pp != p and q[2] == z]
-        rows[p] = {"mines": sum(1 for it in near if it.cls in MINES),
-                   "treasure": sum(1 for it in near if it.cls in TREASURE),
-                   "guard": int(sum(max(it.guard, 0) for it in near if it.cls in MONSTERS)),
+        rows[p] = {"mines": sum(1 for it in close if it.cls in MINES),
+                   "towns": max(0, sum(1 for it in close if it.cls in TOWNS) - 1),
+                   "treasure": sum(1 for it in close if it.cls in TREASURE),
+                   "guard": int(sum(max(it.guard, 0) for it in close if it.cls in MONSTERS)),
                    "nearest_start": round(min(other), 1) if other else None}
 
     def ratio(k):
@@ -287,6 +356,23 @@ def fairness(spec, st):
         return round(max(v) / max(min(v), 1), 2) if v else None
     return {"ok": True, "players": rows, "mine_ratio": ratio("mines"), "treasure_ratio": ratio("treasure"),
             "guard_ratio": ratio("guard")}
+
+
+def road_dead_ends(spec):
+    """Road tiles with at most one road neighbour (8-neighbour) that touch no object entrance and
+    are not on the map edge."""
+    _, visit, _ = spec.masks()
+    out = []
+    S = spec.S
+    for z in range(spec.L):
+        r = spec.road[z] > 0
+        n = ndimage.convolve(r.astype(np.int32), np.ones((3, 3), np.int32), mode="constant") - r
+        near_obj = ndimage.binary_dilation(visit[z] >= 0, structure=np.ones((3, 3), bool))
+        ys, xs = np.nonzero(r & (n <= 1) & ~near_obj)
+        for y, x in zip(ys, xs):
+            if 0 < x < S - 1 and 0 < y < S - 1:
+                out.append((z, y, x))
+    return out
 
 
 def _carve(spec, src_roots, lab, find, target_comp, log):
@@ -349,8 +435,20 @@ def _carve(spec, src_roots, lab, find, target_comp, log):
     return False
 
 
-def repair(spec, rng=None, max_carves=12):
+def repair(spec, rng=None, max_carves=12, passes=3):
+    """Repair passes until every rule holds or `passes` is reached (a later fix can undo an
+    earlier one, e.g. dropping an unreachable keymaster orphans its border guard)."""
     rng = rng or random.Random(0)
+    log = []
+    for i in range(passes):
+        spec, l = _repair_once(spec, rng, max_carves)
+        log += [f"pass {i + 1}: {x}" for x in l] if i else l
+        if not l or check(spec)["ok"]:
+            break
+    return spec, log
+
+
+def _repair_once(spec, rng, max_carves):
     spec = spec.copy()
     log = []
     land = (spec.terrain != WATER) & (spec.terrain != ROCK)
@@ -430,6 +528,13 @@ def repair(spec, rng=None, max_carves=12):
             orph += 1
     if orph:
         log.append(f"C5 set {orph} objects of players without a town to neutral")
+    # C10: border guards / gates need a keymaster tent of their colour
+    km = spec.keymasters()
+    nb = [k for k, it in enumerate(spec.items) if it.cls in BORDER and it.sub not in km]
+    if nb:
+        log.append(f"C10 removed {len(nb)} border guards/gates without a keymaster tent")
+        nb = set(nb)
+        spec.items = [it for k, it in enumerate(spec.items) if k not in nb]
     # C6: start connectivity
     for _ in range(max_carves):
         lab, find = spec.components()
@@ -465,4 +570,15 @@ def repair(spec, rng=None, max_carves=12):
         log.append(f"C7 dropped {len(bad)} unreachable objects")
         bad = set(bad)
         spec.items = [it for k, it in enumerate(spec.items) if k not in bad]
+    # C9: prune road dead ends (repeat: pruning exposes new ends)
+    pruned = 0
+    for _ in range(spec.S):
+        de = road_dead_ends(spec)
+        if not de:
+            break
+        for z, y, x in de:
+            spec.road[z, y, x] = 0
+        pruned += len(de)
+    if pruned:
+        log.append(f"C9 pruned {pruned} road tiles of dead ends")
     return spec, log

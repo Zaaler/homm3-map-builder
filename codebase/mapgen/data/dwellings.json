@@ -1,0 +1,596 @@
+{
+ "0": {
+  "creature": "basilisk",
+  "faction": "fortress",
+  "level": 4,
+  "name": "basiliskPit"
+ },
+ "1": {
+  "creature": "behemoth",
+  "faction": "stronghold",
+  "level": 7,
+  "name": "behemothCrag"
+ },
+ "10": {
+  "creature": "devil",
+  "faction": "inferno",
+  "level": 7,
+  "name": "forsakenPalace"
+ },
+ "100": {
+  "creature": "satyr",
+  "faction": "neutral",
+  "level": 4,
+  "name": "wineyard"
+ },
+ "101": {
+  "creature": "fangarm",
+  "faction": "neutral",
+  "level": 5,
+  "name": "ziggurat"
+ },
+ "102": {
+  "creature": "leprechaun",
+  "faction": "neutral",
+  "level": 2,
+  "name": "alehouse"
+ },
+ "103": {
+  "creature": "halfling",
+  "faction": "factory",
+  "level": 1,
+  "name": "factoryLevel1"
+ },
+ "104": {
+  "creature": "hotaMechanic",
+  "faction": "factory",
+  "level": 2,
+  "name": "factoryLevel2"
+ },
+ "105": {
+  "creature": "armadillo",
+  "faction": "factory",
+  "level": 3,
+  "name": "factoryLevel3"
+ },
+ "106": {
+  "creature": "automaton",
+  "faction": "factory",
+  "level": 4,
+  "name": "factoryLevel4"
+ },
+ "107": {
+  "creature": "sandworm",
+  "faction": "factory",
+  "level": 5,
+  "name": "factoryLevel5"
+ },
+ "108": {
+  "creature": "gunslinger",
+  "faction": "factory",
+  "level": 6,
+  "name": "factoryLevel6"
+ },
+ "109": {
+  "creature": "hotaCouatl",
+  "faction": "factory",
+  "level": 7,
+  "name": "factoryLevel7"
+ },
+ "11": {
+  "creature": "serpentFly",
+  "faction": "fortress",
+  "level": 3,
+  "name": "serpentFlyHive"
+ },
+ "110": {
+  "creature": "hotaDreadnought",
+  "faction": "factory",
+  "level": 7,
+  "name": "factoryLevel7-2"
+ },
+ "111": {
+  "creature": "kobold",
+  "faction": "bulwark",
+  "level": 1,
+  "name": "colliery"
+ },
+ "112": {
+  "creature": "mountainRam",
+  "faction": "bulwark",
+  "level": 2,
+  "name": "frigidSpur"
+ },
+ "113": {
+  "creature": "snowElf",
+  "faction": "bulwark",
+  "level": 3,
+  "name": "hallOfTheBold"
+ },
+ "114": {
+  "creature": "yeti",
+  "faction": "bulwark",
+  "level": 4,
+  "name": "mountainEmbassy"
+ },
+ "115": {
+  "creature": "shaman",
+  "faction": "bulwark",
+  "level": 5,
+  "name": "shamanFane"
+ },
+ "116": {
+  "creature": "mammoth",
+  "faction": "bulwark",
+  "level": 6,
+  "name": "mammothStalls"
+ },
+ "117": {
+  "creature": "jotunn",
+  "faction": "bulwark",
+  "level": 7,
+  "name": "frosthome"
+ },
+ "12": {
+  "creature": "dwarf",
+  "faction": "rampart",
+  "level": 2,
+  "name": "dwarfCottage"
+ },
+ "13": {
+  "creature": "earthElemental",
+  "faction": "conflux",
+  "level": 5,
+  "name": "earthConflux"
+ },
+ "14": {
+  "creature": "efreet",
+  "faction": "inferno",
+  "level": 6,
+  "name": "fireLake"
+ },
+ "15": {
+  "creature": "woodElf",
+  "faction": "rampart",
+  "level": 3,
+  "name": "homestead"
+ },
+ "16": {
+  "creature": "fireElemental",
+  "faction": "conflux",
+  "level": 4,
+  "name": "fireConflux"
+ },
+ "17": {
+  "creature": "stoneGargoyle",
+  "faction": "tower",
+  "level": 2,
+  "name": "parapet"
+ },
+ "18": {
+  "creature": "genie",
+  "faction": "tower",
+  "level": 5,
+  "name": "altarOfWishes"
+ },
+ "19": {
+  "creature": "goblinWolfRider",
+  "faction": "stronghold",
+  "level": 2,
+  "name": "wolfPen"
+ },
+ "2": {
+  "creature": "beholder",
+  "faction": "dungeon",
+  "level": 3,
+  "name": "pillarOfEyes"
+ },
+ "20": {
+  "creature": "gnoll",
+  "faction": "fortress",
+  "level": 1,
+  "name": "gnollHut"
+ },
+ "21": {
+  "creature": "goblin",
+  "faction": "stronghold",
+  "level": 1,
+  "name": "goblinBarracks"
+ },
+ "22": {
+  "creature": "gog",
+  "faction": "inferno",
+  "level": 2,
+  "name": "hallOfSins"
+ },
+ "23": {
+  "creature": "gorgon",
+  "faction": "fortress",
+  "level": 5,
+  "name": "gorgonLair"
+ },
+ "24": {
+  "creature": "greenDragon",
+  "faction": "rampart",
+  "level": 7,
+  "name": "dragonCliffs"
+ },
+ "25": {
+  "creature": "griffin",
+  "faction": "castle",
+  "level": 3,
+  "name": "griffinTower"
+ },
+ "26": {
+  "creature": "harpy",
+  "faction": "dungeon",
+  "level": 2,
+  "name": "harpyLoft"
+ },
+ "27": {
+  "creature": "hellHound",
+  "faction": "inferno",
+  "level": 3,
+  "name": "kennels"
+ },
+ "28": {
+  "creature": "hydra",
+  "faction": "fortress",
+  "level": 7,
+  "name": "hydraPond"
+ },
+ "29": {
+  "creature": "imp",
+  "faction": "inferno",
+  "level": 1,
+  "name": "impCrucible"
+ },
+ "3": {
+  "creature": "blackKnight",
+  "faction": "necropolis",
+  "level": 6,
+  "name": "hallOfDarkness"
+ },
+ "30": {
+  "creature": "lizardman",
+  "faction": "fortress",
+  "level": 2,
+  "name": "lizardDen"
+ },
+ "31": {
+  "creature": "mage",
+  "faction": "tower",
+  "level": 4,
+  "name": "mageTower"
+ },
+ "32": {
+  "creature": "manticore",
+  "faction": "dungeon",
+  "level": 6,
+  "name": "manticoreLair"
+ },
+ "33": {
+  "creature": "medusa",
+  "faction": "dungeon",
+  "level": 4,
+  "name": "medusaChapel"
+ },
+ "34": {
+  "creature": "minotaur",
+  "faction": "dungeon",
+  "level": 5,
+  "name": "labyrinth"
+ },
+ "35": {
+  "creature": "monk",
+  "faction": "castle",
+  "level": 5,
+  "name": "monastery"
+ },
+ "36": {
+  "creature": "naga",
+  "faction": "tower",
+  "level": 6,
+  "name": "goldenPavilion"
+ },
+ "37": {
+  "creature": "demon",
+  "faction": "inferno",
+  "level": 4,
+  "name": "demonGate"
+ },
+ "38": {
+  "creature": "ogre",
+  "faction": "stronghold",
+  "level": 4,
+  "name": "ogreFort"
+ },
+ "39": {
+  "creature": "orc",
+  "faction": "stronghold",
+  "level": 3,
+  "name": "orcTower"
+ },
+ "4": {
+  "creature": "boneDragon",
+  "faction": "necropolis",
+  "level": 7,
+  "name": "dragonVault"
+ },
+ "40": {
+  "creature": "pitFiend",
+  "faction": "inferno",
+  "level": 5,
+  "name": "hellHole"
+ },
+ "41": {
+  "creature": "redDragon",
+  "faction": "dungeon",
+  "level": 7,
+  "name": "dragonCave"
+ },
+ "42": {
+  "creature": "roc",
+  "faction": "stronghold",
+  "level": 5,
+  "name": "cliffNest"
+ },
+ "43": {
+  "creature": "gremlin",
+  "faction": "tower",
+  "level": 1,
+  "name": "workshop"
+ },
+ "44": {
+  "creature": "giant",
+  "faction": "tower",
+  "level": 7,
+  "name": "cloudTemple"
+ },
+ "45": {
+  "creature": "dendroidGuard",
+  "faction": "rampart",
+  "level": 5,
+  "name": "dendroidArches"
+ },
+ "46": {
+  "creature": "troglodyte",
+  "faction": "dungeon",
+  "level": 1,
+  "name": "warren"
+ },
+ "47": {
+  "creature": "waterElemental",
+  "faction": "conflux",
+  "level": 3,
+  "name": "waterConflux"
+ },
+ "48": {
+  "creature": "wight",
+  "faction": "necropolis",
+  "level": 3,
+  "name": "tombOfSouls"
+ },
+ "49": {
+  "creature": "wyvern",
+  "faction": "fortress",
+  "level": 6,
+  "name": "wyvernNest"
+ },
+ "5": {
+  "creature": "cavalier",
+  "faction": "castle",
+  "level": 6,
+  "name": "trainingGrounds"
+ },
+ "50": {
+  "creature": "pegasus",
+  "faction": "rampart",
+  "level": 4,
+  "name": "enchantedSpring"
+ },
+ "51": {
+  "creature": "unicorn",
+  "faction": "rampart",
+  "level": 6,
+  "name": "unicornGladeBig"
+ },
+ "52": {
+  "creature": "lich",
+  "faction": "necropolis",
+  "level": 5,
+  "name": "mausoleum"
+ },
+ "54": {
+  "creature": "skeleton",
+  "faction": "necropolis",
+  "level": 1,
+  "name": "cursedTemple"
+ },
+ "55": {
+  "creature": "walkingDead",
+  "faction": "necropolis",
+  "level": 2,
+  "name": "graveyard"
+ },
+ "56": {
+  "creature": "pikeman",
+  "faction": "castle",
+  "level": 1,
+  "name": "guardhouse"
+ },
+ "57": {
+  "creature": "archer",
+  "faction": "castle",
+  "level": 2,
+  "name": "archersTower"
+ },
+ "58": {
+  "creature": "swordsman",
+  "faction": "castle",
+  "level": 4,
+  "name": "barracks"
+ },
+ "59": {
+  "creature": "pixie",
+  "faction": "conflux",
+  "level": 1,
+  "name": "magicLantern"
+ },
+ "6": {
+  "creature": "centaur",
+  "faction": "rampart",
+  "level": 1,
+  "name": "centaurStables"
+ },
+ "60": {
+  "creature": "psychicElemental",
+  "faction": "conflux",
+  "level": 6,
+  "name": "altarOfThought"
+ },
+ "61": {
+  "creature": "firebird",
+  "faction": "conflux",
+  "level": 7,
+  "name": "pyre"
+ },
+ "62": {
+  "creature": "azureDragon",
+  "faction": "neutral",
+  "level": 10,
+  "name": "frozenCliffs"
+ },
+ "63": {
+  "creature": "crystalDragon",
+  "faction": "neutral",
+  "level": 10,
+  "name": "crystalCavern"
+ },
+ "64": {
+  "creature": "fairieDragon",
+  "faction": "neutral",
+  "level": 8,
+  "name": "magicForest"
+ },
+ "65": {
+  "creature": "rustDragon",
+  "faction": "neutral",
+  "level": 10,
+  "name": "sulfurousLair"
+ },
+ "66": {
+  "creature": "enchanter",
+  "faction": "neutral",
+  "level": 6,
+  "name": "enchantersHollow"
+ },
+ "67": {
+  "creature": "sharpshooter",
+  "faction": "neutral",
+  "level": 4,
+  "name": "treetopTower"
+ },
+ "68": {
+  "creature": "unicorn",
+  "faction": "rampart",
+  "level": 6,
+  "name": "unicornGlade"
+ },
+ "69": {
+  "creature": "airElemental",
+  "faction": "conflux",
+  "level": 2,
+  "name": "altarOfAir"
+ },
+ "7": {
+  "creature": "airElemental",
+  "faction": "conflux",
+  "level": 2,
+  "name": "airConflux"
+ },
+ "70": {
+  "creature": "earthElemental",
+  "faction": "conflux",
+  "level": 5,
+  "name": "altarOfEarth"
+ },
+ "71": {
+  "creature": "fireElemental",
+  "faction": "conflux",
+  "level": 4,
+  "name": "altarOfFire"
+ },
+ "72": {
+  "creature": "waterElemental",
+  "faction": "conflux",
+  "level": 3,
+  "name": "altarOfWater"
+ },
+ "77": {
+  "creature": "nomad",
+  "faction": "neutral",
+  "level": 3,
+  "name": "nomadTent"
+ },
+ "78": {
+  "creature": "rogue",
+  "faction": "neutral",
+  "level": 2,
+  "name": "rogueCavern"
+ },
+ "8": {
+  "creature": "angel",
+  "faction": "castle",
+  "level": 7,
+  "name": "portalOfGlory"
+ },
+ "9": {
+  "creature": "cyclop",
+  "faction": "stronghold",
+  "level": 6,
+  "name": "cyclopsCave"
+ },
+ "92": {
+  "creature": "nymph",
+  "faction": "cove",
+  "level": 1,
+  "name": "waterfall"
+ },
+ "93": {
+  "creature": "crewmate",
+  "faction": "cove",
+  "level": 2,
+  "name": "shack"
+ },
+ "94": {
+  "creature": "pirate",
+  "faction": "cove",
+  "level": 3,
+  "name": "frigate"
+ },
+ "95": {
+  "creature": "stormbird",
+  "faction": "cove",
+  "level": 4,
+  "name": "nest"
+ },
+ "96": {
+  "creature": "seaWitch",
+  "faction": "cove",
+  "level": 5,
+  "name": "towerOfTheSeas"
+ },
+ "97": {
+  "creature": "nix",
+  "faction": "cove",
+  "level": 6,
+  "name": "nixFort"
+ },
+ "98": {
+  "creature": "seaserpent",
+  "faction": "cove",
+  "level": 7,
+  "name": "whirpool"
+ }
+}

@@ -18,6 +18,7 @@ appends its GPU-hours to `<D>/runs/compute.jsonl` (the task's compute ledger).
 import argparse
 import copy
 import json
+import os
 import queue
 import sys
 import threading
@@ -160,6 +161,9 @@ def main():
     device = "cuda"
     torch.manual_seed(a.seed)
     torch.backends.cudnn.benchmark = True
+    # 8 GB card shared with the desktop: cap the caching allocator so it frees cache instead of
+    # spilling into Windows shared memory (seen once as a ~10x slowdown, H18)
+    torch.cuda.set_per_process_memory_fraction(float(os.environ.get("MAPGEN_GPU_FRACTION", "0.8")))
     sizes = [int(s) for s in a.sizes.split(",")] if a.sizes else None
     levels = [0] if a.surface_only else None
     rids = set(Path(a.random_ids).read_text().split()) if a.random_ids else None

@@ -97,6 +97,8 @@ def main():
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-load", action="store_true")
+    ap.add_argument("--surface-only", action="store_true")
+    ap.add_argument("--fix-none", default="", help="channels held at 'none' via inpainting, e.g. river (P1a)")
     a = ap.parse_args()
     out = Path(a.out)
     (out / "maps").mkdir(parents=True, exist_ok=True)
@@ -112,18 +114,28 @@ def main():
     vnn = []
     for S in sizes:
         samples = []
-        for ug in (0, 1):
+        for ug in ((0,) if a.surface_only else (0, 1)):
             n = a.n if ug == 0 else a.n // 2
             if n == 0:
                 continue
+            known = None
+            if a.fix_none:
+                known = np.full((3, S, S), -1, np.int64)
+                for ch in a.fix_none.split(","):
+                    known[("terrain", "road", "river").index(ch)] = 0
             o = M.sample(model, S, source=a.source, underground=ug, steps=a.steps, guidance=a.guidance,
-                         temperature=a.temperature, batch=n, seed=a.seed + S * 10 + ug, side_mult=side)
+                         temperature=a.temperature, batch=n, seed=a.seed + S * 10 + ug, side_mult=side, known=known)
             samples.append(o.cpu().numpy())
         surf, under = samples[0], (samples[1] if len(samples) > 1 else np.zeros((0,) + samples[0].shape[1:], np.int64))
         vlev = [unpack(val.level(i)[0]) for i in val.by_size.get(S, []) if val.entries[i]["level"] == 0]
         trl = {lv: [unpack(tr.level(i)[0])[0] for i in tr.by_size.get(S, []) if tr.entries[i]["level"] == lv] for lv in (0, 1)}
         ss = stats(list(surf))
-        row = {"samples": len(surf) + len(under)}
+
+        def pairwise(levels):
+            ag = [float((levels[i][0] == levels[j][0]).mean()) for i in range(len(levels)) for j in range(i + 1, len(levels))]
+            return round(float(np.mean(ag)), 4) if ag else None
+        # diversity: mean pairwise terrain agreement (same orientation); real maps give the baseline
+        row = {"samples": len(surf) + len(under), "pairwise_agreement": [pairwise(list(surf)), pairwise(vlev)]}
         if vlev:
             vs = stats(vlev)
             eps = 1e-6

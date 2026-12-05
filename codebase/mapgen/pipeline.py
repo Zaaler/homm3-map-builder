@@ -28,7 +28,21 @@ from mapgen.learned import objmodel as OM
 from mapgen.learned.objdata import grid_to_objects, load_vocab, canvas
 from mapgen.repair import Spec, Item, check, repair
 
+_DW = None
+
+
+def _dwelling_table():
+    global _DW
+    if _DW is None:
+        import json
+        from pathlib import Path
+        _DW = json.loads((Path(__file__).parent / "data" / "dwellings.json").read_text(encoding="utf-8"))
+    return _DW
+
 N_FACTIONS = 12
+FACTION_NAMES = ("castle", "rampart", "tower", "inferno", "necropolis", "dungeon", "stronghold", "fortress",
+                 "conflux", "cove", "factory", "bulwark")
+DWELLING_RADIUS = 30    # a faction dwelling within this many tiles (Chebyshev) of a town follows the town's faction
 
 
 def spec_to_h3m(spec, name="Generated map", description="", rng=None):
@@ -176,9 +190,50 @@ class Generator:
             t = self._town_template(f, it.template)
             if t is not None:
                 it.template = t
+        log += self._reassign_dwellings(items, towns)
         if fac:
             log.append("factions: " + ", ".join(f"player {p} -> {f}" for p, f in fac.items()))
         return log
+
+    def _reassign_dwellings(self, items, towns):
+        """Faction dwellings near a town (after town reassignment) become the same-level dwelling of that
+        town's faction. Random towns (class 77) and dwellings farther than DWELLING_RADIUS are left alone.
+        Heroes need no change: the writer lets the game generate each start hero for the main town's faction."""
+        table = _dwelling_table()
+        by_fac_level = {}
+        for sub, d in table.items():
+            if d["faction"] in FACTION_NAMES:
+                by_fac_level.setdefault((FACTION_NAMES.index(d["faction"]), d["level"]), []).append(int(sub))
+        fixed = [t for t in towns if t.cls == 98]
+        n = 0
+        for it in items:
+            if it.cls != 17 or str(it.sub) not in table or table[str(it.sub)]["faction"] not in FACTION_NAMES:
+                continue
+            near = [t for t in fixed if t.z == it.z and max(abs(t.x - it.x), abs(t.y - it.y)) <= DWELLING_RADIUS]
+            if not near:
+                continue
+            town = min(near, key=lambda t: max(abs(t.x - it.x), abs(t.y - it.y)))
+            f, lvl = town.sub, table[str(it.sub)]["level"]
+            if FACTION_NAMES.index(table[str(it.sub)]["faction"]) == f:
+                continue
+            for sub in sorted(by_fac_level.get((f, lvl), [])):
+                t = self._template_like(17, sub, it.template)
+                if t is not None:
+                    it.template = t
+                    n += 1
+                    break
+        return [f"dwellings: {n} reassigned to their nearest town's faction"] if n else []
+
+    def _template_like(self, cls, sub, like):
+        best = None
+        for t in self.vocab.templates.values():
+            if t["cls"] == cls and t["sub"] == sub:
+                tt = self.vocab.template(t["id"])
+                score = (bytes(tt["block"]) == bytes(like["block"])) * 2 + (bytes(tt["visit"]) == bytes(like["visit"]))
+                u = sum(t["uses"].values())
+                if best is None or (score, u) > best[0]:
+                    best = ((score, u), tt)
+        return copy.deepcopy(best[1]) if best else None
 
     def _town_template(self, f, like):
         best = None

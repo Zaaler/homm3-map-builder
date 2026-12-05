@@ -245,3 +245,85 @@
     favourable winds and events are also absent from VCMI. Only fine-tuning can teach these.
   - 98.5% of classic maps use at least one out-of-scope feature (town customization 83%, timed
     events 81%, seer huts 67%, ...).
+
+### H15 — DISCOVERY — P1a: data -> .h3m path works; samples collapse to one layout (joint condition dropout missing)
+- **When:** 2026-12-05
+- **Step / branch:** P1a / main
+- **Action:**
+  - Trained a U-Net on 72x72 surface VCMI maps, terrain+road only: 0.75 h, 9,150 steps.
+    Throughput was reduced for ~15 min while two smoke tests shared the GPU.
+  - `tools/eval_layout.py --sizes 72 --n 16 --source 0 --surface-only --fix-none river`.
+- **Check:**
+  ```
+  16/16 samples -> autotiler -> writer -> L1 + L2 (VCMI loads them); no near-copy (max NN agreement 0.39)
+  but: samples share ~56% of tiles pairwise across seeds (real VCMI 72x72 maps: 11.6%); same mix
+  (snow top, swamp/grass middle, sand bottom); mirroring the x-coordinate input mirrors the output
+  (0.585 vs 0.274), so layout follows absolute position, not the revealed tokens
+  fully-masked marginals are near-flat -> the collapse comes from the conditioning the sampler uses
+  ```
+- **Outcome:** PARTIAL. The P1a done criterion (samples pass L1 + L2) is met, but sample quality
+  is not acceptable.
+- **Cause (hypothesis, tested in H16):** conditions were dropped independently at 15% each. The
+  sampler's input (features, players and sketch all dropped) was therefore seen in ~0.2% of
+  training items, and fully unconditional in 0.15^5.
+- **Fix:** keep the task's independent 15% drops and add a joint drop of all conditions at 10%
+  (`model.P_DROP_ALL`). The first P1b U-Net run (0.2 h) was stopped and restarts after the check.
+
+### H16 — CHECK — P1a2: joint condition dropout reduces the sample collapse
+- **When:** 2026-12-05
+- **Step / branch:** P1a / main
+- **Action:** same setup as H15 with `P_DROP_ALL = 0.10`: 0.30 h, 5,650 steps. `eval_layout --sizes 72
+  --n 16 --source 0 --surface-only --steps 48 --fix-none river --no-load`.
+- **Check:**
+  ```
+  pairwise terrain agreement between samples: 0.416  (H15: 0.56; classic val 72x72: 0.171; VCMI: 0.116)
+  water share 0.278 (classic val 0.216); regions 2.62 (val 2.20); near-copies 0/16 (max NN 0.35, thr 0.97)
+  ```
+- **Outcome:** PARTIAL PASS. Layouts now differ in arrangement; shared water and sand corners keep
+  agreement above the real-map level, and the output is speckled after only 0.3 h. Proceeding to P1b
+  (2 h runs). The diversity metric is re-checked on the P1b models.
+
+### H17 — DECISION — Faction reassignment: towns, dwellings, heroes
+- **When:** 2026-12-05
+- **Step / branch:** Phase 2 / main
+- **Action:** `tools/build_dwellings.py` -> `mapgen/data/dwellings.json`, built from VCMI's dwelling
+  config and the HotA mod's JSON: 99 creature-generator subclasses -> faction and level, including
+  Cove 92-98, Factory 103-110 and Bulwark 111-117. Factory level 1 (Halfling) is overridden from
+  neutral to factory. `Generator.reassign_factions` now also changes each faction dwelling within 30
+  tiles (Chebyshev) of a fixed-faction town to that town's faction, keeping the same level.
+- **Defaults:** `DWELLING_RADIUS = 30`. Neutral, multi-creature and unmapped dwellings (subs 53,
+  73-76, 79, 91, 99) are left as they are. Heroes: the writer sets `generate_hero=1` at each player's
+  main town, so the game creates a start hero of the town's faction. The vocab has no class-34 map
+  heroes, so there is nothing else to reassign. Prisons are kept.
+- **Check:** unit test: a Castle town reassigned to Factory turns a nearby Rampart level-3 dwelling
+  into factoryLevel3; a dwelling 50 tiles away keeps its faction.
+
+### H18 — INCIDENT — P1b U-Net run stalled (~10x slow) when launched detached
+- **When:** 2026-12-05
+- **Step / branch:** P1b / main
+- **Action:** the P1b chain launched with `nohup ... &` logged no step in ~10 min, with the GPU at
+  6-18% and the trainer blocked in `backward()` (py-spy). Stopped; profiled each batch mode:
+  ```
+  U-Net B=32 (cudnn benchmark): crop64 199 ms 4.5 GB peak | crop96 233 ms 5.3 GB | full36 133 ms
+  full72 145 ms 3.9 GB | full108 184 ms 4.5 GB | full144 186 ms 6.2 GB      (8 GB card, ~1.9 GB used by the desktop)
+  foreground trainer: 4.9-5.0 it/s after a ~150 s cudnn warm-up, torch max reserved 6.74 GB
+  ```
+- **Cause (likely):** caching allocator plus desktop use exceeded 8 GB, so Windows spilled into
+  shared system memory.
+- **Fix:** `train_layout.py` caps the allocator at 80% of VRAM (`MAPGEN_GPU_FRACTION`), and the
+  chain runs as a tracked background task. Wasted: 0.17 h (stalled run) + 0.1 h profiling, both
+  logged in the ledger.
+
+### H19 — DISCOVERY — Playability smoke test: VCMI 1.7.5 headless AI game crashes -> "unknown"
+- **When:** 2026-12-05
+- **Step / branch:** Evaluation / main
+- **Action:** `VCMI_client.exe --headless --testmap "Maps/A Warm and Familiar Place"` (a classic map,
+  unmodified copy in VCMI's user Maps folder), once with the built-in server and once against a
+  separately started `VCMI_server.exe --port 3031` with `-d --serverport 3031`.
+- **Check:** both crash ~0.1 s after "Starting debug test with file": "Disaster happened. Attempt
+  to read from 0x30" in the MainGUI thread (and 0x98 in runNetwork). This happens on an original
+  classic map, so the crash is in VCMI's headless test-map path, not in our maps.
+- **Decision:** the task allows "unknown" when the headless game cannot run. Running without
+  `--headless` would open game windows on the desktop (too close to the GUI-automation ban, H4),
+  so it is not done. Building a patched VCMI is possible but costly; revisit only if time remains.
+  The smoke-test column says "unknown (VCMI headless test-map mode crashes, H19)".

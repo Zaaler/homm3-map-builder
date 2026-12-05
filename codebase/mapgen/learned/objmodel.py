@@ -5,11 +5,16 @@ Two representations (task Phase 2 compares them):
            mapgen.learned.objdata grid form). The layout (terrain, road, river) is always given.
   SetNet   transformer over object slots (token, x, y, owner, guard) of a crop plus the crop's
            layout as 4x4 patch tokens (given). Slots are sorted by (y, x); empty slots have token 0.
-Both hide each object item with probability t ~ U(0,1) behind MASK and predict it. Owner and guard
+Both hide each object item with probability t ~ U(0,1) behind MASK and predict it. Grid
+imbalance: the "empty" class of the token channels has loss weight 0.1 (EMPTY_WEIGHT). The
+weighted loss biases the model toward objects, so `grid_sample` adds log(1/EMPTY_WEIGHT) to the
+empty logit to restore calibration. Owner and guard
 (and for slots x, y) are scored only where the object exists. Conditions are the Phase 1 ones
 (model.CondEmbed: source, players, features, sketch, crop; dropped at 15% each).
 """
 import math
+
+import numpy as np
 
 import torch
 import torch.nn as nn
@@ -72,7 +77,10 @@ def grid_mask(objs, valid, t, classes):
     return tok, hide
 
 
-def grid_loss(model, b, p_drop=P_DROP, t=None, drop=None, weights=(1.0, 0.5, 0.5, 0.5)):
+EMPTY_WEIGHT = 0.1
+
+
+def grid_loss(model, b, p_drop=P_DROP, t=None, drop=None, weights=(1.0, 0.5, 0.5, 0.5), empty_weight=EMPTY_WEIGHT):
     objs, valid = b["objs"], b["valid"]
     B = objs.shape[0]
     if t is None:
@@ -85,7 +93,11 @@ def grid_loss(model, b, p_drop=P_DROP, t=None, drop=None, weights=(1.0, 0.5, 0.5
     for c in range(4):
         m = hide[:, c] & (exists if c >= 2 else torch.ones_like(exists))
         if m.any():
-            per.append(F.cross_entropy(logits[c].float().permute(0, 2, 3, 1)[m], objs[:, c][m]))
+            w = None
+            if c < 2 and empty_weight != 1.0:   # imbalance: ~70-95% of anchor tiles are empty
+                w = torch.ones(model.classes[c], device=objs.device)
+                w[0] = empty_weight
+            per.append(F.cross_entropy(logits[c].float().permute(0, 2, 3, 1)[m], objs[:, c][m], weight=w))
         else:
             per.append(logits[c].sum() * 0)
     return sum(w * p for w, p in zip(weights, per)), per
@@ -124,7 +136,10 @@ def grid_sample(model, tiles, valid, coords, sketch, cond, steps=48, temperature
         if i == steps - 1:
             reveal = hidden
         for c, n in enumerate(cls):
-            p = F.softmax(logits[c].float() / temperature, 1).permute(0, 2, 3, 1).reshape(-1, n)
+            lg = logits[c].float()
+            if c < 2 and EMPTY_WEIGHT != 1.0:
+                lg[:, 0] += float(np.log(1.0 / EMPTY_WEIGHT))   # undo the loss weighting's prior shift
+            p = F.softmax(lg / temperature, 1).permute(0, 2, 3, 1).reshape(-1, n)
             draw = torch.multinomial(p, 1, generator=g).view(B, H, W)
             tok[:, c] = torch.where(reveal[:, c], draw, tok[:, c])
     return tok

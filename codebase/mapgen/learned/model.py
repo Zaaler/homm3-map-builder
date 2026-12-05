@@ -4,8 +4,8 @@ Training hides each on-map (channel, tile) independently with probability t ~ U(
 token and the network predicts the hidden values (cross-entropy on hidden items only). Sampling
 starts fully hidden and reveals items step by step; fixed items (inpainting) stay fixed.
 
-Conditions (each dropped independently with probability p_drop = 0.15 during training, so any
-subset can be given at sampling and classifier-free guidance works on any of them):
+Conditions (each dropped independently with probability p_drop = 0.15 during training, and all
+together with probability 0.10 so the fully unconditional input used by guidance is common, H15):
   source (vcmi / classic / hota), players, feature vector (mapgen.features), 1/8 terrain sketch
   (per tile), crop (crop side / map side; with the per-tile map coordinates this gives crop
   position and size). Always given: underground, map size, per-tile coordinates and on-map flag.
@@ -31,6 +31,7 @@ MASK = [c + 1 for c in CLASSES]   # token index for hidden items, per channel
 NULL = {"source": 3, "players": 9, "sketch": 13}   # dropped-condition tokens
 SKETCH_PAD = 12
 P_DROP = 0.15
+P_DROP_ALL = 0.10   # extra: all droppable conditions dropped together (else seen at 0.15^5 only)
 DROPPABLE = ("source", "players", "features", "sketch", "crop")
 
 
@@ -305,10 +306,12 @@ def drop_conditions(b, p_drop=P_DROP, drop=None):
     B = sketch.shape[0]
     dev = sketch.device
 
+    joint = torch.rand(B, device=dev) < P_DROP_ALL   # all conditions at once (unconditional / CFG)
+
     def mask(k):
         if drop is not None:
             return drop.get(k, torch.zeros(B, dtype=torch.bool, device=dev))
-        return torch.rand(B, device=dev) < p_drop
+        return (torch.rand(B, device=dev) < p_drop) | joint
     m = mask("source")
     cond["source"] = torch.where(m, torch.full_like(cond["source"], NULL["source"]), cond["source"])
     m = mask("players")

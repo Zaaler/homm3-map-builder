@@ -1,0 +1,1599 @@
+{
+ "before_pass": 1,
+ "after_pass": 24,
+ "maps": 30,
+ "fail_before": {
+  "C2": 18,
+  "C6": 7,
+  "C7": 23,
+  "C9": 8,
+  "C1": 1,
+  "C3": 1,
+  "C4": 1,
+  "C5": 1,
+  "C10": 1
+ },
+ "fail_after": {
+  "C6": 6,
+  "C5": 1
+ },
+ "rows": {
+  "2 Friends.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 9,
+     "examples": [
+      "AvTCave.def: anchor outside the map",
+      "avchforx.def: anchor outside the map",
+      "AVXseey0.def: anchor outside the map"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 6,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": false,
+     "groups": 2
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 213
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 9",
+    "C6/C7 carve: removed 2 obstacles on level 0",
+    "C7 dropped 230 unreachable objects",
+    "C9 pruned 1 road tiles of dead ends"
+   ]
+  },
+  "Ascension.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 2,
+     "examples": [
+      "AVXboat2.def: terrain 2 not allowed",
+      "AVXboat1.def: terrain 2 not allowed"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 3,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": true,
+     "unreachable": 0
+    },
+    "C9": {
+     "ok": false,
+     "road_dead_ends": 1
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 2",
+    "C9 pruned 1 road tiles of dead ends"
+   ]
+  },
+  "Crime Cities.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 13,
+     "examples": [
+      "AVXboat1.def: terrain 5 not allowed",
+      "AVXboat1.def: terrain 3 not allowed",
+      "AVXboat2.def: terrain 4 not allowed"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 7,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 31
+    },
+    "C9": {
+     "ok": false,
+     "road_dead_ends": 3
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 13",
+    "C6/C7 carve: removed 1 obstacles on level 1",
+    "C7 dropped 29 unreachable objects",
+    "C9 pruned 3 road tiles of dead ends"
+   ]
+  },
+  "Darwin's Prize(Allies).h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": true,
+     "bad": 0,
+     "examples": []
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 4,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 38
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C6/C7 carve: removed 1 obstacles on level 0",
+    "C7 dropped 21 unreachable objects"
+   ]
+  },
+  "Discovery.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 3,
+     "examples": [
+      "AVXboat0.def: terrain 1 not allowed",
+      "AVXboat2.def: terrain 1 not allowed",
+      "AVXboat0.def: terrain 0 not allowed"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 3,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 6
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 3",
+    "C7 dropped 6 unreachable objects"
+   ]
+  },
+  "Fountain of Doom.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 5,
+     "examples": [
+      "AVAdlic0.def: terrain 0 not allowed",
+      "AVAwrek0.def: terrain 0 not allowed",
+      "AVAwrek0.def: terrain 0 not allowed"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 5,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 23
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 5",
+    "C6/C7 carve: removed 1 obstacles on level 1",
+    "C7 dropped 22 unreachable objects"
+   ]
+  },
+  "Gate to Hell.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": true,
+     "bad": 0,
+     "examples": []
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 8,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 8
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C6/C7 carve: removed 1 obstacles on level 0",
+    "C6/C7 carve: removed 1 obstacles on level 0",
+    "C7 dropped 7 unreachable objects"
+   ]
+  },
+  "Hobbit or There and Back Again.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 4,
+     "examples": [
+      "AvTCave.def: anchor outside the map",
+      "AVXmn8o0.def: anchor outside the map",
+      "AVXmn8o0.def: anchor outside the map"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 4,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": false,
+     "groups": 4
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 202
+    },
+    "C9": {
+     "ok": false,
+     "road_dead_ends": 7
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": false,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 4",
+    "C4 dropped 2 unpaired monoliths/gates",
+    "C6/C7 carve: removed 2 obstacles on level 0",
+    "C7 dropped 145 unreachable objects",
+    "C9 pruned 13 road tiles of dead ends",
+    "pass 2: C10 removed 6 border guards/gates without a keymaster tent",
+    "pass 2: C6/C7 carve: removed 12 obstacles on level 0",
+    "pass 2: C6/C7 carve: removed 1 obstacles on level 0",
+    "pass 2: C6/C7 carve: removed 6 obstacles on level 0",
+    "pass 2: C6/C7 carve: removed 4 obstacles on level 0",
+    "pass 2: C6/C7 carve: removed 3 obstacles on level 0",
+    "pass 2: C7 dropped 28 unreachable objects",
+    "pass 2: C9 pruned 1 road tiles of dead ends",
+    "pass 3: C10 removed 6 border guards/gates without a keymaster tent",
+    "pass 3: C9 pruned 1 road tiles of dead ends"
+   ]
+  },
+  "Infinite World.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 3,
+     "examples": [
+      "AVXboat0.def: terrain 3 not allowed",
+      "AVXtrek0.def: terrain 9 not allowed",
+      "AVMwndd0.def: terrain 9 not allowed"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 2,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 23
+    },
+    "C9": {
+     "ok": false,
+     "road_dead_ends": 33
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 3",
+    "C7 dropped 23 unreachable objects",
+    "C9 pruned 42 road tiles of dead ends"
+   ]
+  },
+  "Jedi Story.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 9,
+     "examples": [
+      "AVSlibr0.def: anchor outside the map",
+      "AVXboat1.def: terrain 6 not allowed",
+      "AVSutop0.def: anchor outside the map"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 7,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": false,
+     "groups": 7
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 1368
+    },
+    "C9": {
+     "ok": false,
+     "road_dead_ends": 2
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": false,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 9",
+    "C6 could not connect all starts (water or rock between them)",
+    "C6/C7 carve: removed 6 obstacles on level 0",
+    "C6/C7 carve: removed 2 obstacles on level 0",
+    "C6/C7 carve: removed 3 obstacles on level 1",
+    "C7 dropped 1359 unreachable objects",
+    "C9 pruned 24 road tiles of dead ends",
+    "pass 2: C10 removed 3 border guards/gates without a keymaster tent",
+    "pass 2: C6 could not connect all starts (water or rock between them)",
+    "pass 2: C6/C7 carve: removed 4 obstacles on level 1",
+    "pass 2: C7 dropped 1 unreachable objects",
+    "pass 3: C6 could not connect all starts (water or rock between them)"
+   ]
+  },
+  "Key to Victory.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": true,
+     "bad": 0,
+     "examples": []
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 2,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": true,
+     "unreachable": 0
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": true
+   },
+   "after_ok": true,
+   "log": []
+  },
+  "Kingdom for sale(allies).h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": true,
+     "bad": 0,
+     "examples": []
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 5,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 14
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C7 dropped 14 unreachable objects"
+   ]
+  },
+  "Kingdom for sale.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": true,
+     "bad": 0,
+     "examples": []
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 5,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 14
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C7 dropped 14 unreachable objects"
+   ]
+  },
+  "Knotty Quest 1.02.h3m": {
+   "before": {
+    "C1": {
+     "ok": false,
+     "bad_terrain": 0,
+     "road_river_off_land": 641
+    },
+    "C2": {
+     "ok": false,
+     "bad": 553,
+     "examples": [
+      "AVXwhrl0.def: terrain 9 not allowed",
+      "AVSbuoy0.def: terrain 4 not allowed",
+      "AVSbuoy0.def: terrain 4 not allowed"
+     ]
+    },
+    "C3": {
+     "ok": false,
+     "blocked_entrances": 241
+    },
+    "C4": {
+     "ok": false,
+     "unpaired": [
+      "(44, 1)"
+     ]
+    },
+    "C5": {
+     "ok": true,
+     "players": 4,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": false,
+     "groups": 4
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 544
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": false,
+   "log": [
+    "C1 removed road/river from 643 water/rock tiles",
+    "C2 swapped template of 0 objects, dropped 553",
+    "C3 dropped 42 objects covering entrances",
+    "C3 dropped 4 objects covering entrances",
+    "C4 dropped 4 unpaired monoliths/gates",
+    "C5 set 1 objects of players without a town to neutral",
+    "C10 removed 4 border guards/gates without a keymaster tent",
+    "C6 could not connect all starts (water or rock between them)",
+    "C7 dropped 520 unreachable objects",
+    "C9 pruned 8 road tiles of dead ends",
+    "pass 2: C4 dropped 1 unpaired monoliths/gates",
+    "pass 2: C6 could not connect all starts (water or rock between them)",
+    "pass 3: C6 could not connect all starts (water or rock between them)"
+   ]
+  },
+  "Noahs Ark.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 1,
+     "examples": [
+      "AVXboat2.def: terrain 2 not allowed"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 3,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": true,
+     "unreachable": 0
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 1"
+   ]
+  },
+  "Race for the Town.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": true,
+     "bad": 0,
+     "examples": []
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 5,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 29
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C6/C7 carve: removed 1 obstacles on level 0"
+   ]
+  },
+  "Realm of Chaos.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": true,
+     "bad": 0,
+     "examples": []
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 8,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 2
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C6/C7 carve: removed 1 obstacles on level 1"
+   ]
+  },
+  "Realm of ChaosA.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": true,
+     "bad": 0,
+     "examples": []
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 8,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 2
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C6/C7 carve: removed 1 obstacles on level 1"
+   ]
+  },
+  "Rediscovery.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 1,
+     "examples": [
+      "AVXseer0.def: anchor outside the map"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 4,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 3
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 1",
+    "C6/C7 carve: removed 1 obstacles on level 0",
+    "C7 dropped 3 unreachable objects"
+   ]
+  },
+  "Southern Cross.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 3,
+     "examples": [
+      "AVXboat2.def: terrain 2 not allowed",
+      "AVXboat2.def: terrain 2 not allowed",
+      "AVSwtch0.def: terrain 9 not allowed"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 5,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": true,
+     "unreachable": 0
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 3"
+   ]
+  },
+  "The Great Race.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": true,
+     "bad": 0,
+     "examples": []
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 4,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 6
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C7 dropped 6 unreachable objects",
+    "pass 2: C10 removed 2 border guards/gates without a keymaster tent"
+   ]
+  },
+  "The Labirynth.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 7,
+     "examples": [
+      "AVXboat2.def: terrain 1 not allowed",
+      "AVXboat0.def: terrain 1 not allowed",
+      "AVXboat0.def: terrain 1 not allowed"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 8,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": true,
+     "unreachable": 0
+    },
+    "C9": {
+     "ok": false,
+     "road_dead_ends": 1
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 7",
+    "C9 pruned 7 road tiles of dead ends"
+   ]
+  },
+  "Virtar Expansion.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": true,
+     "bad": 0,
+     "examples": []
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 8,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 27
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C6/C7 carve: removed 1 obstacles on level 1",
+    "C6/C7 carve: removed 1 obstacles on level 1",
+    "C6/C7 carve: removed 1 obstacles on level 1",
+    "C6/C7 carve: removed 2 obstacles on level 0",
+    "C7 dropped 18 unreachable objects"
+   ]
+  },
+  "Wayfarer(E).h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 8,
+     "examples": [
+      "AVXseey0.def: anchor outside the map",
+      "AVXboat2.def: terrain 5 not allowed",
+      "AVXseey0.def: anchor outside the map"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 7,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": false,
+     "groups": 7
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 906
+    },
+    "C9": {
+     "ok": false,
+     "road_dead_ends": 3
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": false,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 8",
+    "C6/C7 carve: removed 4 obstacles on level 0",
+    "C6/C7 carve: removed 3 obstacles on level 0",
+    "C6/C7 carve: removed 2 obstacles on level 0",
+    "C6/C7 carve: removed 8 obstacles on level 1",
+    "C6/C7 carve: removed 1 obstacles on level 0",
+    "C7 dropped 902 unreachable objects",
+    "C9 pruned 10 road tiles of dead ends",
+    "pass 2: C10 removed 9 border guards/gates without a keymaster tent"
+   ]
+  },
+  "[HotA] Beware of Demons!.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 1,
+     "examples": [
+      "avredtwr.def: terrain 9 not allowed"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 2,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": false,
+     "groups": 2
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 18
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": false,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 1",
+    "C6/C7 carve: removed 1 obstacles on level 0",
+    "C7 dropped 17 unreachable objects"
+   ]
+  },
+  "[HotA] Heritage of the Ancients.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": true,
+     "bad": 0,
+     "examples": []
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 3,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 9
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C7 dropped 9 unreachable objects"
+   ]
+  },
+  "[HotA] Marsh.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 3,
+     "examples": [
+      "AVWmon4.def: anchor outside the map",
+      "AVWmon3.def: anchor outside the map",
+      "AVWmon3.def: anchor outside the map"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 4,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": true,
+     "unreachable": 0
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 3"
+   ]
+  },
+  "[HotA] Mysterious Ways.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 1,
+     "examples": [
+      "avbone02.def: anchor outside the map"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 5,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": true,
+     "unreachable": 0
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 1"
+   ]
+  },
+  "[HotA] Seven Days.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": true,
+     "bad": 0,
+     "examples": []
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": false,
+     "players": 1,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": false,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 77
+    },
+    "C9": {
+     "ok": true,
+     "road_dead_ends": 0
+    },
+    "C10": {
+     "ok": false,
+     "border_guards_without_keymaster": 8
+    },
+    "ok": false
+   },
+   "after_ok": false,
+   "log": [
+    "C10 removed 8 border guards/gates without a keymaster tent",
+    "C7 dropped 1 unreachable objects"
+   ]
+  },
+  "[HotA] The Devil Is in the Detail.h3m": {
+   "before": {
+    "C1": {
+     "ok": true,
+     "bad_terrain": 0,
+     "road_river_off_land": 0
+    },
+    "C2": {
+     "ok": false,
+     "bad": 30,
+     "examples": [
+      "HAExit01.def: anchor outside the map",
+      "AVXtrek0.def: anchor outside the map",
+      "AVXprsn1.def: anchor outside the map"
+     ]
+    },
+    "C3": {
+     "ok": true,
+     "blocked_entrances": 0
+    },
+    "C4": {
+     "ok": true,
+     "unpaired": []
+    },
+    "C5": {
+     "ok": true,
+     "players": 8,
+     "orphan_owned": 0
+    },
+    "C6": {
+     "ok": true,
+     "groups": 1
+    },
+    "C7": {
+     "ok": false,
+     "unreachable": 8
+    },
+    "C9": {
+     "ok": false,
+     "road_dead_ends": 2
+    },
+    "C10": {
+     "ok": true,
+     "border_guards_without_keymaster": 0
+    },
+    "ok": false
+   },
+   "after_ok": true,
+   "log": [
+    "C2 swapped template of 0 objects, dropped 30",
+    "C4 dropped 1 unpaired monoliths/gates",
+    "C7 dropped 8 unreachable objects",
+    "C9 pruned 4 road tiles of dead ends"
+   ]
+  }
+ }
+}

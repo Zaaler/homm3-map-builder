@@ -10,9 +10,9 @@
 | Feature | Learned HoMM3 map generator for HotA 1.8.0 (masked discrete diffusion, pretrain on random maps, fine-tune on classic maps, preference input) |
 | Slug | `hota-diffusion` |
 | Phase | `EXECUTE` |
-| Active step | P1a small-scale check (running); P2.R repair; P2 object models (code written) |
-| Last result | H14: Phase 0 gate PASS (classic 334/334, random 1000/1000, autotiler 74/74, sizes 6/6) |
-| Last updated | 2026-12-05 12:40 |
+| Active step | P1b backbone comparison (running, ~5 h chain); Phase 2 tools in parallel on CPU |
+| Last result | H16: joint condition dropout cuts the P1a collapse (pairwise agreement 0.56 -> 0.42); H17 dwellings |
+| Last updated | 2026-12-05 13:25 |
 
 ## Status for the user (finished / running / failed / next)
 
@@ -20,19 +20,22 @@
   - Phase 0, gate passed (H14). Up-conversion/writer, round-trip, L1/L2 load check, autotiler,
     sizes up to 252, zones (H9), splits, records for every map, template vocabulary,
     `reports/phase0_audit.md`.
-  - Phase 1 code: pack (`<D>/pack/v2`, 75,513 levels), U-Net and DiT, 15% condition dropout,
-    LoRA, eval tool.
-  - Phase 2 code: object pack, grid and set models, repair pass (H13), generation pipeline.
-- **Running:** P1a, a U-Net on 72x72 surface random maps, terrain+road, 0.75 h
-  (`<D>/runs/p1a_unet72`).
+  - Phase 1 code: pack (`<D>/pack/v2`, 75,513 levels), U-Net and DiT, 15% independent + 10% joint
+    condition dropout, LoRA, eval tool. P1a (H15) and P1a2 (H16) small-scale checks.
+  - Phase 2 code: object pack, grid and set models, repair pass (H13: classic val 24/30 valid after
+    repair), generation pipeline, faction reassignment of towns + dwellings (H17).
+- **Running:** P1b chain (`<D>/runs_p1b.log`): U-Net pretrain 2 h -> DiT pretrain 2 h -> LoRA
+  fine-tune of each 0.5 h (`<D>/runs/p1_{unet,dit}_{pre,ft_lora}`). Started 13:20.
+- **Compute:** 1.27 GPU-h logged before P1b (`<D>/runs/compute.jsonl`); P1b adds ~5 h.
 - **Failed / incidents:**
   - B1 and B2 (GUI automation not permitted, H4).
   - The first full round-trip deadlocked, and the name vocabulary was overwritten once (H12).
     Both are fixed and the round-trip has been re-run.
+  - P1a sample collapse (H15), fixed by joint dropout (H16); first P1b run aborted (0.2 h).
 - **Next:**
-  - P1a eval (samples -> .h3m -> L1/L2).
-  - P1b: U-Net vs DiT, 2 h pretraining + 0.5 h fine-tuning each.
-  - Grid vs set object comparison.
+  - Pick the backbone by classic val loss, continue it as the main pretrain, LoRA vs full FT,
+    Phase 1 gate, `reports/phase1.md`.
+  - Grid vs set object comparison (needs the GPU after P1b).
 
 ## Goal
 
