@@ -106,7 +106,8 @@ def read_vmap(path):
         objects.append({"pos": [o["x"], o["y"], o.get("l", 0)], "template": tindex[key],
                         "type": o["type"], "subtype": o.get("subtype"),
                         "owner": PLAYERS.index(owner) if owner in PLAYERS else 255, "vcmi": o})
-    return {"header": {"size": S, "has_underground": len(levels) > 1, "vcmi": header,
+    return {"header": {"size": S, "has_underground": len(levels) > 1, "underground": len(levels) > 1,
+                       "vcmi": header,
                        "name": header.get("name")},
             "terrain": {"tiles": bytes(tiles)}, "templates": templates, "objects": objects,
             "format": "vmap"}

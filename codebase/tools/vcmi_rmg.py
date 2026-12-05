@@ -73,6 +73,9 @@ class Vcmi:
                 if C.c_uint32.from_address(rec).value == 0xE06D7363:
                     obj = C.c_void_p.from_address(rec + 32 + 8).value
                     what = C.c_void_p.from_address(obj + 8).value  # std::exception::_Data._What
+                    if not what:  # class overrides what(): call it (vtable slot 1)
+                        vt = C.c_void_p.from_address(obj).value
+                        what = C.CFUNCTYPE(C.c_void_p, C.c_void_p)(C.c_void_p.from_address(vt + 8).value)(obj)
                     self.last_error = C.string_at(what).decode("utf-8", "replace") if what else "?"
             except Exception:
                 pass
@@ -159,6 +162,7 @@ class Vcmi:
         self._set_teams = self.fn("?setTeamCount@CMapGenOptions@@QEAAXC@Z", None, P, C.c_int8)
         self._set_water = self.fn("?setWaterContent@CMapGenOptions@@QEAAXW4EWaterContent@2@@Z", None, P, C.c_int)
         self._set_monster = self.fn("?setMonsterStrength@CMapGenOptions@@QEAAXW4EMonsterStrength@2@@Z", None, P, C.c_int)
+        self._set_road = self.fn("?setRoadEnabled@CMapGenOptions@@QEAAXAEBVRoadId@@_N@Z", None, P, P, C.c_bool)
         self._set_tpl = self.fn("?setMapTemplate@CMapGenOptions@@QEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z", None, P, P)
         self._get_tpl = self.fn("?getMapTemplate@CMapGenOptions@@QEBAPEBVCRmgTemplate@@XZ", P, P)
         self._possible = self.fn("?getPossibleTemplates@CMapGenOptions@@QEBA?AV?$vector@PEBVCRmgTemplate@@V?$allocator@PEBVCRmgTemplate@@@std@@@std@@XZ", P, P, P)
@@ -182,11 +186,84 @@ class Vcmi:
         self.svc = self.alloc(4096)
         self._svc_ctor(self.svc)
 
+    # --- object id table ------------------------------------------------------
+    def _safe_qword(self, addr):
+        k32 = C.WinDLL("kernel32")
+        buf, n = C.c_uint64(), C.c_size_t()
+        ok = k32.ReadProcessMemory(C.c_void_p(k32.GetCurrentProcess()), C.c_void_p(addr), C.byref(buf), 8, C.byref(n))
+        return buf.value if ok else None
+
+    def _find_object_handler(self):
+        """LIBRARY->objtypeh: the GameLibrary member pointing at a CObjectClassesHandler
+        (found by its exported vtable, so no member offset is hard-coded)."""
+        vt = C.cast(self.lib["??_7CObjectClassesHandler@@6B@"], C.c_void_p).value
+        for off in range(0, 4096, 8):
+            p = C.c_void_p.from_address(self.gamelib + off).value
+            if p and p % 8 == 0 and self._safe_qword(p) == vt:
+                return p
+        raise RuntimeError("CObjectClassesHandler not found in GameLibrary")
+
+    @staticmethod
+    def _set_ints(set_addr):
+        """In-order values of an MSVC std::set<int-like> (node: left,parent,right,color,isnil,value@28)."""
+        head = C.c_void_p.from_address(set_addr).value
+        out = []
+
+        def walk(n):
+            while n and not C.c_bool.from_address(n + 25).value:
+                walk(C.c_void_p.from_address(n).value)
+                out.append(C.c_int32.from_address(n + 28).value)
+                n = C.c_void_p.from_address(n + 16).value
+        walk(C.c_void_p.from_address(head + 8).value)
+        return out
+
+    def object_ids(self):
+        """[(id, subid, typeName, subTypeName)] for every object type VCMI knows (core + mods).
+        id/subid are the .h3m object class/subclass numbers; the names are what .vmap files use."""
+        P = C.c_void_p
+        h = self._find_object_handler()
+        known = self.fn("?knownObjects@CObjectClassesHandler@@QEBA?AV?$set@VMapObjectID@@U?$less@VMapObjectID@@@std@@V?$allocator@VMapObjectID@@@3@@std@@XZ", P, P, P)
+        known_sub = self.fn("?knownSubObjects@CObjectClassesHandler@@QEBA?AV?$set@VMapObjectSubID@@U?$less@VMapObjectSubID@@@std@@V?$allocator@VMapObjectSubID@@@3@@std@@VMapObjectID@@@Z", P, P, P, C.c_int32)
+        handler_for = self.fn("?getHandlerFor@CObjectClassesHandler@@QEBA?AV?$shared_ptr@VAObjectTypeHandler@@@std@@VMapObjectID@@VMapObjectSubID@@@Z", P, P, P, C.c_int32, C.c_int32)
+        S = "?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+        type_name = self.fn("?getTypeName@AObjectTypeHandler@@QEBA" + S, P, P, P)
+        sub_name = self.fn("?getSubTypeName@AObjectTypeHandler@@QEBA" + S, P, P, P)
+        out = []
+        s = (C.c_char * 16)()
+        known(h, C.addressof(s))
+        for oid in self._set_ints(C.addressof(s)):
+            ss = (C.c_char * 16)()
+            try:
+                known_sub(h, C.addressof(ss), oid)
+            except OSError:
+                continue
+            for sub in self._set_ints(C.addressof(ss)):
+                sp = (C.c_void_p * 2)()
+                try:
+                    handler_for(h, C.addressof(sp), oid, sub)
+                except OSError:
+                    continue
+                if not sp[0]:
+                    continue
+                names = []
+                for f in (type_name, sub_name):
+                    st = (C.c_char * 32)()
+                    f(sp[0], C.addressof(st))
+                    names.append(self.read_std_string(C.addressof(st)))
+                out.append((oid, sub, names[0], names[1]))
+        return out
+
     # --- API -----------------------------------------------------------------
     def options(self, size=72, height=None, levels=1, players=RANDOM_SIZE, comp_players=RANDOM_SIZE,
-                teams=RANDOM_SIZE, water="random", monsters="random", template=None):
+                teams=RANDOM_SIZE, water="random", monsters="random", template=None, roads=(1, 2, 3)):
+        """roads: enabled road types (1 dirt, 2 gravel, 3 cobblestone). CMapGenOptions starts
+        with none, and then the RMG lays no roads at all; the editor's dialog enables all three
+        by default, so we do too."""
         opt = self.alloc()
         self._opt_ctor(opt)
+        for rid in roads:
+            rid_obj = C.c_int32(rid)  # RoadId is an int wrapper passed by const&
+            self._set_road(opt, C.addressof(rid_obj), True)
         self._set_w(opt, size)
         self._set_h(opt, height or size)
         self._set_lv(opt, levels)
@@ -311,7 +388,7 @@ def main():
     ap.add_argument("--list-templates", action="store_true")
     ap.add_argument("--jobs", type=int, default=1, help="parallel worker processes")
     ap.add_argument("--threaded", action="store_true",
-                    help="keep VCMI's thread pool (faster per map, not reproducible from the seed)")
+                    help="keep VCMI's thread pool (faster per map)")
     ap.add_argument("--worker", default=None, help=argparse.SUPPRESS)
     args = ap.parse_args()
 

@@ -18,7 +18,7 @@ python tools/vcmi_rmg.py --out ../output/vcmi_rmg/mixed --n 40 --size 0 --levels
 Options: `--size 36|72|108|144` (0 = random per map), `--levels 1|2|random`, `--players N`,
 `--water none|normal|islands|random`, `--monsters weak|normal|strong|random`,
 `--template NAME` (default: a random template that fits), `--jobs N` worker processes,
-`--threaded` (VCMI's thread pool: faster, but the seed no longer fixes the map). Anything not given
+`--threaded` (VCMI's thread pool: faster per map; maps are not reproducible from the seed in either mode). Anything not given
 stays random, like the game's random-map dialog. Each map is `<prefix>_<seed>.vmap`, with one line
 per map in `manifest.jsonl` (seed, size, levels, template, time, or the error).
 
@@ -30,7 +30,7 @@ per map in `manifest.jsonl` (seed, size, levels, template, time, or the error).
 | 40 maps, random size 36-144, random underground, `--jobs 4` | 40/40 OK in 52 s (34 templates); 144x144 with underground ~14 s single-threaded |
 | VCMI editor load (`tools/vcmi_load.py`) on a 144x144 and a 72x72+underground map | both loaded, no errors |
 | Rendered with `tools/render_map.py` sprites via `read_vmap` | surface and underground look right, footprints line up, no missing sprites |
-| Same seed twice | identical terrain and objects for most templates once single-thread mode is forced (header differs only by its timestamp). Some templates (seen: *South of Hell*) still vary between runs |
+| Same seed twice | first thought identical for most templates once single-thread mode is forced. **Re-checked 2026-12-05: not reproducible.** Most seeds give a different map on each run, even in fresh processes; see `docs/rmg_dataset.md` → Reproducibility |
 
 Rough throughput: ~1.3 s per map on average over mixed sizes with 4 workers, so ~65k maps a day.
 Most of the time goes to 144x144 maps.
@@ -64,7 +64,9 @@ packages (Boost, Qt5, SDL2, TBB, minizip...): several GB of downloads and probab
    `initializeFilesystem(false)` and `initializeLibrary()`. This is the editor's start-up from
    `mapeditor/mainwindow.cpp`. It reads the user's VCMI settings and enabled mods (HotA) and takes
    ~1.3 s, once per worker.
-3. For each map: `CMapGenOptions()` → setters → `CMapGenerator(opts, EditorCallback(nullptr), seed)`
+3. For each map: `CMapGenOptions()` → setters (including `setRoadEnabled` for dirt, gravel
+   and cobblestone: the options start with no road types and the RMG then lays no roads at all;
+   the editor's dialog enables all three by default) → `CMapGenerator(opts, EditorCallback(nullptr), seed)`
    → force `config.singleThread = true` → `generate()` → `EditorCallback::setMap(map)` (saving
    fails with "EditorCallback: map pointer is null" without it, as the editor also does this) →
    `CMapService::saveMap(map, path)` → delete the map.
@@ -113,7 +115,11 @@ class/subclass ids yet. `group` (obstacle vs. object, used for draw order) comes
 list of obstacle types. One object in the first test had an empty `animation`, and `render_map`
 drew a placeholder for it.
 
-## Next steps for the pretraining set
+## Pretraining dataset
+
+`tools/build_rmg_dataset.py` turns RMG maps into training layers; see `docs/rmg_dataset.md`.
+
+## Next steps for the pretraining set (as of the first write-up)
 
 1. Decide the mix of settings (sizes, underground share, water, templates). All 1.7.5 templates
    with HotA are available; `--list-templates` per size shows which fit.
