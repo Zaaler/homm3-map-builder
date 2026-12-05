@@ -1,115 +1,247 @@
 # History
 
-> Append-only. Newest entry at the bottom. Never delete an entry; if a later
-> discovery shows it was wrong, add `INVALIDATED by H<id>` (or `SUPERSEDED by H<id>`)
-> to its header line.
->
-> Entry types: `ATTEMPT` · `DISCOVERY` · `BRANCH-OPENED` · `BRANCH-CLOSED` ·
-> `REFORMULATE` · `VERIFY` · `FOLDIN`.
-> Use `templates/history-entry.md`. IDs are sequential: H1, H2, ...
+> Append-only. Never delete; tag entries INVALIDATED / SUPERSEDED with a pointer.
+> `<D>` = `C:\Users\ZackA\homm3-data`.
 
----
+### H1 — DECISION — load task v4; archive learned-terrain unverified
+- **When:** 2026-12-05T11:25-07:00
+- **Step / branch:** P0 / main
+- **Decision (user):** task v4 (`docs/task_v4.md`) is the feature definition; unattended mode.
+- **Action:** the previous feature `learned-terrain` (S1-S3 rule fixes done and committed, S4-S6
+  diffusion reformulated, S7 verify never run) is replaced. Its brain moved to
+  `archive/learned-terrain/` without fold-in (not verified); its rule fixes stay in the generator.
+- **Defaults taken (task leaves open):** compute limit 72 GPU-h (task default); 2 seeds per
+  configuration (compute cut rule 2; plan in STATE); Mamba not planned (cut rule 1). Data and runs
+  under `<D>` (outside OneDrive). Commit locally at phase milestones; never push.
+- **Prior compute:** smoke tests of the layout model, ~0.05 GPU-h.
+- **Outcome:** WORKED
 
-_No entries yet._
+### H2 — DISCOVERY — 4 HotA random maps, not ~50,000
+- **When:** 2026-12-05T11:25-07:00
+- **Step / branch:** P0.0 / main
+- **Check:** `find "GOG Galaxy/Games/HoMM 3 Complete/random_maps" -type f` -> 4 `.h3m` (208 KB);
+  `HotA_RMGTemplates/` 34 `.h3t`; `Maps/` 334 `.h3m` (+ Tutorial.tut, readme.txt).
+- **Learned:** under 1,000 random maps: the task opens a branch to automate HotA's RMG; if it closes
+  unfruitful, VCMI's RMG run headless supplies the random maps, labelled "vcmi". 49,991 VCMI maps
+  already exist (`<D>\rmg_pretrain\v1`, commit c772cdc).
+- **Pruned:** P0.0 added; branch B1 opened.
 
-### H1 — DISCOVERY — the user's render judgement, measured
-- **When:** 2026-12-04
-- **Step / branch:** FORMULATE / main
-- **Hypothesis / intent:** the three problems the user saw (roads short of entrances, guards not
-  with the treasure, novice terrain) are measurable from the map files.
-- **Action:** new `codebase/tools/placement_check.py`; read the road and guard code in
-  `mapgen/generate.py`.
-- **Check:** `python tools/placement_check.py ../samples --refs 150`
+### H3 — ATTEMPT — B1: drive HotA's random map generator from a script
+- **When:** 2026-12-05T11:25-07:00
+- **Step / branch:** P0.0 / B1
+- **Hypothesis / intent:** HotA's generator can be scripted (CLI, or GUI automation of the map
+  editor's random-map dialog), giving HotA-native random maps.
+- **Action / check:** (a) looked for a generator: `HotA_settings.ini` has a [Map Editor] block with
+  RMG Template, Player Count, Computer Count, Water, Monsters, so the editor has an RMG; the
+  executables and DLLs are packed (no readable strings), no command line. (b) `pip install
+  pywinauto` to drive the dialog: denied by the session's permission policy ("Undermining
+  Oversight"). Not worked around.
+- **Outcome:** FAILED
+- **Learned:** HotA RMG maps need desktop GUI automation, not available in this session.
+
+### H4 — BRANCH-CLOSED — B1 and B2 closed unfruitful (GUI automation not permitted)
+- **When:** 2026-12-05T11:26-07:00
+- **Step / branch:** P0.0, P0.1L / B1, B2
+- **Result:** B1 CLOSED-UNFRUITFUL (premise invalidated by H3b). B2 (script the HotA editor as load
+  check L3) needs the same GUI automation: closed without attempts.
+- **Pruned:** P0.0: random maps = 49,991 VCMI maps, source "vcmi"; every report starts with that
+  statement. Load check L3 dropped: delivered maps marked "not yet opened in HotA" with a one-line
+  manual instruction. Dead end recorded in KNOWLEDGE.md. P0.0 DONE.
+
+### H5 — ATTEMPT — P0.7 splits made first (needed before anything reads test maps)
+- **When:** 2026-12-05
+- **Step / branch:** P0.7 / main
+- **Hypothesis / intent:** splits must exist before field defaults, object library or autotiler
+  tables are harvested, so nothing is derived from classic test maps.
+- **Action:** `codebase/tools/make_splits.py`: exact duplicates (md5 of decompressed bytes: none)
+  and near-duplicates (same size, >= 0.75 of terrain tiles equal under one of 8 symmetries) grouped
+  with union-find; threshold from the measured gap (derivatives >= 0.90, likely relatives
+  0.75-0.81, unrelated <= 0.71). Stratified by size (S/M/L/XL/H+) x players (2/3-4/5-8), largest
+  remainder per stratum, seeded group order. Random: 2,000 of 49,991 VCMI maps held out by md5 of
+  the id.
+- **Check:** `python tools/make_splits.py` then `--check`
   ```
-  (median)            ent_road_town ent_road_mine pick_cluster pick_guard_near pick_behind_guard guard_useless
-  refs (150)          1.00          0.42          0.74         0.42            0.40              0.46
-  ours (6 samples)    0.00          0.00          0.57         0.34            0.36              0.58
-  refs p10-p90        0.71-1.00     0.00-0.89     0.48-0.88    0.25-0.64       0.19-0.67         0.20-0.75
+  classic test 34 / val 30 / train 270; 48 multi-map groups (105 maps), none split across sets
+  random_holdout 2000, random_train 47991   OK
   ```
 - **Outcome:** WORKED
-- **Learned:** roads end on the tile in front of every entrance and never on the entrance
-  itself (the road tree targets the approach tile y+1); mine spurs are skipped when any road
-  is within 3 tiles. `guard_object` puts the guard beside the approach tile, which blocks
-  nothing for pickups visitable from several sides; treasure is single items scattered with
-  `place_near`, so piles are rarer than on hand-made maps. Terrain needs a learned model (user).
-- **Pruned:** nothing (new feature).
+- **Learned:** the classic folder holds 68 HotA sub-9 maps (+4 sub-3, +3 sub-1): HotA's official
+  maps; 65 of the 80 maps in the HotA mod's map zips are byte-identical to classic maps.
 
-### H2 — DECISION — roads go to wood and ore mines, not every mine
-- **When:** 2026-12-04
-- **Step / branch:** FORMULATE / main
-- **Hypothesis / intent:** user: "The roads to mines are mostly just for wood and ore not
-  every mine." Checked on the references before changing the plan.
-- **Action:** probe by mine resource (scratch script) over all 334 `reference/maps`; then
-  `placement_check.ent_road_mine` restricted to sawmills and ore pits (mine subid 0 and 2).
-- **Check:** probe, then `python tools/placement_check.py ../samples --refs 150`
+### H6 — ATTEMPT — P0.1 up-conversion to HotA 1.8.0 (sub 9) by an upgrade codec
+- **When:** 2026-12-05
+- **Step / branch:** P0.1 / main
+- **Hypothesis / intent:** the codec describes the layout once, so re-encoding a parsed old map
+  under sub-9 features while supplying fields the old format lacks gives a faithful up-conversion
+  without a per-section converter.
+- **Action:** `h3m/upgrade.py` (UpgradeCodec, defaults = most common value per field path and
+  object class in 67 genuine HotA 1.8.0 maps from classic train/val + non-classic HotA mod maps;
+  bitmask growth rules; RoE 0xFF ids -> 0xFFFF; semantic conversions for hero exp, AB hero spell,
+  RoE seer quest), `h3m/canon.py` (canonical comparison). Target sub 9: every non-test sub-9 map
+  carries version 1.8.0 (HotA_Setup.ini: 1.8.0).
+- **Check:** upgrade -> encode -> decode -> compare(canonical(A), B) on classic train
   ```
-  road at/in front of entrance:  refs wood 0.36  ore 0.37 | mercury, sulfur, crystal, gems, gold 0.14-0.16
-                                 ours wood 0.76  ore 0.81 | others 0.02-0.07 (spurs already wood/ore only)
-  ent_road_mine (wood/ore, road ON the entrance, among those with a road within 4):
-                                 refs p10/p50/p90 0.00/0.62/1.00   ours 0.00
-  ```
-- **Outcome:** WORKED (the user is right; the generator already limits spurs to wood/ore)
-- **Learned:** the mine bug is only the missing entrance tile on wood/ore spurs, not missing roads.
-- **Pruned:** STATE criterion and PLAN S2 now cover wood/ore only; no new roads to other mines.
-
-### H3 — DECISION — rule fixes only for now
-- **When:** 2026-12-04
-- **Decision (user):** option 2: do S1-S3 (rules) now; hold the diffusion model (S4-S6) and the
-  PyTorch download.
-- **Pruned:** S4-S6 BLOCKED (held by the user); STATE phase EXECUTE.
-
-### H4 — ATTEMPT — S1 placement metrics in the dev loop
-- **When:** 2026-12-04
-- **Step / branch:** S1 / main
-- **Hypothesis / intent:** the dev loop shows the placement features next to the reference bands.
-- **Action:** `tools/realism_dev.sh` runs `placement_check.py <out> --refs 80` at the end.
-- **Check:** `bash tools/realism_dev.sh ../output/ltp/base 1` (baseline, generator at 46883be)
-  ```
-  ours: ent_road_town 0.00  ent_road_mine 0.00  pick_cluster 0.58  pick_guard_near 0.34
-        pick_behind_guard 0.40  guard_useless 0.60      (balance 6/6, gate 6/6, classifier 0.512)
+  first: equal 80 of 270 (resources lists overwritten: `k not in d` on a list tests values;
+         hero exp/spell and RoE quest structures differ)
+  after fixes: equal 270 of 270
   ```
 - **Outcome:** WORKED
-- **Pruned:** S1 DONE.
 
-### H5 — ATTEMPT — S2 roads into entrances
-- **When:** 2026-12-04
-- **Step / branch:** S2 / main
-- **Hypothesis / intent:** drawing the road onto the entrance tile when it reaches the tile in
-  front closes the one-tile gap; joining a sawmill/ore pit to a road passing within 3 tiles
-  (instead of skipping it) connects the remaining ones.
-- **Action:** `generate.py`: new `road_into_entrances` (towns, sawmills, ore pits: road copied
-  from the front tile onto the visit tile), called in `connect_everything` after the mine spurs;
-  the spur is skipped only when the road already passes the entrance.
-- **Check:** `bash tools/realism_dev.sh ../output/ltp/s2a 1`, render crops of M 4p entrances
+### H7 — DISCOVERY — VCMI loads genuine HotA 1.8 maps headless (load level L2 kept)
+- **When:** 2026-12-05
+- **Step / branch:** P0.1L / main
+- **Action:** `Vcmi.load_map` in `tools/vcmi_rmg.py`: CMapService::loadMap(buffer, size, name,
+  mod "core", encoding "CP1252", callback) in the installed VCMI_lib.dll; `tools/load_check.py`
+  (L1 strict re-parse incl. zero trailer, L2 in worker processes).
+- **Check:** the 4 HotA random maps (sub 6/7) + 6 classic: all load; a truncated file is
+  rejected ("Attempt to access invalid index 32 of type terrain"); garbage in the trailer is
+  accepted by VCMI (so L1 checks the trailer). Mod name "" fails with "Failed to find mod".
+- **Outcome:** WORKED
+- **Learned:** L2 = VCMI headless load is available and fast; recorded in KNOWLEDGE.
+
+### H8 — ATTEMPT — P0.1 single writer (object list -> HotA 1.8.0) and tables from non-test maps
+- **When:** 2026-12-05
+- **Step / branch:** P0.1 / main
+- **Hypothesis / intent:** one writer serves converted VCMI maps and generated maps: library
+  templates and default bodies (in-scope fields set), header from the towns.
+- **Action:** `mapgen/writer.py` (Obj, autotile, build_h3m, default_body, make_template,
+  classes_for_def); `tools/build_tables.py` rebuilt `library.json`/`header_defaults.json` (889
+  object types, 3,171 templates, from up-converted classic train/val + HotA random + non-classic
+  HotA mod maps) and `tiles.json` (304 maps; Highlands 586 / Wasteland 446 fine keys);
+  `tools/roundtrip_check.py`.
+- **Check:** `python tools/roundtrip_check.py --random 60`
   ```
-  ent_road_town 1.00  ent_road_mine 1.00 (band 0.00-1.00)   balance 6/6, gate 6/6, classifier 0.525
-  renders: dirt road runs under each castle gate
+  first: VCMI maps fail on highlandsWaterfalls/waterfalls (no h3m id in the vocabulary; its
+         sprites AVLwtf0x are class 139/17 in h3m maps) and HotA random maps fail L1 (the game
+         leaves non-zero trailer bytes, copied into B)
+  after fixes (sprite -> class fallback; writer always emits the 124-byte zero trailer):
+         hota 4/4, vcmi 56/56 equal + L1 + L2; Cove 29, Factory 23, Bulwark 24, Highlands 29, Wasteland 28 maps
+  ```
+- **Outcome:** WORKED (full run pending: H9)
+
+### H9 — DECISION — P0.4 zone layer: kept as derived graph for evaluation/preference; conditioning uses the 1/8 sketch
+- **When:** 2026-12-05
+- **Step / branch:** P0.4 / main
+- **Action:** `mapgen/zones.py` (walkable land minus permanent footprints and monster zones of
+  control, 8-connected components >= 12 tiles; guard/teleport edges; start zones);
+  `tools/zone_check.py --n 600 --render 20`.
+- **Check:**
+  ```
+  600 VCMI maps vs their template (land zones merged along unguarded/wide links):
+    major zones (>= 1% of level tiles): exact 0.335, within +-1 0.582, corr 0.719,
+    mean ratio 1.164 (expected mean 10.98, ours 10.45); all zones ratio 2.118
+  classic train/val: major mean 6.65, all-zones mean 39.89
+  renders (reports/phase0_zones/): regions follow guards, water and obstacle walls; dense
+    obstacle maps (War of the Mighty) give thin corridor-shaped zones, as walkable space really is
+  ```
+- **Outcome:** PARTIAL. The counts track the templates (corr 0.72), but they are not exact.
+  Zone ids are arbitrary labels: a denoiser cannot predict them per tile, and they would need
+  permutation-invariant losses.
+- **Decision (default, unattended):** do not diffuse zone ids. Use the zone graph statistics
+  (major-zone count, guard edges, start-zone sizes, reachability) in evaluation, the repair check
+  and the preference feature vector. Layout conditioning gets the task's fallback, the 1/8
+  terrain sketch.
+  Alternatives considered: a per-tile zone-boundary channel (rejected: thin corridors make it
+  noisy), and zone ids with Hungarian matching (rejected: cost, plus no evidence it helps).
+
+### H10 — ATTEMPT — P0.2 autotiler test and P0.5 sizes above 144
+- **When:** 2026-12-05
+- **Step / branch:** P0.2, P0.5 / main
+- **Action:**
+  - `tools/retile_check.py --vcmi 40`: keep the terrain/road/river types, drop every sprite view
+    and flip, recompute them with `mapgen.writer.autotile`, write the map and load-check it.
+  - `tools/sizes_check.py`: 180/216/252 maps, each with and without underground. They are tiled
+    from a 144 VCMI record, then go through autotiler, writer, re-read, zones and load check.
+- **Check:**
+  ```
+  retile: 74/74 types unchanged + L2 (classic val 30, HotA 4, VCMI 40)
+          exact sprite agreement 14-19% terrain, ~40% road/river: by design, sprites are sampled
+          per neighbour pattern; the original sprite is one the tables allow for its pattern in
+          86.7% (classic val), 88.4% (HotA), 80.0% (VCMI); unseen patterns 0-0.07%
+  sizes:  180/216/252 x {1,2} levels: 6/6 re-read identical + L2 (up to 18,316 objects)
+  a terrain-only map (no objects, no players) also loads at L2 (needed for the Phase 1 gate)
   ```
 - **Outcome:** WORKED
-- **Pruned:** S2 DONE.
+- **Learned:** large sizes need nothing special in reader/writer/autotiler/zones. Training at
+  sizes above 144 is left out: no classic data exists there, and memory and compute are better
+  spent at 36-144. Large maps will be made by sliding-window sampling and labelled extrapolated.
 
-### H6 — ATTEMPT — S3 guarded treasure piles in walled nooks
-- **When:** 2026-12-04
-- **Step / branch:** S3 / main
-- **Hypothesis / intent:** a guard only guards pickups (visitable from every side) when every
-  tile next to them is in its 3x3 zone of control or blocked; building that shape on purpose
-  gives hand-made guarded piles.
-- **Action:** `generate.py`: `place_pile` / `_pile_site` (PILE_SLOTS, PILE_FRONT, PILE_WALL):
-  guard tile g, 2-4 pickups on the 5 tiles behind and beside it, the 11-tile U around them
-  marked as zone border (filled by the existing wall pass), the 3 front tiles reserved; sites
-  that lean on existing walls (water, rock, zone border) score better. `populate`: each
-  valuable item (>= 2000, x1.5 in start zones) becomes a pile topped up with 1-3 cheap pickups,
-  guarded by value x zone strength; fallback to the old single item + `guard_object` when no
-  nook fits; cheap pickups are placed in groups of 1-3. First run: V6 warned on 10/12 maps, an
-  item on the second tile of a 2-tile monster template; fixed by skipping slots the guard covers.
-- **Check:** `bash tools/realism_dev.sh ../output/ltp/s3b 1 2` (12 maps), validate, vcmi_load
+### H11 — DECISION — Phase 1 model inputs, conditioning and backbones (defaults, unattended)
+- **When:** 2026-12-05
+- **Step / branch:** P1 / main
+- **Decision:**
+  - Channels are terrain, road and river only. The obstacle channel of the pre-task code moves
+    to Phase 2 (obstacles are objects).
+  - Levels are generated independently, with an underground flag.
+  - Conditions, each dropped independently at 15%: source (vcmi / classic / hota), players,
+    feature vector (`mapgen/features.py`, 21 values: terrain shares, rock, road, river, object
+    and monster density, towns, players, guard strength, mines, underground), the 1/8 terrain
+    sketch (per tile) and crop (crop side / map side). Always given: underground, size,
+    per-tile map coordinates plus on-map flag (these give the crop position).
+  - Batches mix crop 64 (40%), crop 96 (30%) and whole maps of one size bucket (30%; canvas 40,
+    72, 112, 144). Batch size is scaled so memory stays flat.
+  - Pretraining uses random maps only (VCMI train + 4 HotA). Fine-tuning uses 80% classic and
+    20% random per batch.
+  - Backbones: U-Net 27.9M params (~200 ms/step, batch 32 at crop 64) vs DiT on 4x4 patches,
+    d=384, 12 blocks, 30.0M params (~110 ms/step). DiT position comes from the map coordinates
+    (sin/cos), so it works at any size.
+  - LoRA: rank 16 on every Linear/Conv in the blocks; condition embeddings and head trainable
+    (2.7M / 2.2M trainable).
+  - Validation loss: source, players and crop given; features and sketch dropped. Mask ratios
+    0.25/0.5/0.75/1.0, crop 64 plus every whole-map size bucket. `classic_val` is the
+    early-stopping and selection metric (classic val split only).
+- **Alternatives considered:**
+  - Joint two-level generation: rejected for now, it doubles the channels and memory.
+  - Keeping obstacles in Phase 1: rejected, the task puts obstacles with objects.
+
+### H12 — DISCOVERY — two pipeline bugs found while running in parallel
+- **When:** 2026-12-05
+- **Step / branch:** P0.1 / main
+- **What:**
+  - **Deadlock.** The full round-trip hung inside `load_check.vcmi_check`: 6 workers at ~10 CPU-s
+    each, no progress for 30+ min. The parent wrote all ~220 paths to a worker's stdin before
+    reading its stdout. Once the worker's stdout pipe filled, both sides blocked. Small runs (60
+    maps) never fill the pipe. Fix: stdin is fed from a thread. The run restarted with 4 workers.
+  - **Overwritten file.** My new `tools/build_vocab.py` wrote to `mapgen/data/object_vocab.json`,
+    which is the existing VCMI<->h3m name vocabulary used by `h3m/layers.py`. The restarted
+    round-trip failed with `KeyError: 'tokens'`. Fix: the template vocabulary moved to
+    `mapgen/data/template_vocab.json` and the original was restored with `git checkout`. The VCMI
+    dataset encode had finished before the overwrite, so no records were affected.
+- **Learned:** before writing into `mapgen/data/`, check the name is free. Subprocess pipes must
+  be read while writing.
+
+### H13 — ATTEMPT — P2.R repair pass and its classic sanity baseline
+- **When:** 2026-12-05
+- **Step / branch:** P2.R / main
+- **Action:** `mapgen/repair.py` (rules C1-C8, check + repair) and `tools/repair.py` (--check / --fix).
+- **Check (classic val, 30 maps):**
   ```
-  (median, refs in brackets)  pick_cluster 0.73 (0.74)  pick_guard_near 0.46 (0.42)
-    pick_behind_guard 0.50 (0.38)  guard_useless 0.30 (0.42)   all inside p10-p90 on 12/12
-  ent_road_town 1.00  ent_road_mine 1.00
-  balance 12/12; design gate 12/12; classifier 0.554; validate 12/12 (V6 PASS 12); vcmi 12/12 errors []
-  S 3p underground seeds 1-6: balance 1/6 (same as before this feature: known limitation)
+  first version: C2 dropped 86-12,641 objects per map. Hand-made maps put decorations and overlays
+    on any terrain and anchor them up to 8 tiles past the edge -> C2 now checks only objects with
+    an entrance (anchor in the map, terrain allowed by the template)
+  C6 failed on maps whose starts are joined by sea -> on a level with a boat or shipyard, water
+    connects
+  final: raw 5/30 pass (C2 18, C7 17, C6 5, C1/C3/C4/C5 1 each); after repair 27/30
+    (left: C6 3 [teleport types not modelled], C4 1 [7 vs 6 gates], C5 1 [one-player map])
   ```
-- **Outcome:** WORKED
-- **Learned:** monster templates can cover the tile left of the monster as well.
-- **Pruned:** S3 DONE.
+- **Outcome:** WORKED (the rules are the Phase 2 validity checks; classic maps break them by design)
+
+### H14 — RESULT — Phase 0 gate: PASS
+- **When:** 2026-12-05
+- **Step / branch:** P0-GATE / main
+- **Check:** `python tools/roundtrip_check.py --classic --random 1000 --jobs 4` and `python tools/audit.py`
+  ```
+  classic 334/334 equal + L1 + L2 (100%); random 1000/1000 (996 VCMI + 4 HotA) equal + L1 + L2
+  new content among passing maps: Cove 472, Factory 443, Bulwark 420, Highlands 483, Wasteland 479
+  autotiler 74/74; sizes 180/216/252 6/6; audit reports/phase0_audit.md; no excluded maps
+  ```
+- **Outcome:** WORKED. Phase 0 gate passes, no fallbacks needed.
+- **Found in the audit:**
+  - 12 classic maps are larger than 144 (252: 9, 180: 2, 216: 1). The task says sizes above 144
+    are trained only from random maps, and there are no random maps above 144. So
+    `LayoutSet`/`ObjectSet` now cap training and validation levels at 144 (`max_size=144`).
+  - The classic maps use random-monster objects (classes 71-75, 162-164: 37k instances) that VCMI
+    maps never contain (VCMI resolves them to specific creatures). Magic clouds, kelp, holes,
+    favourable winds and events are also absent from VCMI. Only fine-tuning can teach these.
+  - 98.5% of classic maps use at least one out-of-scope feature (town customization 83%, timed
+    events 81%, seer huts 67%, ...).

@@ -1,0 +1,2903 @@
+{
+ "near_threshold": 0.75,
+ "groups": [
+  [
+   "[HotA] Divide et impera Allied.h3m",
+   "[HotA] Divide et impera.h3m"
+  ],
+  [
+   "[HotA] Face To Face.h3m",
+   "Elbow Room(Allies).h3m",
+   "Elbow Room.h3m",
+   "Monstery Slayer.h3m"
+  ],
+  [
+   "[HotA] Noble Nemesis (allies).h3m",
+   "[HotA] Noble Nemesis fact (allies).h3m",
+   "[HotA] Noble Nemesis.h3m"
+  ],
+  [
+   "[HotA] The Cataclysm (Allied).h3m",
+   "[HotA] The Cataclysm.h3m"
+  ],
+  [
+   "A Viking We Shall Go Allied.h3m",
+   "A Viking We Shall Go.h3m"
+  ],
+  [
+   "Arrogance Allied.h3m",
+   "Arrogance.h3m"
+  ],
+  [
+   "Back For Revenge - Allied.h3m",
+   "Back For Revenge.h3m"
+  ],
+  [
+   "Barbarian Breakout.h3m",
+   "Barbarian BreakoutA.h3m"
+  ],
+  [
+   "Battle of the Sexes Allied.h3m",
+   "Battle of the Sexes.h3m"
+  ],
+  [
+   "Beachen.h3m",
+   "Dungeon Ovelords.h3m"
+  ],
+  [
+   "Brave New World(Allies).h3m",
+   "Brave New World.h3m"
+  ],
+  [
+   "Carpe Diem - Allied.h3m",
+   "Carpe Diem.h3m"
+  ],
+  [
+   "Crimson and Clover.h3m",
+   "Crimson and CloverA.h3m"
+  ],
+  [
+   "Divided Loyalties.h3m",
+   "Divided LoyaltiesA.h3m"
+  ],
+  [
+   "Dragon Pass (Allies).h3m",
+   "Dragon Pass.h3m"
+  ],
+  [
+   "Dwarven Gold.h3m",
+   "Inheritance.h3m"
+  ],
+  [
+   "Dwarven Tunnels(Allies).h3m",
+   "Dwarven Tunnels.h3m"
+  ],
+  [
+   "Element Land - Allied.h3m",
+   "Element Land MINE.h3m",
+   "Element Land.h3m"
+  ],
+  [
+   "Emerald Isles.h3m",
+   "Emerald IslesA.h3m"
+  ],
+  [
+   "Gelea's Champions (Allies).h3m",
+   "Gelea's Champions.h3m"
+  ],
+  [
+   "Golems Aplenty Allied.h3m",
+   "Golems Aplenty.h3m"
+  ],
+  [
+   "Hell Bursts.h3m",
+   "Infernal Conquest.h3m"
+  ],
+  [
+   "Heroes of Might not Magic Allied.h3m",
+   "Heroes of Might not Magic.h3m"
+  ],
+  [
+   "Hoard(Allies).h3m",
+   "Hoard.h3m"
+  ],
+  [
+   "Island King Allied.h3m",
+   "Island King.h3m"
+  ],
+  [
+   "Kingdom for sale(allies).h3m",
+   "Kingdom for sale.h3m"
+  ],
+  [
+   "Land of Titans (Allied).h3m",
+   "Land of Titans.h3m"
+  ],
+  [
+   "Last Chance Allies.h3m",
+   "Last Chance.h3m"
+  ],
+  [
+   "Loss of Innocence(Allies).h3m",
+   "Loss of Innocence.h3m",
+   "Mazerunner.h3m",
+   "Warlords.h3m",
+   "WarlordsA.h3m"
+  ],
+  [
+   "Meeting in Muzgob(Allies).h3m",
+   "Meeting in Muzgob.h3m"
+  ],
+  [
+   "Merchant Princes Allied.h3m",
+   "Merchant Princes.h3m"
+  ],
+  [
+   "Monk's Retreat Allied.h3m",
+   "Monk's Retreat.h3m"
+  ],
+  [
+   "Myth and Legend.h3m",
+   "Myth and Legend333.h3m",
+   "Myth and Legendl.h3m",
+   "Pandora's Box .h3m"
+  ],
+  [
+   "Peaceful Ending - Allied.h3m",
+   "Peaceful Ending.h3m"
+  ],
+  [
+   "Pestilence Lake Allies.h3m",
+   "Pestilence Lake.h3m"
+  ],
+  [
+   "Race for the Town.h3m",
+   "The Great Race.h3m"
+  ],
+  [
+   "Realm of Chaos.h3m",
+   "Realm of ChaosA.h3m"
+  ],
+  [
+   "Reclamation Allied.h3m",
+   "Reclamation.h3m"
+  ],
+  [
+   "Resource War Allies.h3m",
+   "Resource War.h3m"
+  ],
+  [
+   "Rise of the Phoenix Allied.h3m",
+   "Rise of the Phoenix.h3m"
+  ],
+  [
+   "Rumble in the Bogs.h3m",
+   "Rumble in the BogsA.h3m"
+  ],
+  [
+   "Sangraal's Thief Allied.h3m",
+   "Sangraal's Thief.h3m"
+  ],
+  [
+   "South of Hell (Allies).h3m",
+   "South of Hell.h3m"
+  ],
+  [
+   "Step by Step (Allies).h3m",
+   "Step by Step.h3m"
+  ],
+  [
+   "Tale of two lands (Allies).h3m",
+   "Tale of two lands.h3m"
+  ],
+  [
+   "Thousand Islands (allies).h3m",
+   "Thousand Islands.h3m"
+  ],
+  [
+   "Tovar's Fortress (Allies).h3m",
+   "Tovar's Fortress.h3m"
+  ],
+  [
+   "War of the Mighty (Allies).h3m",
+   "War of the Mighty.h3m"
+  ]
+ ],
+ "links": [
+  [
+   "[HotA] Divide et impera Allied.h3m",
+   "[HotA] Divide et impera.h3m",
+   1.0
+  ],
+  [
+   "[HotA] Face To Face.h3m",
+   "Elbow Room(Allies).h3m",
+   1.0
+  ],
+  [
+   "[HotA] Face To Face.h3m",
+   "Elbow Room.h3m",
+   1.0
+  ],
+  [
+   "[HotA] Face To Face.h3m",
+   "Monstery Slayer.h3m",
+   0.912
+  ],
+  [
+   "[HotA] Noble Nemesis (allies).h3m",
+   "[HotA] Noble Nemesis fact (allies).h3m",
+   1.0
+  ],
+  [
+   "[HotA] Noble Nemesis (allies).h3m",
+   "[HotA] Noble Nemesis.h3m",
+   1.0
+  ],
+  [
+   "[HotA] Noble Nemesis fact (allies).h3m",
+   "[HotA] Noble Nemesis.h3m",
+   1.0
+  ],
+  [
+   "[HotA] The Cataclysm (Allied).h3m",
+   "[HotA] The Cataclysm.h3m",
+   1.0
+  ],
+  [
+   "A Viking We Shall Go Allied.h3m",
+   "A Viking We Shall Go.h3m",
+   1.0
+  ],
+  [
+   "Arrogance Allied.h3m",
+   "Arrogance.h3m",
+   1.0
+  ],
+  [
+   "Back For Revenge - Allied.h3m",
+   "Back For Revenge.h3m",
+   1.0
+  ],
+  [
+   "Barbarian Breakout.h3m",
+   "Barbarian BreakoutA.h3m",
+   1.0
+  ],
+  [
+   "Battle of the Sexes Allied.h3m",
+   "Battle of the Sexes.h3m",
+   1.0
+  ],
+  [
+   "Beachen.h3m",
+   "Dungeon Ovelords.h3m",
+   0.961
+  ],
+  [
+   "Brave New World(Allies).h3m",
+   "Brave New World.h3m",
+   1.0
+  ],
+  [
+   "Carpe Diem - Allied.h3m",
+   "Carpe Diem.h3m",
+   1.0
+  ],
+  [
+   "Crimson and Clover.h3m",
+   "Crimson and CloverA.h3m",
+   1.0
+  ],
+  [
+   "Divided Loyalties.h3m",
+   "Divided LoyaltiesA.h3m",
+   1.0
+  ],
+  [
+   "Dragon Pass (Allies).h3m",
+   "Dragon Pass.h3m",
+   1.0
+  ],
+  [
+   "Dwarven Gold.h3m",
+   "Inheritance.h3m",
+   0.768
+  ],
+  [
+   "Dwarven Tunnels(Allies).h3m",
+   "Dwarven Tunnels.h3m",
+   1.0
+  ],
+  [
+   "Elbow Room(Allies).h3m",
+   "Elbow Room.h3m",
+   1.0
+  ],
+  [
+   "Elbow Room(Allies).h3m",
+   "Monstery Slayer.h3m",
+   0.912
+  ],
+  [
+   "Elbow Room.h3m",
+   "Monstery Slayer.h3m",
+   0.912
+  ],
+  [
+   "Element Land - Allied.h3m",
+   "Element Land MINE.h3m",
+   1.0
+  ],
+  [
+   "Element Land - Allied.h3m",
+   "Element Land.h3m",
+   1.0
+  ],
+  [
+   "Element Land MINE.h3m",
+   "Element Land.h3m",
+   1.0
+  ],
+  [
+   "Emerald Isles.h3m",
+   "Emerald IslesA.h3m",
+   1.0
+  ],
+  [
+   "Gelea's Champions (Allies).h3m",
+   "Gelea's Champions.h3m",
+   1.0
+  ],
+  [
+   "Golems Aplenty Allied.h3m",
+   "Golems Aplenty.h3m",
+   1.0
+  ],
+  [
+   "Hell Bursts.h3m",
+   "Infernal Conquest.h3m",
+   0.757
+  ],
+  [
+   "Heroes of Might not Magic Allied.h3m",
+   "Heroes of Might not Magic.h3m",
+   1.0
+  ],
+  [
+   "Hoard(Allies).h3m",
+   "Hoard.h3m",
+   1.0
+  ],
+  [
+   "Island King Allied.h3m",
+   "Island King.h3m",
+   1.0
+  ],
+  [
+   "Kingdom for sale(allies).h3m",
+   "Kingdom for sale.h3m",
+   1.0
+  ],
+  [
+   "Land of Titans (Allied).h3m",
+   "Land of Titans.h3m",
+   1.0
+  ],
+  [
+   "Last Chance Allies.h3m",
+   "Last Chance.h3m",
+   1.0
+  ],
+  [
+   "Loss of Innocence(Allies).h3m",
+   "Loss of Innocence.h3m",
+   1.0
+  ],
+  [
+   "Loss of Innocence(Allies).h3m",
+   "Mazerunner.h3m",
+   0.787
+  ],
+  [
+   "Loss of Innocence(Allies).h3m",
+   "Warlords.h3m",
+   0.751
+  ],
+  [
+   "Loss of Innocence(Allies).h3m",
+   "WarlordsA.h3m",
+   0.751
+  ],
+  [
+   "Loss of Innocence.h3m",
+   "Mazerunner.h3m",
+   0.787
+  ],
+  [
+   "Loss of Innocence.h3m",
+   "Warlords.h3m",
+   0.751
+  ],
+  [
+   "Loss of Innocence.h3m",
+   "WarlordsA.h3m",
+   0.751
+  ],
+  [
+   "Mazerunner.h3m",
+   "Warlords.h3m",
+   0.905
+  ],
+  [
+   "Mazerunner.h3m",
+   "WarlordsA.h3m",
+   0.905
+  ],
+  [
+   "Meeting in Muzgob(Allies).h3m",
+   "Meeting in Muzgob.h3m",
+   1.0
+  ],
+  [
+   "Merchant Princes Allied.h3m",
+   "Merchant Princes.h3m",
+   1.0
+  ],
+  [
+   "Monk's Retreat Allied.h3m",
+   "Monk's Retreat.h3m",
+   1.0
+  ],
+  [
+   "Myth and Legend.h3m",
+   "Myth and Legend333.h3m",
+   1.0
+  ],
+  [
+   "Myth and Legend.h3m",
+   "Myth and Legendl.h3m",
+   1.0
+  ],
+  [
+   "Myth and Legend.h3m",
+   "Pandora's Box .h3m",
+   0.814
+  ],
+  [
+   "Myth and Legend333.h3m",
+   "Myth and Legendl.h3m",
+   1.0
+  ],
+  [
+   "Myth and Legend333.h3m",
+   "Pandora's Box .h3m",
+   0.814
+  ],
+  [
+   "Myth and Legendl.h3m",
+   "Pandora's Box .h3m",
+   0.814
+  ],
+  [
+   "Peaceful Ending - Allied.h3m",
+   "Peaceful Ending.h3m",
+   1.0
+  ],
+  [
+   "Pestilence Lake Allies.h3m",
+   "Pestilence Lake.h3m",
+   1.0
+  ],
+  [
+   "Race for the Town.h3m",
+   "The Great Race.h3m",
+   0.947
+  ],
+  [
+   "Realm of Chaos.h3m",
+   "Realm of ChaosA.h3m",
+   1.0
+  ],
+  [
+   "Reclamation Allied.h3m",
+   "Reclamation.h3m",
+   1.0
+  ],
+  [
+   "Resource War Allies.h3m",
+   "Resource War.h3m",
+   1.0
+  ],
+  [
+   "Rise of the Phoenix Allied.h3m",
+   "Rise of the Phoenix.h3m",
+   1.0
+  ],
+  [
+   "Rumble in the Bogs.h3m",
+   "Rumble in the BogsA.h3m",
+   1.0
+  ],
+  [
+   "Sangraal's Thief Allied.h3m",
+   "Sangraal's Thief.h3m",
+   1.0
+  ],
+  [
+   "South of Hell (Allies).h3m",
+   "South of Hell.h3m",
+   1.0
+  ],
+  [
+   "Step by Step (Allies).h3m",
+   "Step by Step.h3m",
+   1.0
+  ],
+  [
+   "Tale of two lands (Allies).h3m",
+   "Tale of two lands.h3m",
+   1.0
+  ],
+  [
+   "Thousand Islands (allies).h3m",
+   "Thousand Islands.h3m",
+   1.0
+  ],
+  [
+   "Tovar's Fortress (Allies).h3m",
+   "Tovar's Fortress.h3m",
+   1.0
+  ],
+  [
+   "War of the Mighty (Allies).h3m",
+   "War of the Mighty.h3m",
+   1.0
+  ],
+  [
+   "Warlords.h3m",
+   "WarlordsA.h3m",
+   1.0
+  ]
+ ],
+ "meta": [
+  {
+   "file": "2 Friends.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 6,
+   "md5": "7dbcae39e18f5db60d6c5d256de3641f"
+  },
+  {
+   "file": "500 Crystals.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "bc1cf432d2c02cddc39dee9d4dc46656"
+  },
+  {
+   "file": "[HotA] A Cold Day In Hell.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 4,
+   "md5": "25841957ed97316bdb395b60080c0163"
+  },
+  {
+   "file": "[HotA] A New Day Tomorrow.h3m",
+   "size": 180,
+   "levels": 2,
+   "players": 8,
+   "md5": "cd764e8f9167e20665c854a59a296da4"
+  },
+  {
+   "file": "[HotA] Air Supremacy.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 3,
+   "md5": "7e622fe97f78e6883ab539b4a7298137"
+  },
+  {
+   "file": "[HotA] Air Tyrants.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 2,
+   "md5": "997cba5d1040d04f51eceb4446d619d7"
+  },
+  {
+   "file": "[HotA] Around the Bay.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 4,
+   "md5": "147e35a288383b6b2159b28e04bdb98b"
+  },
+  {
+   "file": "[HotA] Barren Lands.h3m",
+   "size": 216,
+   "levels": 2,
+   "players": 8,
+   "md5": "da28feb937be743908da97a36c9ed74b"
+  },
+  {
+   "file": "[HotA] Bay of Broken Ships.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 2,
+   "md5": "76354d171507ce7cb4a2f8bc92d55f11"
+  },
+  {
+   "file": "[HotA] Before the Storm.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 8,
+   "md5": "fa19e7d093822004634f318e7b25c1b8"
+  },
+  {
+   "file": "[HotA] Beltway.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "424a3198f33266329710c162dcf55c0c"
+  },
+  {
+   "file": "[HotA] Beware of Demons!.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 3,
+   "md5": "c0fdeb626345c7c6f299d68b2c86ba60"
+  },
+  {
+   "file": "[HotA] Blazing Archipelago.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 4,
+   "md5": "5f398ba9ba3c9ecbf012ed1cd8d29d02"
+  },
+  {
+   "file": "[HotA] Broken Compass.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 7,
+   "md5": "de876cabf08ac28b8b846df27c7ff637"
+  },
+  {
+   "file": "[HotA] Captive.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 2,
+   "md5": "c1f1ccfda150d75347771ea99eade095"
+  },
+  {
+   "file": "[HotA] Carnival of the Abyss.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 5,
+   "md5": "ec75a47ed8889c2d44b0ecf90829f390"
+  },
+  {
+   "file": "[HotA] Carpe Jugulum.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 2,
+   "md5": "1ece8cdfc947994d8e3ab90f9e8828ac"
+  },
+  {
+   "file": "[HotA] Challenge.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 5,
+   "md5": "e0844ad400b4e507ff5ebb04f99d86e7"
+  },
+  {
+   "file": "[HotA] Claws.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 5,
+   "md5": "5beda0e6d6e2cb7a05371d7e69bd21ab"
+  },
+  {
+   "file": "[HotA] Daggerwin Valley.h3m",
+   "size": 180,
+   "levels": 2,
+   "players": 4,
+   "md5": "92c662e3d4bd89d4c49b1b6617952a71"
+  },
+  {
+   "file": "[HotA] Dead Man's Tales.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 3,
+   "md5": "c27fe98b96b2bf4c9078c807a3f4fde9"
+  },
+  {
+   "file": "[HotA] Divide et impera Allied.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 4,
+   "md5": "54ad2f5c65100a7cd6c3ee2e9e73fc52"
+  },
+  {
+   "file": "[HotA] Divide et impera.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 4,
+   "md5": "de4b6aae828361671e3f339adafe633e"
+  },
+  {
+   "file": "[HotA] Face To Face.h3m",
+   "size": 36,
+   "levels": 1,
+   "players": 2,
+   "md5": "0c98270a8aa47f06bbc2b84097399a12"
+  },
+  {
+   "file": "[HotA] Fiery Riches.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 8,
+   "md5": "20027fc09002dfdb8141eaac4a441838"
+  },
+  {
+   "file": "[HotA] Fortune Favors Fools.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 4,
+   "md5": "c1ddba648435abdbb8bfa71631bdbc91"
+  },
+  {
+   "file": "[HotA] From the Depths of Hell.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 8,
+   "md5": "f7a16a53df21a5c4f9bd38c3035a81c8"
+  },
+  {
+   "file": "[HotA] Gambit.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 8,
+   "md5": "ff84052b0298ce9c8f01cac2fe3dd3b4"
+  },
+  {
+   "file": "[HotA] Glorious Days.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 5,
+   "md5": "f05dfc6488c51b79c22141fb3bf2aa56"
+  },
+  {
+   "file": "[HotA] Gold Rush.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 3,
+   "md5": "b529c3d5655b3f9ce39af96079d2b655"
+  },
+  {
+   "file": "[HotA] Headhunting.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 5,
+   "md5": "d0bb131f42afa26437f4f36953d7348c"
+  },
+  {
+   "file": "[HotA] Heritage of the Ancients.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 3,
+   "md5": "63520f3f75af0ce92bec63f7ff0f705a"
+  },
+  {
+   "file": "[HotA] Ice Assault.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 5,
+   "md5": "c2dfef7d2522f5da65e197843991ec7a"
+  },
+  {
+   "file": "[HotA] In Defense.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 2,
+   "md5": "c3f2eb44a642bf60f4368b6db9e8ea83"
+  },
+  {
+   "file": "[HotA] Invasion.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 2,
+   "md5": "eb3b9bf34ee181e57c0cdefece2655ab"
+  },
+  {
+   "file": "[HotA] Island of Dust.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 4,
+   "md5": "0b150f7d728797467143462f492a642d"
+  },
+  {
+   "file": "[HotA] Just Win, Or Else.h3m",
+   "size": 36,
+   "levels": 1,
+   "players": 3,
+   "md5": "cce688ed388c817a7d54eaa3882719ee"
+  },
+  {
+   "file": "[HotA] Key To Victory - The Second Key.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 2,
+   "md5": "6415dad87da745b508a4a53b8feada3f"
+  },
+  {
+   "file": "[HotA] King of the Hill.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 8,
+   "md5": "586c5ed812c3cf09472d39c7baaec4ed"
+  },
+  {
+   "file": "[HotA] Long Road.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 2,
+   "md5": "439309c0b5b43b53199c9f6756997295"
+  },
+  {
+   "file": "[HotA] Maelstrom.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 6,
+   "md5": "776f04e4f7f3f275595e98a6f14cfc72"
+  },
+  {
+   "file": "[HotA] Marsh.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 4,
+   "md5": "24ab32aa3b60413898ebf2909db44b3f"
+  },
+  {
+   "file": "[HotA] Mysterious Ways.h3m",
+   "size": 36,
+   "levels": 1,
+   "players": 5,
+   "md5": "5efc0e790512a171fc3d37ac1dfde521"
+  },
+  {
+   "file": "[HotA] Noble Nemesis (allies).h3m",
+   "size": 252,
+   "levels": 2,
+   "players": 8,
+   "md5": "59c782f8f8e13bae112cc028134b6ecc"
+  },
+  {
+   "file": "[HotA] Noble Nemesis fact (allies).h3m",
+   "size": 252,
+   "levels": 2,
+   "players": 8,
+   "md5": "b982943d9adbf8a3e75a8de2d8ca14b8"
+  },
+  {
+   "file": "[HotA] Noble Nemesis.h3m",
+   "size": 252,
+   "levels": 2,
+   "players": 8,
+   "md5": "3dbe24ff746f62c8821c78ae2f451e36"
+  },
+  {
+   "file": "[HotA] Paradise Lost.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 5,
+   "md5": "4ce104074b5c7b811b2bf2c5b6cdcdd3"
+  },
+  {
+   "file": "[HotA] Perfect Equality.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "d56a84ed42243e18cadbc0d6bea00b4a"
+  },
+  {
+   "file": "[HotA] Pirate's Utopia.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 6,
+   "md5": "99778d679cca69b11a9983ed0beaa342"
+  },
+  {
+   "file": "[HotA] Province.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 4,
+   "md5": "aeb685c8c3bcba7b38baf8c994e4f259"
+  },
+  {
+   "file": "[HotA] Sails and Propellers.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 4,
+   "md5": "63dfb661ffa3e9c65c784c6b324b16e2"
+  },
+  {
+   "file": "[HotA] Scorched Earth.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 3,
+   "md5": "4e230b0f24334feeb0f02060fe6ff108"
+  },
+  {
+   "file": "[HotA] Seven Days.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 2,
+   "md5": "e3ca89cc06e58c68637b7f71d9ba2edb"
+  },
+  {
+   "file": "[HotA] Strait of Storms - Invasion.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "744e59bb5ff6654c31d67c32e128d2a4"
+  },
+  {
+   "file": "[HotA] Strait of Storms - Skirmish.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 2,
+   "md5": "e9958dc7b83d41bb20d4dfcc84e8f1ba"
+  },
+  {
+   "file": "[HotA] Strife in the Woods.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 7,
+   "md5": "3c39c6e03cfe46d2a2c8bd1579d57e0d"
+  },
+  {
+   "file": "[HotA] Talent Shortage.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 3,
+   "md5": "3181f4c0163a8d718df4c832267a86a9"
+  },
+  {
+   "file": "[HotA] Terra Incognita.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 3,
+   "md5": "e18f5fb6f4469caa635594709693dbfa"
+  },
+  {
+   "file": "[HotA] The Alliance.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 6,
+   "md5": "4cd3a97fcd4e04d0a5c860ef22abcea8"
+  },
+  {
+   "file": "[HotA] The Cataclysm (Allied).h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 5,
+   "md5": "4f10a6abc954170721440e433f64e4f6"
+  },
+  {
+   "file": "[HotA] The Cataclysm.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 5,
+   "md5": "8ac8ee1cb21f28d07576170b5d948df7"
+  },
+  {
+   "file": "[HotA] The Devil Is in the Detail.h3m",
+   "size": 252,
+   "levels": 2,
+   "players": 8,
+   "md5": "7fdf47256527eff2b66f54dc36e41b6d"
+  },
+  {
+   "file": "[HotA] The Great Wasteland.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "aae733292e720a3710ad25bb69f44069"
+  },
+  {
+   "file": "[HotA] Treasures of the Pyramid.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "449c9a3e387cbcb091bb9c1b0b417719"
+  },
+  {
+   "file": "[HotA] Trial of Flame.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 1,
+   "md5": "3cd5ba8798fe4015cddbffe5be99bea9"
+  },
+  {
+   "file": "[HotA] Upper Kingdom.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 2,
+   "md5": "ec260a6965b8a28a413a66adcf385ea2"
+  },
+  {
+   "file": "[HotA] Ville'de'Porte.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 3,
+   "md5": "27e5b3bc98b7141a86bda6c87cb4f95c"
+  },
+  {
+   "file": "[HotA] When Seas Were Deeper.h3m",
+   "size": 144,
+   "levels": 1,
+   "players": 8,
+   "md5": "8fc43f935bb956c4ea2814ebdbf38aee"
+  },
+  {
+   "file": "[HotA] With Sword and Fire.h3m",
+   "size": 36,
+   "levels": 1,
+   "players": 2,
+   "md5": "61a0e58a0ea2d8e7a6281af45ee47297"
+  },
+  {
+   "file": "A Barbarian's Story.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 8,
+   "md5": "222901ffe321ba18d64492df11c723af"
+  },
+  {
+   "file": "A Game of Thrones.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "5cedc0ab059c83db76ff70c411315101"
+  },
+  {
+   "file": "A Long Way.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "a419c8d364e68d59ca391f66ea5dbe4b"
+  },
+  {
+   "file": "A New Threat.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "b45cb870fdbb266c6f706c0c854dbc39"
+  },
+  {
+   "file": "A Song of Ice and Fire.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "bcc05cd35a93736923ddad9979511323"
+  },
+  {
+   "file": "A Viking We Shall Go Allied.h3m",
+   "size": 144,
+   "levels": 1,
+   "players": 6,
+   "md5": "637939babff85be77e952f2822011008"
+  },
+  {
+   "file": "A Viking We Shall Go.h3m",
+   "size": 144,
+   "levels": 1,
+   "players": 6,
+   "md5": "ab3b7214dd346269c3ce82cc9125b02f"
+  },
+  {
+   "file": "A Warm and Familiar Place.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 2,
+   "md5": "3b61004feaa3fa52e7eab4aefdeae18c"
+  },
+  {
+   "file": "A Wizards Tale.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "57f8c7b12d94cd6ff962d69a7269cd73"
+  },
+  {
+   "file": "Adventures of Jared Haret.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 3,
+   "md5": "a3e759345343bb9f62f4cd85a2728bd2"
+  },
+  {
+   "file": "All for One.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 3,
+   "md5": "a6d9269e65d38fe5d17744cb3a25b6a9"
+  },
+  {
+   "file": "Ambush.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "8e433a9ad41b17765b611b9214b0013a"
+  },
+  {
+   "file": "And One for All.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 4,
+   "md5": "4c94feeb42cefbdc5bb497e9633d14b2"
+  },
+  {
+   "file": "Arrogance Allied.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 4,
+   "md5": "8ed268ee8b77f7300140b8cce4c06c8c"
+  },
+  {
+   "file": "Arrogance.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 4,
+   "md5": "7c97567de529b13430a1ab43b54d493f"
+  },
+  {
+   "file": "Ascension.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 3,
+   "md5": "cd16b124851336d3df063a6542d5502a"
+  },
+  {
+   "file": "Audaciousness.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "cfaaeed78a3ed96104f03827f87df397"
+  },
+  {
+   "file": "Back For Revenge - Allied.h3m",
+   "size": 144,
+   "levels": 1,
+   "players": 8,
+   "md5": "3cca346411e0a2dc5eef13f728f40509"
+  },
+  {
+   "file": "Back For Revenge.h3m",
+   "size": 144,
+   "levels": 1,
+   "players": 8,
+   "md5": "3e57fb4eb42d12c91d103af99f01adbb"
+  },
+  {
+   "file": "Barbarian Breakout.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 4,
+   "md5": "cd7681b9e5169d45011a75cac6bb00bd"
+  },
+  {
+   "file": "Barbarian BreakoutA.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 4,
+   "md5": "9161b137579df008058a115786fca2f5"
+  },
+  {
+   "file": "Battle of the Sexes Allied.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 4,
+   "md5": "ebbb63a188582fdf92006b9f7b89733a"
+  },
+  {
+   "file": "Battle of the Sexes.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 4,
+   "md5": "336eecae952a703acbd796d828debfc7"
+  },
+  {
+   "file": "Beachen.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 5,
+   "md5": "5799af4b735064ce412dee6b98319112"
+  },
+  {
+   "file": "Bow of the Sharpshooter.h3m",
+   "size": 144,
+   "levels": 1,
+   "players": 1,
+   "md5": "a6ae18a3d9a6f7ee3c63ff5453c46e0a"
+  },
+  {
+   "file": "Brave New World(Allies).h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 8,
+   "md5": "083265e405a397910491cf4d44528fb1"
+  },
+  {
+   "file": "Brave New World.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 8,
+   "md5": "d285ab6e71613c7014ffdf5d23119a97"
+  },
+  {
+   "file": "Buried Treasure.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "b16d1ad038e2bfae48a355c465304045"
+  },
+  {
+   "file": "Carpe Diem - Allied.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 6,
+   "md5": "0cc27d70fb732f90378c0933db4dd116"
+  },
+  {
+   "file": "Carpe Diem.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 6,
+   "md5": "10cf9ad31ad2dcd40e45abb359cf082a"
+  },
+  {
+   "file": "Caught in the Middle.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 5,
+   "md5": "9a5b7bd4b4de145af9d5bec651f87e5c"
+  },
+  {
+   "file": "Challenge.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 8,
+   "md5": "116be8537c302143174e65fb23c0618b"
+  },
+  {
+   "file": "Charlatans.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 2,
+   "md5": "5c46cc31f0616decf894790c878cd91d"
+  },
+  {
+   "file": "Chasing a Dream.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 3,
+   "md5": "0b4dd76213559c08758ddee1d9dbe911"
+  },
+  {
+   "file": "Chunks Of War.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 7,
+   "md5": "a935f893fd74824cad1e5a96ba5ea376"
+  },
+  {
+   "file": "Clash of Kings 2.0.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "4f2f81a3d0702a050a373818ff81be6b"
+  },
+  {
+   "file": "Cold Therapy.h3m",
+   "size": 144,
+   "levels": 1,
+   "players": 2,
+   "md5": "55cce85a3f2bafd39ce869e31736804c"
+  },
+  {
+   "file": "Crapcore_bt_teams.h3m",
+   "size": 252,
+   "levels": 2,
+   "players": 8,
+   "md5": "816d10f9687f955b2873f2755a0c09a9"
+  },
+  {
+   "file": "Crime Cities.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "4431ce7f0c54f0564b4c79732ced9eb2"
+  },
+  {
+   "file": "Crimson and Clover.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "55eb54e7c0e42ae62f8eb28af2489ee7"
+  },
+  {
+   "file": "Crimson and CloverA.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "eec1267e955931952038659ea82edc80"
+  },
+  {
+   "file": "Darwin's Prize(Allies).h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "0667d026b688d6d2542cdc41249a1964"
+  },
+  {
+   "file": "Darwin's Prize.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 4,
+   "md5": "4e8a29d5e7010d62cb0b4359580ba088"
+  },
+  {
+   "file": "Dawn of War.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 6,
+   "md5": "baa3fa1666521c180c32a97233072d13"
+  },
+  {
+   "file": "Dead and Buried.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 3,
+   "md5": "aefec0fde289054b9cf4023224521bb2"
+  },
+  {
+   "file": "Deluge.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 3,
+   "md5": "dc7fb98a50c37056dfd5ec5f8158e95d"
+  },
+  {
+   "file": "Descent to Malkuth.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 8,
+   "md5": "4e83a8fec370a5453a0c4d21ad5df2c3"
+  },
+  {
+   "file": "Deserts and Tunnels.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 5,
+   "md5": "377cf64e4971241b477db1da791e55b8"
+  },
+  {
+   "file": "Discovery.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 3,
+   "md5": "6a77e4fa5712a5abaf59e856fa4033d5"
+  },
+  {
+   "file": "Divided And Hateful.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 8,
+   "md5": "ad7a682e98b9c96325a66a77e26b03b4"
+  },
+  {
+   "file": "Divided Loyalties.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "a6f3a158a4ba6d9d0b5724e827e8e484"
+  },
+  {
+   "file": "Divided LoyaltiesA.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "eec1e1fae76f9e752b34e81271541b85"
+  },
+  {
+   "file": "Dragon Orb.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "77ccf0e9bb9c03e6e9571f80af974c6d"
+  },
+  {
+   "file": "Dragon Pass (Allies).h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "36bcf7025ebc5ccd6ba243403db5dbb3"
+  },
+  {
+   "file": "Dragon Pass.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "f239b1106995c712d56893da09cebcdf"
+  },
+  {
+   "file": "Dune 2000.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 5,
+   "md5": "9a5f195e7e70cfbdb35d72fc69cf9d6e"
+  },
+  {
+   "file": "Dungeon Keeper.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 2,
+   "md5": "276df284d53443531ad3cc5eb82ac653"
+  },
+  {
+   "file": "Dungeon Ovelords.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 6,
+   "md5": "5c6a80fa25663537be41486234ae29ea"
+  },
+  {
+   "file": "Dwarven Gold.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 3,
+   "md5": "d952cc0f8120fbfb8539926687215cdb"
+  },
+  {
+   "file": "Dwarven Tunnels(Allies).h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "8a4b85b90b9a533bd301b7c1d89a8a25"
+  },
+  {
+   "file": "Dwarven Tunnels.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "a1676400e9cf409db187be41d03e93bb"
+  },
+  {
+   "file": "Elbow Room(Allies).h3m",
+   "size": 36,
+   "levels": 1,
+   "players": 6,
+   "md5": "97686e80bc0f2c09744f90a6dd9eb93a"
+  },
+  {
+   "file": "Elbow Room.h3m",
+   "size": 36,
+   "levels": 1,
+   "players": 6,
+   "md5": "151d1c446b74d18d1c111497c383a0f9"
+  },
+  {
+   "file": "Element Land - Allied.h3m",
+   "size": 252,
+   "levels": 2,
+   "players": 8,
+   "md5": "d0be4d0719e8d10448af3f31b103cad0"
+  },
+  {
+   "file": "Element Land MINE.h3m",
+   "size": 252,
+   "levels": 2,
+   "players": 8,
+   "md5": "2b6c14339448f5c8dcd59d77d1c4d44f"
+  },
+  {
+   "file": "Element Land.h3m",
+   "size": 252,
+   "levels": 2,
+   "players": 8,
+   "md5": "634d59ffd469a94b9b677e3f86857055"
+  },
+  {
+   "file": "Emerald Isles.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 4,
+   "md5": "7736cf249e5d5625d703e3ffc75caf79"
+  },
+  {
+   "file": "Emerald IslesA.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 4,
+   "md5": "bb570a8e6f47b1e7ef1bb0967ed6b6a0"
+  },
+  {
+   "file": "Endless Struggle.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "aab3313fccdc8d74da13b97ff8722ba7"
+  },
+  {
+   "file": "Epic.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 5,
+   "md5": "0f43db494a9df6ff9f24536b6f59ffff"
+  },
+  {
+   "file": "Eternal Love.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "58434714ba98627eaeda609e5fe77d0f"
+  },
+  {
+   "file": "Faeries.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 2,
+   "md5": "0bb5479cee07dc8beac7d00875328c36"
+  },
+  {
+   "file": "Fawn's Labyrinth MAS.h3m",
+   "size": 252,
+   "levels": 2,
+   "players": 8,
+   "md5": "05d5b344ee5d1c8683245589e5607fa6"
+  },
+  {
+   "file": "Fear the Teal.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 7,
+   "md5": "a37c372fb541669dae8fa3ac7d559321"
+  },
+  {
+   "file": "For Sale.h3m",
+   "size": 36,
+   "levels": 1,
+   "players": 3,
+   "md5": "8e3473ea29df93b4a3e5338a6072f226"
+  },
+  {
+   "file": "Fort Noxis.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 2,
+   "md5": "4fd5479560f7bce6ce5832023bc8797e"
+  },
+  {
+   "file": "Fountain of Doom.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 5,
+   "md5": "e59b974a56a43922830f967378c12e07"
+  },
+  {
+   "file": "Four Seasons.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 8,
+   "md5": "590272ece6c080cb110dc0d449cabe5f"
+  },
+  {
+   "file": "Free for All.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 8,
+   "md5": "71ebc8074ecab058ae001a2714291782"
+  },
+  {
+   "file": "Freedom.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 3,
+   "md5": "9cddcb3079b83925eb8598a6038b3cc1"
+  },
+  {
+   "file": "Fulfilling Destiny.h3m",
+   "size": 144,
+   "levels": 1,
+   "players": 5,
+   "md5": "4c6337037a725304c9e8216d73d8455c"
+  },
+  {
+   "file": "Gate to Hell.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "d8d5410fbf38cd85b807759f4179d481"
+  },
+  {
+   "file": "Gateway.h3m",
+   "size": 36,
+   "levels": 1,
+   "players": 4,
+   "md5": "9647a5667a30c28a5497e8837855b292"
+  },
+  {
+   "file": "Gelea's Champions (Allies).h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 5,
+   "md5": "628c21504aa4ef5bf8ebaf6b2704fb3e"
+  },
+  {
+   "file": "Gelea's Champions.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 5,
+   "md5": "7b67b653ea366b52f023f687c487a7f6"
+  },
+  {
+   "file": "Gelu the Necromancer.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 4,
+   "md5": "09832aa4013a81a2e7d988ff1de29fdb"
+  },
+  {
+   "file": "Goblins in the Pantry.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 3,
+   "md5": "fa4b04008d9e39c0d0cb5569a6c99d20"
+  },
+  {
+   "file": "Golden Harbour.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 5,
+   "md5": "b80b60743cacd459fec75081c673f9e3"
+  },
+  {
+   "file": "Golems Aplenty Allied.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "0dad2be57990cfe81560c9721db83dda"
+  },
+  {
+   "file": "Golems Aplenty.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "4a90185bb1588c8cdc2316ee0aa668d3"
+  },
+  {
+   "file": "Good to Go.h3m",
+   "size": 36,
+   "levels": 1,
+   "players": 4,
+   "md5": "228f5107fab43de234eb747d4e7fadf7"
+  },
+  {
+   "file": "Good Witch, Bad Witch.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 2,
+   "md5": "e18ee720d57ef56f9a661c0eee07e623"
+  },
+  {
+   "file": "Gorlam's Tentacle Swampland.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 2,
+   "md5": "cb7b7800a06006e5d64059c0ba51c788"
+  },
+  {
+   "file": "Grim Reaper.h3m",
+   "size": 144,
+   "levels": 1,
+   "players": 6,
+   "md5": "273baae58b75a33803ec17dca9c36fae"
+  },
+  {
+   "file": "Hatchet Axe and Saw.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 2,
+   "md5": "63117cf1a765752f3339aed040954ac3"
+  },
+  {
+   "file": "Hell Bursts.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "b2a88b6a32a52e5e978f574cb6d840c4"
+  },
+  {
+   "file": "Heroes of Might and Magic.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "45ecc50d07a5424e6a3aa633ca26af2a"
+  },
+  {
+   "file": "Heroes of Might not Magic Allied.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 6,
+   "md5": "f008a4c340c24ce8d0ee58647ef5bbbe"
+  },
+  {
+   "file": "Heroes of Might not Magic.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 6,
+   "md5": "0e9703b197109f06edebb27e3ce853d2"
+  },
+  {
+   "file": "Heroes.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "b29c653e2a198ef8b424edf62d262919"
+  },
+  {
+   "file": "Hoard(Allies).h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "5d9f57d78421fac843f7faf75f544473"
+  },
+  {
+   "file": "Hoard.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "22d4b1277207f7686ea00f8ed4cc6c00"
+  },
+  {
+   "file": "Hobbit or There and Back Again.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 4,
+   "md5": "3f25294ac9c87f28d43af7dc9997bb8b"
+  },
+  {
+   "file": "Hold the middle.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "6d621f21467dab577fca7eadc4f74c69"
+  },
+  {
+   "file": "Hugalonia.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "026d8bae72c643c4d63c98075cdddd14"
+  },
+  {
+   "file": "Infernal Conquest.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "d06b38f210ffd684888cd98c46faaa2c"
+  },
+  {
+   "file": "Infinite World.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 2,
+   "md5": "e3c633a388d463a6515cff332e1ca7ef"
+  },
+  {
+   "file": "Inheritance.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 3,
+   "md5": "a069c9f6d1f278ec96258b36ca555f03"
+  },
+  {
+   "file": "Iron to Bend.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 5,
+   "md5": "83fb907c69a48f5bf621309a419e05ec"
+  },
+  {
+   "file": "Irrational Hostility.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 4,
+   "md5": "659b38786452b91de72dc72739461cdf"
+  },
+  {
+   "file": "Island King Allied.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 7,
+   "md5": "c7044a8f5fa47817277d78ef101ad512"
+  },
+  {
+   "file": "Island King.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 7,
+   "md5": "291532ffe3874d09210df767389c60ae"
+  },
+  {
+   "file": "Island of Fire.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 1,
+   "md5": "c63ba324090356c921dee4ffc93c53b4"
+  },
+  {
+   "file": "Islands and Caves.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 6,
+   "md5": "a169bb745c1f266dbbcf1b1407434192"
+  },
+  {
+   "file": "Jedi Story.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "e5a3485eb7c1a6ea6c3b0b9b91c20764"
+  },
+  {
+   "file": "Jihad.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 7,
+   "md5": "306ae2159bd5da0e7e6a246e595b81d2"
+  },
+  {
+   "file": "Judgement Day.h3m",
+   "size": 36,
+   "levels": 1,
+   "players": 3,
+   "md5": "2c087a1ef798cd990d1b5175a7d1b223"
+  },
+  {
+   "file": "Just A Visit.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 4,
+   "md5": "1ba4eea5154e1ddd8801f444cf35bfc2"
+  },
+  {
+   "file": "Key to Victory.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 2,
+   "md5": "67986cccaed7b040f723cc5c93920060"
+  },
+  {
+   "file": "King of Pain.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 3,
+   "md5": "c61aeae777b1d374127bd68c770260f6"
+  },
+  {
+   "file": "Kingdom for sale(allies).h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 5,
+   "md5": "01c5e1ac3fe0470f6a97382ab396eff8"
+  },
+  {
+   "file": "Kingdom for sale.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 5,
+   "md5": "7f2a2fc3f1249400570594d2b76664da"
+  },
+  {
+   "file": "Knee Deep in the Dead.h3m",
+   "size": 36,
+   "levels": 1,
+   "players": 2,
+   "md5": "ecd51e2a3149adefdf14a8de2bc8ded5"
+  },
+  {
+   "file": "Knight of Darkness.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "8295fb3a62fe38f249a58c036b43056b"
+  },
+  {
+   "file": "Knotty Quest 1.02.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 4,
+   "md5": "759da6ba7da324ed4432cdcd6b3f11e0"
+  },
+  {
+   "file": "Land of Titans (Allied).h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 4,
+   "md5": "6ac9d3267ac5c5312c86076bf20604f5"
+  },
+  {
+   "file": "Land of Titans.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 4,
+   "md5": "d8b08fd0d1269caa8e28c694a7798946"
+  },
+  {
+   "file": "Last Chance Allies.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 4,
+   "md5": "711a2aa0d5280f87b566177a7a0b94b3"
+  },
+  {
+   "file": "Last Chance.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 4,
+   "md5": "9a9a65b26cbf97f7fae4261c3cbb5925"
+  },
+  {
+   "file": "Legends of Draggona.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 6,
+   "md5": "fcac006471ac0ab1226b566ef083f6af"
+  },
+  {
+   "file": "Legends of the Wasteland.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "757e5c97816e937be0e13b92acbcd191"
+  },
+  {
+   "file": "Long Journey.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "9e6c976ee7de0c8b0f7fcb7959498e9b"
+  },
+  {
+   "file": "Loss of Innocence(Allies).h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 6,
+   "md5": "fd99bd795a984da1323a9f71789ac5aa"
+  },
+  {
+   "file": "Loss of Innocence.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 6,
+   "md5": "8a6c476d806dcc811084f73f6930abed"
+  },
+  {
+   "file": "Lyramion.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "42dbd265418e98699644be65ecf02380"
+  },
+  {
+   "file": "Manifest Destiny.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 8,
+   "md5": "c41d7d42664bd9e97cca29ef0e710630"
+  },
+  {
+   "file": "Marshland Menace.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 5,
+   "md5": "6e02ddcec0f72e045736406a251a61b2"
+  },
+  {
+   "file": "Maze.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "318f682ea182d0b3a5e7aa204a693575"
+  },
+  {
+   "file": "Mazerunner.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 4,
+   "md5": "8c884807c447a93c4ceb67d50dad31e3"
+  },
+  {
+   "file": "Meeting in Muzgob(Allies).h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 8,
+   "md5": "7b6213c08b12a10468d1ef2b0d5ea27f"
+  },
+  {
+   "file": "Meeting in Muzgob.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 8,
+   "md5": "e9a9da7aed3844e2a2a69c76a05a583a"
+  },
+  {
+   "file": "Merchant Princes Allied.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 4,
+   "md5": "ef630c7b296abea2b9f2deb9357527fb"
+  },
+  {
+   "file": "Merchant Princes.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 4,
+   "md5": "ffe508b5d5b6d2f1d2c87635b7dae5ee"
+  },
+  {
+   "file": "Middletown.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 4,
+   "md5": "cb6f97a13cf2b830c3b1c68dacd1b347"
+  },
+  {
+   "file": "Monk's Retreat Allied.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 6,
+   "md5": "a351fbb69ccfbb594e6fa9529215bc7b"
+  },
+  {
+   "file": "Monk's Retreat.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 6,
+   "md5": "09f649bd869b7df126c3a4814bf502c7"
+  },
+  {
+   "file": "Monstery Slayer.h3m",
+   "size": 36,
+   "levels": 1,
+   "players": 2,
+   "md5": "39c2bd0d26d8d3153c251150886eaa5b"
+  },
+  {
+   "file": "Myth and Legend.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "6026a2a02de069f97501fe4a826d6845"
+  },
+  {
+   "file": "Myth and Legend333.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "6db2339aea2417ad7e647b65d9433072"
+  },
+  {
+   "file": "Myth and Legendl.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "c1b2d1690e27ed14465492634c173148"
+  },
+  {
+   "file": "Nexus Polaris.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "7a4dffc46583edf7b8bd57bb100b32f0"
+  },
+  {
+   "file": "No Way Back.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "ccd5ed280469ba047383f2b153615525"
+  },
+  {
+   "file": "Noahs Ark.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 3,
+   "md5": "2cd664771ccd4ef8d9d6daf8d36bf444"
+  },
+  {
+   "file": "One Bad Day - Allied.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 4,
+   "md5": "bdacd0e57979b99f8d51838c02c481c8"
+  },
+  {
+   "file": "Overthrow Thy Neighbors.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 3,
+   "md5": "f50ca8a7e5c6fa576129e62d4a60acd4"
+  },
+  {
+   "file": "Pandora's Box .h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 5,
+   "md5": "a9d0d3b1f4057b58e6aa9e92b864776c"
+  },
+  {
+   "file": "Passage 2.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 5,
+   "md5": "8c92729a77ad7a6728282afea9896ef2"
+  },
+  {
+   "file": "Peaceful Ending - Allied.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 6,
+   "md5": "9f6146b644716d9dcb0c04ba2c55734d"
+  },
+  {
+   "file": "Peaceful Ending.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 6,
+   "md5": "4267608b7e5656db779540215eb4643f"
+  },
+  {
+   "file": "Peacemaker.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 5,
+   "md5": "f1553eae42f3628866f0981855f267f2"
+  },
+  {
+   "file": "Pestilence Lake Allies.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 3,
+   "md5": "eba5b66cd2d1af630ba88854a88f78e4"
+  },
+  {
+   "file": "Pestilence Lake.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 3,
+   "md5": "b6d51665623ff5c420524ea880fbe3e3"
+  },
+  {
+   "file": "Pirates of the Caribbean.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "1dfd214847bf57e492d0ccc806184876"
+  },
+  {
+   "file": "Pirates.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 5,
+   "md5": "fe7dca8053abda1104b515cc5efcd3e1"
+  },
+  {
+   "file": "Race for Ardintinny.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 5,
+   "md5": "5bce4a34c437e2e986f8b8ca5115a8ed"
+  },
+  {
+   "file": "Race for the Town.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 5,
+   "md5": "80812d38462415447cdf3a8d3c4c6fd5"
+  },
+  {
+   "file": "Ragnar's Quest III.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "a9687ff34ed7c0b66423726a1fe87fa9"
+  },
+  {
+   "file": "Ray of light.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 5,
+   "md5": "9fece392fb523d7157ae7c7e92790670"
+  },
+  {
+   "file": "Ready or Not.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 3,
+   "md5": "4bd701c8b96c1403bc6a20e30722f7c5"
+  },
+  {
+   "file": "Realm of Chaos.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 8,
+   "md5": "03194cb215b1bb3907323cdfa46c191c"
+  },
+  {
+   "file": "Realm of ChaosA.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 8,
+   "md5": "d2436b93a287edd2f3c45a3aff2852ef"
+  },
+  {
+   "file": "Rebellion.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 3,
+   "md5": "84d3a6c2cebb16491867d2c64b36b45d"
+  },
+  {
+   "file": "Reclamation Allied.h3m",
+   "size": 144,
+   "levels": 1,
+   "players": 7,
+   "md5": "33ec2f22774cf5c6047adbe23545cb6a"
+  },
+  {
+   "file": "Reclamation.h3m",
+   "size": 144,
+   "levels": 1,
+   "players": 7,
+   "md5": "5855723e5770696d19adeb81aa37fb42"
+  },
+  {
+   "file": "Rediscovery.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "6dffd9a3186f5bfba792a82620f2868e"
+  },
+  {
+   "file": "Resource War Allies.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 6,
+   "md5": "65b80f7db03c223bab68a9b77de2b00d"
+  },
+  {
+   "file": "Resource War.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 6,
+   "md5": "bbd2f8b184ee07bbc72bccb5ea8951fa"
+  },
+  {
+   "file": "Return The Dragon Father Power.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 6,
+   "md5": "7a7cf02cea21a23af4901b8ea53e5500"
+  },
+  {
+   "file": "Rise of the Phoenix Allied.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 4,
+   "md5": "82d160fded3b7de3c218dbc4ffb0c2db"
+  },
+  {
+   "file": "Rise of the Phoenix.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 4,
+   "md5": "a99341d51cbdc6cba9d08aea098988fe"
+  },
+  {
+   "file": "Rumble in the Bogs.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 5,
+   "md5": "fdc72e2d0a264ec6ea359e54ecaf6a29"
+  },
+  {
+   "file": "Rumble in the BogsA.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 5,
+   "md5": "9b7a3afec61b8a625d7485d367116324"
+  },
+  {
+   "file": "Sandro's Revenge.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 6,
+   "md5": "f4f3736f4f3c1dcb5889a2c622255694"
+  },
+  {
+   "file": "Sands of Blood.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 4,
+   "md5": "871735e93ccd1c12328015016379bde4"
+  },
+  {
+   "file": "Sangraal's Thief Allied.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 7,
+   "md5": "d8043c5e929d02d3a8eba7ba76740e10"
+  },
+  {
+   "file": "Sangraal's Thief.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 7,
+   "md5": "255c98ac1ff198bfbdb73f2d728e5790"
+  },
+  {
+   "file": "Scars of Old Wars.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "8b221ecbac9874c9aa4978cbeeb084d6"
+  },
+  {
+   "file": "Search for the Grail.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "26fe3ff96a82e17b17c0bc0a37e3e3e3"
+  },
+  {
+   "file": "Seek and Destroy.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 2,
+   "md5": "5947cf14c2bdcd0bf66a63c467c5bf06"
+  },
+  {
+   "file": "Seekers of Eternity.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "fbbe0053b062f99ee67a88c7e0d9673c"
+  },
+  {
+   "file": "Serpents Treasure.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 7,
+   "md5": "dc7585821e0f922f75b8f682fcc5b167"
+  },
+  {
+   "file": "Shadow Valleys.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 5,
+   "md5": "0d7988baa38daf9480167f4d54161207"
+  },
+  {
+   "file": "Slay the Beast.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 3,
+   "md5": "45e2ecf402b1a893d3421745df84e884"
+  },
+  {
+   "file": "Smell of War.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "a6dec8c1f288e2e06eb757d172fa42f8"
+  },
+  {
+   "file": "South of Hell (Allies).h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 3,
+   "md5": "90c74199556b7489eadbb5737c3fe7a4"
+  },
+  {
+   "file": "South of Hell.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 3,
+   "md5": "11529fc716b9bd1f42d1996100eb2be2"
+  },
+  {
+   "file": "Southern Cross.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 5,
+   "md5": "d8324796ba9c88c87dd84e85999c2863"
+  },
+  {
+   "file": "Step by Step (Allies).h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 6,
+   "md5": "6c63f9a494feb2c4f920f3765632eeb9"
+  },
+  {
+   "file": "Step by Step.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 6,
+   "md5": "2a6f286594ce224dfec6c6f99cfe1ad4"
+  },
+  {
+   "file": "Story of the Fool.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 8,
+   "md5": "afd7979655a27135e0f179b7780349cf"
+  },
+  {
+   "file": "Tale of two lands (Allies).h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 4,
+   "md5": "caacabdcef14ae468e03b8f69ab5d8bf"
+  },
+  {
+   "file": "Tale of two lands.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 4,
+   "md5": "e10b648bf2a9823f3b4807e755b7b95e"
+  },
+  {
+   "file": "Terrible Rumor.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 6,
+   "md5": "7f9a2f0da463cc33b4406ea094238617"
+  },
+  {
+   "file": "Test for Brave.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "e37406615e3bacc6b64909f19bffebc6"
+  },
+  {
+   "file": "The  Empire of the World.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "5c63b5e58a2ee0ee80d1433e651f1763"
+  },
+  {
+   "file": "The Battle of Daeyan's Ford.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 6,
+   "md5": "05a1d1b6a1ecc4ac814af65380db1ebd"
+  },
+  {
+   "file": "The Big Map.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 6,
+   "md5": "55d82ce9ff0d0527ee9cb884bd813f2a"
+  },
+  {
+   "file": "The Challenge.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 3,
+   "md5": "967f8883950bb50dcfb78c0056a84f77"
+  },
+  {
+   "file": "The Daywalker.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 7,
+   "md5": "f8df7e11689bbf871b00e9cf34dc25a3"
+  },
+  {
+   "file": "The Divide.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 2,
+   "md5": "4bb38980b6e76be51dff96daa2d16060"
+  },
+  {
+   "file": "The Dragon Father.h3m",
+   "size": 144,
+   "levels": 1,
+   "players": 1,
+   "md5": "7e7b988913727f49c10113e857f443d3"
+  },
+  {
+   "file": "The Dragon Shadow.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 8,
+   "md5": "a413a424bedd128b140f795e167aa889"
+  },
+  {
+   "file": "The Fall of Atlantis.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 7,
+   "md5": "c6466001cbdd8dbcf593fa529745a12e"
+  },
+  {
+   "file": "The Final Test.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "48e6b7e81c7e44cebf091473803b1bd0"
+  },
+  {
+   "file": "The Five Rings.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 6,
+   "md5": "8da26bd8d6abdc603108f6df98ca0771"
+  },
+  {
+   "file": "The Forgotten River.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "546423f0a7a4180d206fcd84401aaad7"
+  },
+  {
+   "file": "The Four Elements.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "f16c97fa84eb8605bdb0f0a3b8262526"
+  },
+  {
+   "file": "The Gauntlet.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 6,
+   "md5": "50b4c9c2fc4cc5f92a678263dc89d014"
+  },
+  {
+   "file": "The Gholam.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 5,
+   "md5": "e3f7d6abbd6ce608b57c7cd1ca1dddac"
+  },
+  {
+   "file": "The Great Race.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 4,
+   "md5": "2669f69701b0cf0b7ef1cf1989cda6df"
+  },
+  {
+   "file": "The Kingdom of Mirkwood.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "ff1594d3d4a2e05834bc27f66f0f42b6"
+  },
+  {
+   "file": "The Labirynth.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "3064a810e37dcaaaa687f933efae9dfd"
+  },
+  {
+   "file": "The Lands of Long time Ago.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 7,
+   "md5": "ccac202ce8278a01de728c85f4429112"
+  },
+  {
+   "file": "The Longest Quest.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "1e5d40ba1f8e17cf4d9e489d8360db74"
+  },
+  {
+   "file": "The Mandate of Heaven.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 5,
+   "md5": "a287ca9adaabcf29fdb980e73c3803ef"
+  },
+  {
+   "file": "The Map.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 4,
+   "md5": "da3347b780f1b508042c86307963dddb"
+  },
+  {
+   "file": "The Newcomers.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 4,
+   "md5": "a24708e64fe70879cc12bd8bffa69b34"
+  },
+  {
+   "file": "The Rebirth.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 3,
+   "md5": "5ef75dbb6aba350993fc092429f28447"
+  },
+  {
+   "file": "The World Turns.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "25ccf8cbb996407a9a36e284f68e97e6"
+  },
+  {
+   "file": "There Be Dragons.h3m",
+   "size": 144,
+   "levels": 1,
+   "players": 8,
+   "md5": "8c3bd1e06ac602075fcada1125f24694"
+  },
+  {
+   "file": "This is Legion 7 Chaos.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "68e9ffe189e22690396c89aeb7141fd6"
+  },
+  {
+   "file": "Thousand Islands (allies).h3m",
+   "size": 144,
+   "levels": 1,
+   "players": 7,
+   "md5": "2d9552132dc157a73ae3ea658682e2af"
+  },
+  {
+   "file": "Thousand Islands.h3m",
+   "size": 144,
+   "levels": 1,
+   "players": 4,
+   "md5": "78490e226e897d4ef121687930d3b2df"
+  },
+  {
+   "file": "Threesome.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 3,
+   "md5": "61429e4f46df6287aa3ccb5ca48c836f"
+  },
+  {
+   "file": "Time's Up.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 7,
+   "md5": "27c4d5122e3df0bf57e70f7fdb707a55"
+  },
+  {
+   "file": "Titans Winter.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 6,
+   "md5": "69511b32280c318de693dbdb37416a3a"
+  },
+  {
+   "file": "Too Many Monsters.h3m",
+   "size": 36,
+   "levels": 1,
+   "players": 4,
+   "md5": "dacf2efeebb5e90a4bb6b3e5930ac378"
+  },
+  {
+   "file": "Total War 1.1.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "350dbc969586c821d25f5fd370e4d166"
+  },
+  {
+   "file": "Tovar's Fortress (Allies).h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 5,
+   "md5": "b0167a9c8994d00e8a4150d1d35b78aa"
+  },
+  {
+   "file": "Tovar's Fortress.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 5,
+   "md5": "fecf01b7f0301f395f7249de032eb4e2"
+  },
+  {
+   "file": "Tradewinds.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 7,
+   "md5": "34601268fdb9fc7bb5a11c30d9d31de8"
+  },
+  {
+   "file": "Treasure Hunt.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 3,
+   "md5": "8121d6632adb5604d266322562796f60"
+  },
+  {
+   "file": "Twins.h3m",
+   "size": 36,
+   "levels": 2,
+   "players": 2,
+   "md5": "51f6115c6e14f268578f6a16631d6d29"
+  },
+  {
+   "file": "Two Sites.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 2,
+   "md5": "f974b5fe6974bc38dd99848e462f6f58"
+  },
+  {
+   "file": "Undead Apocalypse.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 5,
+   "md5": "a81704f786ba46168eac3f29aadab874"
+  },
+  {
+   "file": "Undead Unrest.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 3,
+   "md5": "53790497d18369841f9a70dfc3c5297e"
+  },
+  {
+   "file": "Underground River.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 6,
+   "md5": "3d3412fab5f7619f200fc730f84856b9"
+  },
+  {
+   "file": "Underworld Malice.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "6e44b8921ca3ac9965e9afb973602b21"
+  },
+  {
+   "file": "Unexpected Inheritance.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 2,
+   "md5": "4f559de8fc655c81f99f6021d0d2d1a8"
+  },
+  {
+   "file": "Unholy Quest.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 2,
+   "md5": "79a3b3c5aed45c91838bb7de04599200"
+  },
+  {
+   "file": "Valleys of War.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 4,
+   "md5": "b8d5cff0b090b72006fd23750d63cb14"
+  },
+  {
+   "file": "Vial of Life.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 4,
+   "md5": "facff4498e063ba4c968a1a2315189fa"
+  },
+  {
+   "file": "Virtar Expansion.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "81a8e09542d62885f6c6804ad0262313"
+  },
+  {
+   "file": "War of the Mighty (Allies).h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 5,
+   "md5": "4b14f8f08dd3a760e0aea8d06a818e46"
+  },
+  {
+   "file": "War of the Mighty.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 5,
+   "md5": "38591ca02183dfbf579bae4c62dafa19"
+  },
+  {
+   "file": "War of Titans.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "f2ef4d8029182432f2bdde6c23ee60bd"
+  },
+  {
+   "file": "Warlords.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 8,
+   "md5": "e8e52bd037001030e57146c6c369d9cd"
+  },
+  {
+   "file": "WarlordsA.h3m",
+   "size": 108,
+   "levels": 1,
+   "players": 8,
+   "md5": "53473efa55ea675f77601209caca1071"
+  },
+  {
+   "file": "Warmongers.h3m",
+   "size": 144,
+   "levels": 1,
+   "players": 6,
+   "md5": "be3e9a5f5f7784b553a260cad2aaeea7"
+  },
+  {
+   "file": "Wayfarer(E).h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "ad9e315229b77f1516c969b478bf46eb"
+  },
+  {
+   "file": "When Dragons Clash.h3m",
+   "size": 72,
+   "levels": 2,
+   "players": 2,
+   "md5": "d8bbb95c715adf65775d036d7b59cde5"
+  },
+  {
+   "file": "When Hell Freezes Over.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "5eb12a68e08f0522344445cb86e01dba"
+  },
+  {
+   "file": "Wings of War.h3m",
+   "size": 72,
+   "levels": 1,
+   "players": 5,
+   "md5": "7130ec519288e5af5cfd5824ef1892f7"
+  },
+  {
+   "file": "World War.h3m",
+   "size": 144,
+   "levels": 2,
+   "players": 8,
+   "md5": "7f6bf380995ff125ec097c5d5ead21df"
+  },
+  {
+   "file": "Xathras Prize.h3m",
+   "size": 108,
+   "levels": 2,
+   "players": 7,
+   "md5": "082ff35070b05ab52e171f325b1d8990"
+  }
+ ]
+}

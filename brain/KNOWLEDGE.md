@@ -13,7 +13,10 @@ _Key files, entry points, build and test commands._
 
 | Fact | Source | From |
 |---|---|---|
-| | | |
+| Inputs: classic 334 `.h3m` in `GOG Galaxy/Games/HoMM 3 Complete/Maps/` (copies in `reference/maps`); HotA random maps: only 4 in `.../random_maps/`; 34 `.h3t` in `.../HotA_RMGTemplates/` (copies in `reference/templates`) | `find`, H2 | H2 |
+| Random-map source for pretraining = VCMI 1.7.5 RMG + HotA mod, headless (`tools/vcmi_rmg.py`), 49,991 maps in `<D>/rmg_pretrain/v1`; label "vcmi". Not reproducible from the seed: keep the `.vmap` | `docs/rmg_dataset.md` | H2, H4 |
+| HotA map editor has its own RMG (GUI only; settings in `HotA_settings.ini` [Map Editor]) | `HotA_settings.ini` | H3 |
+| Hardware: RTX 2070 SUPER 8 GB, Ryzen 7 3700X (8 cores / 16 threads), 16 GB RAM, ~634 GB free on C:; PyTorch 2.14.1+cu126 | `nvidia-smi`, H1 | H1 |
 
 ## Dead ends
 
@@ -21,7 +24,7 @@ _Key files, entry points, build and test commands._
 
 | Route | Why it failed | Branch / entry |
 |---|---|---|
-| | | |
+| Scripting HotA's RMG or HotA editor (GUI automation) | Only GUI routes exist (no CLI); GUI-automation packages are refused by the session permission policy. Reopen only if the user allows desktop automation | B1, B2 / H3, H4 |
 
 ## Carried over (still true; full lists in `archive/hota-mapgen/`, `archive/scenario-design/`, `archive/map-refinement-visual/` KNOWLEDGE and HISTORY)
 

@@ -1,0 +1,76 @@
+{
+ "rows": [
+  {
+   "size": 180,
+   "levels": 1,
+   "source": "rmg_100118",
+   "objects": 4868,
+   "reread_same": true,
+   "zones_terrain_only": 1,
+   "writer_log": [],
+   "load_level": 2,
+   "load_error": null,
+   "pass": true
+  },
+  {
+   "size": 216,
+   "levels": 1,
+   "source": "rmg_100118",
+   "objects": 7396,
+   "reread_same": true,
+   "zones_terrain_only": 1,
+   "writer_log": [],
+   "load_level": 2,
+   "load_error": null,
+   "pass": true
+  },
+  {
+   "size": 252,
+   "levels": 1,
+   "source": "rmg_100118",
+   "objects": 10344,
+   "reread_same": true,
+   "zones_terrain_only": 1,
+   "writer_log": [],
+   "load_level": 2,
+   "load_error": null,
+   "pass": true
+  },
+  {
+   "size": 180,
+   "levels": 2,
+   "source": "rmg_100007",
+   "objects": 9180,
+   "reread_same": true,
+   "zones_terrain_only": 8,
+   "writer_log": [],
+   "load_level": 2,
+   "load_error": null,
+   "pass": true
+  },
+  {
+   "size": 216,
+   "levels": 2,
+   "source": "rmg_100007",
+   "objects": 13228,
+   "reread_same": true,
+   "zones_terrain_only": 16,
+   "writer_log": [],
+   "load_level": 2,
+   "load_error": null,
+   "pass": true
+  },
+  {
+   "size": 252,
+   "levels": 2,
+   "source": "rmg_100007",
+   "objects": 18316,
+   "reread_same": true,
+   "zones_terrain_only": 22,
+   "writer_log": [],
+   "load_level": 2,
+   "load_error": null,
+   "pass": true
+  }
+ ]
+}

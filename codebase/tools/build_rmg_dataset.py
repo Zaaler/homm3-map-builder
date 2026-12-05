@@ -215,24 +215,48 @@ def run(args):
           f"({(st['ok'] + st['fail']) / max(el, 1e-9) * 60:.1f} maps/min) -> {out}")
 
 
+def _reencode_one(job):
+    out, rid = job
+    try:
+        m = read_vmap(out / "vmap" / f"{rid}.vmap")
+        L, stats = LY.encode(m, _RE["vocab"], _RE["ai"])
+        LY.save_npz(out / "layers" / f"{rid}.npz", L)
+        return rid, dict(summarize(m, stats), npz_bytes=(out / "layers" / f"{rid}.npz").stat().st_size), None
+    except Exception as e:  # noqa: BLE001 - report every map
+        return rid, None, f"{type(e).__name__}: {e}"
+
+
+_RE = {}
+
+
+def _reencode_init():
+    _RE["vocab"], _RE["ai"] = LY.load_vocab(), LY.load_creature_ai()
+
+
 def reencode(args):
     """Rebuild layers/*.npz from kept vmap/*.vmap (after a change to the layer format)."""
+    from multiprocessing import Pool
     out = Path(args.out).resolve()
-    vocab, ai = LY.load_vocab(), LY.load_creature_ai()
     man = out / "manifest.jsonl"
     recs = [json.loads(line) for line in man.read_text(encoding="utf-8").splitlines()]
-    n = 0
+    ids = sorted({r["id"] for r in recs if r.get("ok") and (out / "vmap" / f"{r['id']}.vmap").exists()})
+    upd, errs, t0 = {}, {}, time.time()
+    with Pool(args.jobs, initializer=_reencode_init) as pool:
+        for i, (rid, info, err) in enumerate(pool.imap_unordered(_reencode_one, [(out, r) for r in ids],
+                                                                 chunksize=16), 1):
+            if err:
+                errs[rid] = err
+            else:
+                upd[rid] = info
+            if i % 1000 == 0:
+                print(f"[{i}/{len(ids)}] {i / (time.time() - t0) * 60:.0f} maps/min", flush=True)
     for r in recs:
-        vp = out / "vmap" / f"{r['id']}.vmap"
-        if not r.get("ok") or not vp.exists():
-            continue
-        m = read_vmap(vp)
-        L, stats = LY.encode(m, vocab, ai)
-        LY.save_npz(out / "layers" / f"{r['id']}.npz", L)
-        r.update(summarize(m, stats), npz_bytes=(out / "layers" / f"{r['id']}.npz").stat().st_size)
-        n += 1
+        if r.get("ok") and r["id"] in upd:
+            r.update(upd[r["id"]])
     man.write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
-    print(f"re-encoded {n} maps in {out}")
+    print(f"re-encoded {len(upd)} maps in {out} ({time.time() - t0:.0f}s), {len(errs)} errors")
+    for rid, e in list(errs.items())[:10]:
+        print(" ", rid, e)
 
 
 def classic(args):

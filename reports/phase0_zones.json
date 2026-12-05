@@ -1,0 +1,6017 @@
+{
+ "summary": {
+  "maps": 600,
+  "template_not_found": 0,
+  "major_exact": 0.335,
+  "major_within_1": 0.582,
+  "major_corr": 0.719,
+  "major_mean_ratio": 1.164,
+  "all_zones_mean_ratio": 2.118,
+  "expected_mean": 10.98,
+  "major_mean": 10.45,
+  "classic_major_mean": 6.65,
+  "classic_zones_mean": 39.89
+ },
+ "rows": [
+  {
+   "id": "rmg_101655",
+   "template": "Newcomers",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 35,
+   "major": 15
+  },
+  {
+   "id": "rmg_101807",
+   "template": "Poor Jebus",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 39,
+   "major": 6
+  },
+  {
+   "id": "rmg_100172",
+   "template": "8XM8",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 48,
+   "expected_regions": 48,
+   "zones": 54,
+   "major": 0
+  },
+  {
+   "id": "rmg_101120",
+   "template": "2SM4d",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 8,
+   "major": 7
+  },
+  {
+   "id": "rmg_102193",
+   "template": "2SM2h(2)",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_102087",
+   "template": "Long Run XL",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 59,
+   "major": 11
+  },
+  {
+   "id": "rmg_101739",
+   "template": "2SM2h",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 12,
+   "major": 5
+  },
+  {
+   "id": "rmg_101307",
+   "template": "4SM4e",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 15,
+   "major": 12
+  },
+  {
+   "id": "rmg_102047",
+   "template": "Worlds at War",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 17,
+   "expected_regions": 17,
+   "zones": 37,
+   "major": 17
+  },
+  {
+   "id": "rmg_101541",
+   "template": "8XM12",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 33,
+   "expected_regions": 33,
+   "zones": 43,
+   "major": 33
+  },
+  {
+   "id": "rmg_102499",
+   "template": "3SB0b",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 13,
+   "major": 9
+  },
+  {
+   "id": "rmg_100947",
+   "template": "Skirmish L",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 11,
+   "major": 9
+  },
+  {
+   "id": "rmg_102165",
+   "template": "2SM4d",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 58,
+   "major": 16
+  },
+  {
+   "id": "rmg_100599",
+   "template": "Cube",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 121,
+   "major": 8
+  },
+  {
+   "id": "rmg_101216",
+   "template": "2SM2i(2)",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100601",
+   "template": "2SM0k",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 4,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_100410",
+   "template": "4SM4e",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 12,
+   "major": 12
+  },
+  {
+   "id": "rmg_101083",
+   "template": "7SB0c",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 17,
+   "major": 8
+  },
+  {
+   "id": "rmg_102282",
+   "template": "4SM0f",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 10,
+   "major": 8
+  },
+  {
+   "id": "rmg_102581",
+   "template": "[HotA] Mini-Nostalgia",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 15,
+   "expected_regions": 15,
+   "zones": 18,
+   "major": 12
+  },
+  {
+   "id": "rmg_100631",
+   "template": "Newcomers",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 36,
+   "major": 14
+  },
+  {
+   "id": "rmg_101337",
+   "template": "3SB0c",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 11,
+   "major": 11
+  },
+  {
+   "id": "rmg_100426",
+   "template": "8MM0e",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100318",
+   "template": "Marathon XL",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 23,
+   "expected_regions": 23,
+   "zones": 28,
+   "major": 10
+  },
+  {
+   "id": "rmg_101423",
+   "template": "Nostalgia",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 24,
+   "expected_regions": 24,
+   "zones": 68,
+   "major": 24
+  },
+  {
+   "id": "rmg_102027",
+   "template": "5SB0a",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 13,
+   "major": 11
+  },
+  {
+   "id": "rmg_102399",
+   "template": "Guerilla",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 28,
+   "expected_regions": 28,
+   "zones": 51,
+   "major": 28
+  },
+  {
+   "id": "rmg_100434",
+   "template": "Balance M",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 8,
+   "zones": 12,
+   "major": 8
+  },
+  {
+   "id": "rmg_101524",
+   "template": "Poor Jebus",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 9,
+   "major": 5
+  },
+  {
+   "id": "rmg_101866",
+   "template": "Poor Jebus",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_101363",
+   "template": "2SM2b(2)",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 12,
+   "major": 8
+  },
+  {
+   "id": "rmg_102618",
+   "template": "4SM0f",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 2,
+   "major": 2
+  },
+  {
+   "id": "rmg_100887",
+   "template": "Newcomers",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 39,
+   "major": 14
+  },
+  {
+   "id": "rmg_102368",
+   "template": "2SM2f(2)",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_102048",
+   "template": "2SM2h",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_101904",
+   "template": "4SM0g",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 5,
+   "zones": 2,
+   "major": 2
+  },
+  {
+   "id": "rmg_102235",
+   "template": "8SM0c",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 13,
+   "expected_regions": 10,
+   "zones": 10,
+   "major": 10
+  },
+  {
+   "id": "rmg_101126",
+   "template": "Cube",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 26,
+   "major": 9
+  },
+  {
+   "id": "rmg_100270",
+   "template": "Headquarters",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 24,
+   "major": 10
+  },
+  {
+   "id": "rmg_102351",
+   "template": "Marathon XXL",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 23,
+   "expected_regions": 23,
+   "zones": 43,
+   "major": 19
+  },
+  {
+   "id": "rmg_100058",
+   "template": "[HotA] Nine-day Wonder",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 8,
+   "major": 7
+  },
+  {
+   "id": "rmg_100404",
+   "template": "Mini Nostalgia",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 15,
+   "expected_regions": 15,
+   "zones": 16,
+   "major": 13
+  },
+  {
+   "id": "rmg_101713",
+   "template": "8SM0f",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 13,
+   "major": 13
+  },
+  {
+   "id": "rmg_100004",
+   "template": "7SB0b",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 9,
+   "major": 7
+  },
+  {
+   "id": "rmg_102118",
+   "template": "Monk's Retreat",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 52,
+   "major": 10
+  },
+  {
+   "id": "rmg_101436",
+   "template": "4SM0d",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 16,
+   "major": 9
+  },
+  {
+   "id": "rmg_101055",
+   "template": "8XM8",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 48,
+   "expected_regions": 48,
+   "zones": 72,
+   "major": 34
+  },
+  {
+   "id": "rmg_101401",
+   "template": "2SM2i(2)",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 8,
+   "major": 7
+  },
+  {
+   "id": "rmg_100272",
+   "template": "2SM2i",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_100826",
+   "template": "Speed 2",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 10,
+   "major": 6
+  },
+  {
+   "id": "rmg_102432",
+   "template": "4SM0g",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 5,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_100963",
+   "template": "4SM4e",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 22,
+   "major": 15
+  },
+  {
+   "id": "rmg_101032",
+   "template": "5SB0b",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100612",
+   "template": "Cube",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 16,
+   "major": 9
+  },
+  {
+   "id": "rmg_102327",
+   "template": "8XM12",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 33,
+   "expected_regions": 33,
+   "zones": 54,
+   "major": 32
+  },
+  {
+   "id": "rmg_101926",
+   "template": "8XM8",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 48,
+   "expected_regions": 48,
+   "zones": 52,
+   "major": 0
+  },
+  {
+   "id": "rmg_100395",
+   "template": "7SB0c",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 14,
+   "major": 9
+  },
+  {
+   "id": "rmg_100347",
+   "template": "7SB0b",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 13,
+   "major": 8
+  },
+  {
+   "id": "rmg_101379",
+   "template": "7SB0b",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 15,
+   "major": 11
+  },
+  {
+   "id": "rmg_102178",
+   "template": "3SB0b",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 10,
+   "major": 9
+  },
+  {
+   "id": "rmg_102101",
+   "template": "Meeting in Muzgob",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 17,
+   "expected_regions": 14,
+   "zones": 21,
+   "major": 14
+  },
+  {
+   "id": "rmg_100469",
+   "template": "Extreme XL",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 22,
+   "major": 12
+  },
+  {
+   "id": "rmg_101299",
+   "template": "8MM0e",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 18,
+   "major": 10
+  },
+  {
+   "id": "rmg_102362",
+   "template": "2SM4d(3)",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 10,
+   "major": 10
+  },
+  {
+   "id": "rmg_101256",
+   "template": "2SM2b",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_100536",
+   "template": "3SB0b",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 9,
+   "major": 9
+  },
+  {
+   "id": "rmg_102345",
+   "template": "4SM0f",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_101434",
+   "template": "8MM0e",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_102315",
+   "template": "Fear",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 13,
+   "expected_regions": 1,
+   "zones": 18,
+   "major": 13
+  },
+  {
+   "id": "rmg_100880",
+   "template": "2SM2c",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 8,
+   "major": 7
+  },
+  {
+   "id": "rmg_102344",
+   "template": "4SM0d",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 9,
+   "major": 9
+  },
+  {
+   "id": "rmg_102517",
+   "template": "Long Run XL",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 44,
+   "major": 12
+  },
+  {
+   "id": "rmg_101240",
+   "template": "3SB0b",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_101913",
+   "template": "4SM0f",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 9,
+   "major": 8
+  },
+  {
+   "id": "rmg_100397",
+   "template": "Headquarters",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 25,
+   "major": 11
+  },
+  {
+   "id": "rmg_102558",
+   "template": "Extreme II XL",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 13,
+   "major": 5
+  },
+  {
+   "id": "rmg_101654",
+   "template": "Triad XL",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 13,
+   "zones": 36,
+   "major": 11
+  },
+  {
+   "id": "rmg_101367",
+   "template": "Cube",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 94,
+   "major": 11
+  },
+  {
+   "id": "rmg_102465",
+   "template": "Golems Aplenty",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_101047",
+   "template": "8XM12",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 33,
+   "expected_regions": 33,
+   "zones": 54,
+   "major": 33
+  },
+  {
+   "id": "rmg_101253",
+   "template": "Monk's Retreat",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 50,
+   "major": 11
+  },
+  {
+   "id": "rmg_100797",
+   "template": "2SM4d(3)",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 21,
+   "major": 11
+  },
+  {
+   "id": "rmg_100819",
+   "template": "2SM4d(3)",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 17,
+   "major": 11
+  },
+  {
+   "id": "rmg_100808",
+   "template": "2SM2f",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100139",
+   "template": "Poor Jebus",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 8,
+   "major": 7
+  },
+  {
+   "id": "rmg_101125",
+   "template": "Poor Jebus",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 17,
+   "major": 6
+  },
+  {
+   "id": "rmg_102046",
+   "template": "Schaafworld",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 3,
+   "expected_regions": 3,
+   "zones": 24,
+   "major": 5
+  },
+  {
+   "id": "rmg_100297",
+   "template": "7SB0b",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_100389",
+   "template": "2SM4d",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 42,
+   "major": 15
+  },
+  {
+   "id": "rmg_100559",
+   "template": "Marathon XXL",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 23,
+   "expected_regions": 23,
+   "zones": 37,
+   "major": 21
+  },
+  {
+   "id": "rmg_100642",
+   "template": "7SB0c",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_100164",
+   "template": "Oceans Eleven",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 11,
+   "expected_regions": 11,
+   "zones": 40,
+   "major": 5
+  },
+  {
+   "id": "rmg_100346",
+   "template": "2SM4d(3)",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 11,
+   "major": 10
+  },
+  {
+   "id": "rmg_102316",
+   "template": "7SB0c",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 5,
+   "major": 3
+  },
+  {
+   "id": "rmg_101681",
+   "template": "2SM0k",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 4,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_102248",
+   "template": "2SM2b(2)",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 3,
+   "major": 3
+  },
+  {
+   "id": "rmg_101190",
+   "template": "Long Run XL",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 32,
+   "major": 9
+  },
+  {
+   "id": "rmg_102237",
+   "template": "Mini Nostalgia",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 15,
+   "expected_regions": 15,
+   "zones": 43,
+   "major": 19
+  },
+  {
+   "id": "rmg_101019",
+   "template": "2SM2b(2)",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 20,
+   "major": 11
+  },
+  {
+   "id": "rmg_100933",
+   "template": "[HotA] Black'n'Blue",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 11,
+   "expected_regions": 7,
+   "zones": 23,
+   "major": 12
+  },
+  {
+   "id": "rmg_102528",
+   "template": "2SM4d",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 10,
+   "major": 10
+  },
+  {
+   "id": "rmg_101802",
+   "template": "2SM4d",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 16,
+   "major": 9
+  },
+  {
+   "id": "rmg_102484",
+   "template": "2SM4d(3)",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 13,
+   "major": 10
+  },
+  {
+   "id": "rmg_101189",
+   "template": "Fear",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 13,
+   "expected_regions": 1,
+   "zones": 24,
+   "major": 13
+  },
+  {
+   "id": "rmg_101937",
+   "template": "5SB0a",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 9,
+   "major": 9
+  },
+  {
+   "id": "rmg_102114",
+   "template": "Balance M",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 8,
+   "zones": 12,
+   "major": 9
+  },
+  {
+   "id": "rmg_101538",
+   "template": "4SM0d",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 12,
+   "major": 9
+  },
+  {
+   "id": "rmg_100356",
+   "template": "Panic",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 13,
+   "zones": 21,
+   "major": 12
+  },
+  {
+   "id": "rmg_101397",
+   "template": "[HotA] Mini-Nostalgia",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 15,
+   "expected_regions": 15,
+   "zones": 32,
+   "major": 16
+  },
+  {
+   "id": "rmg_100496",
+   "template": "4SM0g",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 5,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_102089",
+   "template": "6SM0d",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_102515",
+   "template": "2SM2i",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 16,
+   "major": 10
+  },
+  {
+   "id": "rmg_101445",
+   "template": "Dwarven Tunnels",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 18,
+   "expected_regions": 18,
+   "zones": 31,
+   "major": 17
+  },
+  {
+   "id": "rmg_100823",
+   "template": "8MM6",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 26,
+   "expected_regions": 26,
+   "zones": 30,
+   "major": 20
+  },
+  {
+   "id": "rmg_101051",
+   "template": "2SM2h",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 13,
+   "major": 6
+  },
+  {
+   "id": "rmg_100067",
+   "template": "2SM2i(2)",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 21,
+   "major": 10
+  },
+  {
+   "id": "rmg_101171",
+   "template": "Poor Jebus",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 6,
+   "major": 5
+  },
+  {
+   "id": "rmg_100503",
+   "template": "Extreme XL",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 29,
+   "major": 16
+  },
+  {
+   "id": "rmg_100958",
+   "template": "Balance XL",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 12,
+   "expected_regions": 10,
+   "zones": 22,
+   "major": 12
+  },
+  {
+   "id": "rmg_101599",
+   "template": "Reckless",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 40,
+   "major": 10
+  },
+  {
+   "id": "rmg_100737",
+   "template": "Golems Aplenty",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_102585",
+   "template": "5SB0a",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 9,
+   "major": 9
+  },
+  {
+   "id": "rmg_101832",
+   "template": "Small Ring",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_100268",
+   "template": "Triad L",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 13,
+   "zones": 25,
+   "major": 14
+  },
+  {
+   "id": "rmg_102625",
+   "template": "2SM2h(2)",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 4,
+   "major": 4
+  },
+  {
+   "id": "rmg_100629",
+   "template": "[HotA] Apocalypse",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 14,
+   "expected_regions": 10,
+   "zones": 53,
+   "major": 14
+  },
+  {
+   "id": "rmg_100949",
+   "template": "8XM12",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 33,
+   "expected_regions": 33,
+   "zones": 53,
+   "major": 27
+  },
+  {
+   "id": "rmg_100193",
+   "template": "2SM2h",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_102458",
+   "template": "Long Run M",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 9,
+   "major": 9
+  },
+  {
+   "id": "rmg_102289",
+   "template": "4SM0d",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 9,
+   "major": 9
+  },
+  {
+   "id": "rmg_100319",
+   "template": "Reckless",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 62,
+   "major": 12
+  },
+  {
+   "id": "rmg_100112",
+   "template": "2SM2h",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 2,
+   "major": 2
+  },
+  {
+   "id": "rmg_100534",
+   "template": "Blockbuster XL",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 11,
+   "major": 5
+  },
+  {
+   "id": "rmg_100816",
+   "template": "2SM2h",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_102469",
+   "template": "Headquarters",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 26,
+   "major": 9
+  },
+  {
+   "id": "rmg_100514",
+   "template": "2SM2i(2)",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 6,
+   "major": 5
+  },
+  {
+   "id": "rmg_102577",
+   "template": "8SM0f",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 12,
+   "major": 12
+  },
+  {
+   "id": "rmg_100396",
+   "template": "6LM10",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 25,
+   "expected_regions": 23,
+   "zones": 26,
+   "major": 6
+  },
+  {
+   "id": "rmg_101592",
+   "template": "3SB0b",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 9,
+   "major": 9
+  },
+  {
+   "id": "rmg_100499",
+   "template": "Cube",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 24,
+   "major": 11
+  },
+  {
+   "id": "rmg_100154",
+   "template": "Speed 2",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 7,
+   "major": 6
+  },
+  {
+   "id": "rmg_100091",
+   "template": "3SB0b",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 17,
+   "major": 12
+  },
+  {
+   "id": "rmg_100843",
+   "template": "Cube",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 24,
+   "major": 10
+  },
+  {
+   "id": "rmg_100801",
+   "template": "4SM0g",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 5,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100532",
+   "template": "Worlds at War",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 17,
+   "expected_regions": 17,
+   "zones": 17,
+   "major": 15
+  },
+  {
+   "id": "rmg_102058",
+   "template": "Blockbuster M",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 7,
+   "major": 5
+  },
+  {
+   "id": "rmg_100913",
+   "template": "2SM2c",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_100264",
+   "template": "2SM2h(2)",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_100096",
+   "template": "2SM2i",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_102332",
+   "template": "2SM2f",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 22,
+   "major": 7
+  },
+  {
+   "id": "rmg_101830",
+   "template": "Headquarters",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 30,
+   "major": 12
+  },
+  {
+   "id": "rmg_100437",
+   "template": "Cube",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 36,
+   "major": 15
+  },
+  {
+   "id": "rmg_101124",
+   "template": "8SM0c",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 10,
+   "zones": 19,
+   "major": 11
+  },
+  {
+   "id": "rmg_100301",
+   "template": "Fear",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 13,
+   "expected_regions": 1,
+   "zones": 22,
+   "major": 12
+  },
+  {
+   "id": "rmg_100959",
+   "template": "Mini Nostalgia",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 15,
+   "expected_regions": 15,
+   "zones": 48,
+   "major": 16
+  },
+  {
+   "id": "rmg_100309",
+   "template": "8MM6",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 26,
+   "expected_regions": 26,
+   "zones": 24,
+   "major": 20
+  },
+  {
+   "id": "rmg_101298",
+   "template": "Ready or Not",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 7,
+   "zones": 11,
+   "major": 10
+  },
+  {
+   "id": "rmg_101509",
+   "template": "Meeting in Muzgob",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 17,
+   "expected_regions": 14,
+   "zones": 28,
+   "major": 19
+  },
+  {
+   "id": "rmg_101874",
+   "template": "4SM0d",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 10,
+   "major": 7
+  },
+  {
+   "id": "rmg_100780",
+   "template": "4SM0d",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 15,
+   "major": 9
+  },
+  {
+   "id": "rmg_102665",
+   "template": "2SM2i",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_102160",
+   "template": "7SB0b",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 6,
+   "major": 5
+  },
+  {
+   "id": "rmg_102007",
+   "template": "[HotA] 6lm10a",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 25,
+   "expected_regions": 23,
+   "zones": 54,
+   "major": 21
+  },
+  {
+   "id": "rmg_100167",
+   "template": "Meeting in Muzgob",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 17,
+   "expected_regions": 14,
+   "zones": 35,
+   "major": 16
+  },
+  {
+   "id": "rmg_100435",
+   "template": "3SB0b",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 19,
+   "major": 12
+  },
+  {
+   "id": "rmg_102511",
+   "template": "6LM10a",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 25,
+   "expected_regions": 23,
+   "zones": 55,
+   "major": 22
+  },
+  {
+   "id": "rmg_100862",
+   "template": "2SM4d(2)",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 11,
+   "major": 10
+  },
+  {
+   "id": "rmg_102567",
+   "template": "[HotA] Spider",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 24,
+   "expected_regions": 24,
+   "zones": 47,
+   "major": 20
+  },
+  {
+   "id": "rmg_101543",
+   "template": "[HotA] Spider",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 24,
+   "expected_regions": 24,
+   "zones": 46,
+   "major": 22
+  },
+  {
+   "id": "rmg_102020",
+   "template": "Gimlis Revenge",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 19,
+   "major": 8
+  },
+  {
+   "id": "rmg_102441",
+   "template": "2SM2f",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_100729",
+   "template": "7SB0b",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_100881",
+   "template": "2SM2b",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 4,
+   "major": 4
+  },
+  {
+   "id": "rmg_100250",
+   "template": "6SM0d",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 10,
+   "major": 7
+  },
+  {
+   "id": "rmg_100681",
+   "template": "2SM2h(2)",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_100697",
+   "template": "2SM2c",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_101474",
+   "template": "6SM0e",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 17,
+   "major": 14
+  },
+  {
+   "id": "rmg_102269",
+   "template": "[HotA] Diamond",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 16,
+   "expected_regions": 16,
+   "zones": 41,
+   "major": 16
+  },
+  {
+   "id": "rmg_102646",
+   "template": "Newcomers",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 21,
+   "major": 13
+  },
+  {
+   "id": "rmg_100504",
+   "template": "5SB0b",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_101902",
+   "template": "[HotA] Jebus Cross",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 10,
+   "major": 5
+  },
+  {
+   "id": "rmg_100756",
+   "template": "Meeting in Muzgob",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 17,
+   "expected_regions": 14,
+   "zones": 20,
+   "major": 8
+  },
+  {
+   "id": "rmg_100055",
+   "template": "8MM6",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 26,
+   "expected_regions": 26,
+   "zones": 71,
+   "major": 19
+  },
+  {
+   "id": "rmg_102025",
+   "template": "7SB0b",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_101762",
+   "template": "2SM2h(2)",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 11,
+   "major": 6
+  },
+  {
+   "id": "rmg_102439",
+   "template": "Extreme II XL",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 16,
+   "major": 11
+  },
+  {
+   "id": "rmg_102181",
+   "template": "6LM10",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 25,
+   "expected_regions": 23,
+   "zones": 39,
+   "major": 16
+  },
+  {
+   "id": "rmg_101342",
+   "template": "Triad XL",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 13,
+   "zones": 35,
+   "major": 11
+  },
+  {
+   "id": "rmg_101537",
+   "template": "4SM4e",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 12,
+   "major": 12
+  },
+  {
+   "id": "rmg_101670",
+   "template": "SuperSlam",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 4,
+   "zones": 14,
+   "major": 3
+  },
+  {
+   "id": "rmg_101084",
+   "template": "Meeting in Muzgob",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 17,
+   "expected_regions": 14,
+   "zones": 21,
+   "major": 9
+  },
+  {
+   "id": "rmg_100659",
+   "template": "Newcomers",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 15,
+   "major": 14
+  },
+  {
+   "id": "rmg_102403",
+   "template": "Oceans Eleven",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 11,
+   "expected_regions": 11,
+   "zones": 18,
+   "major": 13
+  },
+  {
+   "id": "rmg_100051",
+   "template": "7SB0c",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_101969",
+   "template": "4SM4e",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 12,
+   "major": 12
+  },
+  {
+   "id": "rmg_100341",
+   "template": "[HotA] Black'n'Blue",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 11,
+   "expected_regions": 7,
+   "zones": 35,
+   "major": 12
+  },
+  {
+   "id": "rmg_101447",
+   "template": "Meeting in Muzgob",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 17,
+   "expected_regions": 14,
+   "zones": 34,
+   "major": 15
+  },
+  {
+   "id": "rmg_100195",
+   "template": "Worlds at War",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 17,
+   "expected_regions": 17,
+   "zones": 16,
+   "major": 14
+  },
+  {
+   "id": "rmg_102497",
+   "template": "3SB0b",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_101212",
+   "template": "Balance L",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 8,
+   "zones": 17,
+   "major": 9
+  },
+  {
+   "id": "rmg_100580",
+   "template": "South of Hell",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 11,
+   "expected_regions": 8,
+   "zones": 28,
+   "major": 6
+  },
+  {
+   "id": "rmg_101039",
+   "template": "Poor Jebus",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 37,
+   "major": 8
+  },
+  {
+   "id": "rmg_102070",
+   "template": "Frozen Dragons",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 16,
+   "expected_regions": 11,
+   "zones": 22,
+   "major": 9
+  },
+  {
+   "id": "rmg_101517",
+   "template": "[HotA] Apocalypse",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 14,
+   "expected_regions": 10,
+   "zones": 47,
+   "major": 16
+  },
+  {
+   "id": "rmg_101241",
+   "template": "2SM2b(2)",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_101546",
+   "template": "2SM2h",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 6,
+   "major": 5
+  },
+  {
+   "id": "rmg_100569",
+   "template": "2SM4d",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 11,
+   "major": 11
+  },
+  {
+   "id": "rmg_102639",
+   "template": "[HotA] 8mm6a",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 26,
+   "expected_regions": 26,
+   "zones": 32,
+   "major": 24
+  },
+  {
+   "id": "rmg_101668",
+   "template": "Panic",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 13,
+   "zones": 17,
+   "major": 14
+  },
+  {
+   "id": "rmg_101782",
+   "template": "Blockbuster XL",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 12,
+   "major": 5
+  },
+  {
+   "id": "rmg_100348",
+   "template": "7SB0c",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 15,
+   "major": 7
+  },
+  {
+   "id": "rmg_100006",
+   "template": "Marathon XL",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 23,
+   "expected_regions": 23,
+   "zones": 35,
+   "major": 12
+  },
+  {
+   "id": "rmg_100832",
+   "template": "5SB0a",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 6,
+   "major": 5
+  },
+  {
+   "id": "rmg_101441",
+   "template": "6SM0d",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100688",
+   "template": "2SM2i(2)",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_101036",
+   "template": "Gimlis Revenge",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 11,
+   "major": 8
+  },
+  {
+   "id": "rmg_100968",
+   "template": "2SM2h(2)",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_101927",
+   "template": "Extreme II XL",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 15,
+   "major": 8
+  },
+  {
+   "id": "rmg_101627",
+   "template": "Fear",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 13,
+   "expected_regions": 1,
+   "zones": 13,
+   "major": 11
+  },
+  {
+   "id": "rmg_102435",
+   "template": "Panic",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 13,
+   "expected_regions": 13,
+   "zones": 18,
+   "major": 13
+  },
+  {
+   "id": "rmg_100133",
+   "template": "Diamond",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 16,
+   "expected_regions": 16,
+   "zones": 41,
+   "major": 17
+  },
+  {
+   "id": "rmg_101728",
+   "template": "4SM0g",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_101798",
+   "template": "2SM4d(2)",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 41,
+   "major": 11
+  },
+  {
+   "id": "rmg_100199",
+   "template": "[HotA]8xm12a",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 33,
+   "expected_regions": 33,
+   "zones": 38,
+   "major": 32
+  },
+  {
+   "id": "rmg_100712",
+   "template": "3SB0b",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 3,
+   "major": 3
+  },
+  {
+   "id": "rmg_101915",
+   "template": "Worlds at War",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 17,
+   "expected_regions": 17,
+   "zones": 20,
+   "major": 16
+  },
+  {
+   "id": "rmg_100276",
+   "template": "2SM2f(2)",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_101121",
+   "template": "3SB0c",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 11,
+   "major": 11
+  },
+  {
+   "id": "rmg_100677",
+   "template": "Golems Aplenty",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 29,
+   "major": 9
+  },
+  {
+   "id": "rmg_101920",
+   "template": "2SM2i(2)",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_102261",
+   "template": "[HotA] Boomerang",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 18,
+   "expected_regions": 18,
+   "zones": 14,
+   "major": 10
+  },
+  {
+   "id": "rmg_102092",
+   "template": "4SM0d",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 12,
+   "major": 10
+  },
+  {
+   "id": "rmg_102406",
+   "template": "Blockbuster XL",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 19,
+   "major": 4
+  },
+  {
+   "id": "rmg_100000",
+   "template": "2SM2c",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_100165",
+   "template": "Mini Nostalgia",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 15,
+   "expected_regions": 15,
+   "zones": 26,
+   "major": 13
+  },
+  {
+   "id": "rmg_102122",
+   "template": "Long Run M",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 9,
+   "major": 9
+  },
+  {
+   "id": "rmg_101405",
+   "template": "Newcomers",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 17,
+   "major": 14
+  },
+  {
+   "id": "rmg_101345",
+   "template": "2SM2c",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_102006",
+   "template": "Jebus Cross",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 17,
+   "major": 5
+  },
+  {
+   "id": "rmg_100213",
+   "template": "[HotA] Mini-Nostalgia",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 15,
+   "expected_regions": 15,
+   "zones": 21,
+   "major": 15
+  },
+  {
+   "id": "rmg_101785",
+   "template": "6SM0b",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 10,
+   "major": 10
+  },
+  {
+   "id": "rmg_100814",
+   "template": "Cube",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 54,
+   "major": 5
+  },
+  {
+   "id": "rmg_102350",
+   "template": "Golems Aplenty",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 33,
+   "major": 8
+  },
+  {
+   "id": "rmg_100361",
+   "template": "6SM0d",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_100560",
+   "template": "Golems Aplenty",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100061",
+   "template": "8XM12",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 33,
+   "expected_regions": 33,
+   "zones": 39,
+   "major": 31
+  },
+  {
+   "id": "rmg_101726",
+   "template": "Golems Aplenty",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 22,
+   "major": 7
+  },
+  {
+   "id": "rmg_101795",
+   "template": "5SB0b",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 10,
+   "major": 9
+  },
+  {
+   "id": "rmg_102622",
+   "template": "Ready or Not",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 7,
+   "zones": 28,
+   "major": 11
+  },
+  {
+   "id": "rmg_100013",
+   "template": "8MM6",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 26,
+   "expected_regions": 26,
+   "zones": 28,
+   "major": 26
+  },
+  {
+   "id": "rmg_100926",
+   "template": "4SM0d",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 13,
+   "major": 3
+  },
+  {
+   "id": "rmg_100059",
+   "template": "3SM3d",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 11,
+   "major": 9
+  },
+  {
+   "id": "rmg_100009",
+   "template": "Small Ring",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_102265",
+   "template": "2SM2i(2)",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100422",
+   "template": "SuperSlam",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 4,
+   "zones": 16,
+   "major": 5
+  },
+  {
+   "id": "rmg_100824",
+   "template": "4SM0f",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_100511",
+   "template": "Worlds at War",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 17,
+   "expected_regions": 17,
+   "zones": 33,
+   "major": 17
+  },
+  {
+   "id": "rmg_100859",
+   "template": "8SM0c",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 13,
+   "expected_regions": 10,
+   "zones": 12,
+   "major": 11
+  },
+  {
+   "id": "rmg_101303",
+   "template": "8XM12",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 33,
+   "expected_regions": 33,
+   "zones": 49,
+   "major": 29
+  },
+  {
+   "id": "rmg_101208",
+   "template": "5SB0b",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_100788",
+   "template": "Jebus Cross",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 7,
+   "major": 5
+  },
+  {
+   "id": "rmg_100432",
+   "template": "2SM2f(2)",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_102043",
+   "template": "2SM2h(2)",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 19,
+   "major": 11
+  },
+  {
+   "id": "rmg_101704",
+   "template": "4SM0f",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 10,
+   "major": 10
+  },
+  {
+   "id": "rmg_100351",
+   "template": "Guerilla",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 28,
+   "expected_regions": 28,
+   "zones": 53,
+   "major": 25
+  },
+  {
+   "id": "rmg_100092",
+   "template": "Newcomers",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 14,
+   "major": 14
+  },
+  {
+   "id": "rmg_101187",
+   "template": "Cube",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 33,
+   "major": 12
+  },
+  {
+   "id": "rmg_101947",
+   "template": "2SM2f(2)",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 15,
+   "major": 13
+  },
+  {
+   "id": "rmg_100498",
+   "template": "3SB0b",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 12,
+   "major": 8
+  },
+  {
+   "id": "rmg_101110",
+   "template": "Schaafworld",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 3,
+   "expected_regions": 3,
+   "zones": 3,
+   "major": 3
+  },
+  {
+   "id": "rmg_100573",
+   "template": "[HotA] 2sm4d(3)",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 38,
+   "major": 13
+  },
+  {
+   "id": "rmg_102233",
+   "template": "2SM2i",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_101493",
+   "template": "8MM6",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 26,
+   "expected_regions": 26,
+   "zones": 38,
+   "major": 24
+  },
+  {
+   "id": "rmg_100495",
+   "template": "Clash of Dragons",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 18,
+   "expected_regions": 18,
+   "zones": 44,
+   "major": 17
+  },
+  {
+   "id": "rmg_100663",
+   "template": "Spider",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 24,
+   "expected_regions": 24,
+   "zones": 49,
+   "major": 20
+  },
+  {
+   "id": "rmg_101202",
+   "template": "4SM0d",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 9,
+   "major": 9
+  },
+  {
+   "id": "rmg_100077",
+   "template": "Reckless",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 37,
+   "major": 11
+  },
+  {
+   "id": "rmg_100181",
+   "template": "Worlds at War",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 17,
+   "expected_regions": 17,
+   "zones": 51,
+   "major": 18
+  },
+  {
+   "id": "rmg_100173",
+   "template": "Extreme XL",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 20,
+   "major": 13
+  },
+  {
+   "id": "rmg_100892",
+   "template": "2SM4d",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 10,
+   "major": 5
+  },
+  {
+   "id": "rmg_101123",
+   "template": "3SB0b",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 15,
+   "major": 8
+  },
+  {
+   "id": "rmg_101357",
+   "template": "Extreme XL",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 21,
+   "major": 13
+  },
+  {
+   "id": "rmg_101578",
+   "template": "2SM0k",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 4,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_100180",
+   "template": "[HotA] Jebus Cross",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 7,
+   "major": 5
+  },
+  {
+   "id": "rmg_102408",
+   "template": "4SM0f",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_101972",
+   "template": "7SB0b",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 10,
+   "major": 7
+  },
+  {
+   "id": "rmg_101871",
+   "template": "[HotA] 8mm6a",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 26,
+   "expected_regions": 26,
+   "zones": 81,
+   "major": 22
+  },
+  {
+   "id": "rmg_101601",
+   "template": "Golems Aplenty",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_102304",
+   "template": "6SM0d",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100772",
+   "template": "Golems Aplenty",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 23,
+   "major": 7
+  },
+  {
+   "id": "rmg_100902",
+   "template": "Panic",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 13,
+   "zones": 17,
+   "major": 11
+  },
+  {
+   "id": "rmg_101615",
+   "template": "[HotA] 8mm6a",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 26,
+   "expected_regions": 26,
+   "zones": 27,
+   "major": 19
+  },
+  {
+   "id": "rmg_102588",
+   "template": "Reckless",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 20,
+   "major": 8
+  },
+  {
+   "id": "rmg_100036",
+   "template": "2SM2f",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 5,
+   "major": 4
+  },
+  {
+   "id": "rmg_100596",
+   "template": "Triad L",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 13,
+   "zones": 21,
+   "major": 15
+  },
+  {
+   "id": "rmg_100648",
+   "template": "4SM0f",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_101172",
+   "template": "2SM4d(3)",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 18,
+   "major": 10
+  },
+  {
+   "id": "rmg_101437",
+   "template": "2SM4d(2)",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 33,
+   "major": 13
+  },
+  {
+   "id": "rmg_101454",
+   "template": "Mini Nostalgia",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 15,
+   "expected_regions": 15,
+   "zones": 20,
+   "major": 12
+  },
+  {
+   "id": "rmg_101580",
+   "template": "Triad L",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 13,
+   "zones": 24,
+   "major": 13
+  },
+  {
+   "id": "rmg_100405",
+   "template": "6LM10",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 25,
+   "expected_regions": 23,
+   "zones": 34,
+   "major": 23
+  },
+  {
+   "id": "rmg_101457",
+   "template": "2SM2b(2)",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_100151",
+   "template": "Spider",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 24,
+   "expected_regions": 24,
+   "zones": 34,
+   "major": 16
+  },
+  {
+   "id": "rmg_100175",
+   "template": "Coldshadow's Fantasy",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 21,
+   "expected_regions": 21,
+   "zones": 28,
+   "major": 19
+  },
+  {
+   "id": "rmg_101165",
+   "template": "[HotA] 2sm4d(3)",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 26,
+   "major": 11
+  },
+  {
+   "id": "rmg_100705",
+   "template": "6SM0b",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_102562",
+   "template": "4SM0g",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 5,
+   "zones": 10,
+   "major": 6
+  },
+  {
+   "id": "rmg_101249",
+   "template": "2SM0k",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 4,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_101553",
+   "template": "3SB0c",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 10,
+   "major": 10
+  },
+  {
+   "id": "rmg_101696",
+   "template": "2SM2h",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100557",
+   "template": "Dwarven Tunnels",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 18,
+   "expected_regions": 18,
+   "zones": 24,
+   "major": 17
+  },
+  {
+   "id": "rmg_101265",
+   "template": "4SM0f",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_100494",
+   "template": "Oceans Eleven",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 11,
+   "expected_regions": 11,
+   "zones": 76,
+   "major": 1
+  },
+  {
+   "id": "rmg_102053",
+   "template": "[HotA] 2sm4d(3)",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 26,
+   "major": 13
+  },
+  {
+   "id": "rmg_101037",
+   "template": "Long Run XL",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 20,
+   "major": 10
+  },
+  {
+   "id": "rmg_100206",
+   "template": "Mini Nostalgia",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 15,
+   "expected_regions": 15,
+   "zones": 24,
+   "major": 12
+  },
+  {
+   "id": "rmg_101327",
+   "template": "Marathon XXL",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 23,
+   "expected_regions": 23,
+   "zones": 36,
+   "major": 17
+  },
+  {
+   "id": "rmg_100777",
+   "template": "4SM0d",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 9,
+   "major": 9
+  },
+  {
+   "id": "rmg_102242",
+   "template": "2SM2f(2)",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 7,
+   "major": 6
+  },
+  {
+   "id": "rmg_100305",
+   "template": "Golems Aplenty",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 9,
+   "major": 9
+  },
+  {
+   "id": "rmg_101304",
+   "template": "Small Ring",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_101732",
+   "template": "Newcomers",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 21,
+   "major": 14
+  },
+  {
+   "id": "rmg_101415",
+   "template": "Extreme II XL",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 14,
+   "major": 10
+  },
+  {
+   "id": "rmg_101290",
+   "template": "[HotA] 2sm2c(2)",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 9,
+   "major": 8
+  },
+  {
+   "id": "rmg_101783",
+   "template": "Extreme XL",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 28,
+   "major": 15
+  },
+  {
+   "id": "rmg_100468",
+   "template": "8SM0c",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 10,
+   "zones": 17,
+   "major": 13
+  },
+  {
+   "id": "rmg_100429",
+   "template": "Diamond",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 16,
+   "expected_regions": 16,
+   "zones": 24,
+   "major": 17
+  },
+  {
+   "id": "rmg_102067",
+   "template": "7SB0b",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 7,
+   "major": 6
+  },
+  {
+   "id": "rmg_102035",
+   "template": "Newcomers",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 15,
+   "major": 14
+  },
+  {
+   "id": "rmg_101452",
+   "template": "8SM0c",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 10,
+   "zones": 20,
+   "major": 11
+  },
+  {
+   "id": "rmg_101479",
+   "template": "[HotA]8xm12a",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 33,
+   "expected_regions": 33,
+   "zones": 58,
+   "major": 30
+  },
+  {
+   "id": "rmg_102539",
+   "template": "2SM4d(3)",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 11,
+   "major": 10
+  },
+  {
+   "id": "rmg_102501",
+   "template": "Diamond",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 16,
+   "expected_regions": 16,
+   "zones": 37,
+   "major": 17
+  },
+  {
+   "id": "rmg_102508",
+   "template": "Poor Jebus",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 9,
+   "major": 5
+  },
+  {
+   "id": "rmg_102135",
+   "template": "Cube",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 89,
+   "major": 6
+  },
+  {
+   "id": "rmg_101834",
+   "template": "Speed 2",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 7,
+   "major": 6
+  },
+  {
+   "id": "rmg_100160",
+   "template": "2SM2i(2)",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_101301",
+   "template": "4SM0d",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 40,
+   "major": 15
+  },
+  {
+   "id": "rmg_101444",
+   "template": "Jebus Cross",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 8,
+   "major": 5
+  },
+  {
+   "id": "rmg_100669",
+   "template": "Reckless",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 22,
+   "major": 10
+  },
+  {
+   "id": "rmg_100716",
+   "template": "8MM6",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 26,
+   "expected_regions": 26,
+   "zones": 26,
+   "major": 19
+  },
+  {
+   "id": "rmg_102349",
+   "template": "[HotA] 2sm4d(3)",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 21,
+   "major": 11
+  },
+  {
+   "id": "rmg_100376",
+   "template": "2SM2b",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 8,
+   "major": 7
+  },
+  {
+   "id": "rmg_100284",
+   "template": "Cube",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 29,
+   "major": 7
+  },
+  {
+   "id": "rmg_100366",
+   "template": "8XM8",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 48,
+   "expected_regions": 48,
+   "zones": 57,
+   "major": 2
+  },
+  {
+   "id": "rmg_100857",
+   "template": "5SB0a",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 11,
+   "major": 10
+  },
+  {
+   "id": "rmg_100960",
+   "template": "2SM2f(2)",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_102486",
+   "template": "4SM0d",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 27,
+   "major": 9
+  },
+  {
+   "id": "rmg_102576",
+   "template": "2SM2h",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_100032",
+   "template": "Golems Aplenty",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_100423",
+   "template": "Meeting in Muzgob",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 17,
+   "expected_regions": 14,
+   "zones": 37,
+   "major": 15
+  },
+  {
+   "id": "rmg_101692",
+   "template": "Gimlis Revenge",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_102225",
+   "template": "2SM2f",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_101251",
+   "template": "Ready or Not",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 7,
+   "zones": 17,
+   "major": 11
+  },
+  {
+   "id": "rmg_101929",
+   "template": "8SM0f",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 10,
+   "major": 10
+  },
+  {
+   "id": "rmg_102098",
+   "template": "2SM2h(2)",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 7,
+   "major": 6
+  },
+  {
+   "id": "rmg_100942",
+   "template": "Marathon XL",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 23,
+   "expected_regions": 23,
+   "zones": 30,
+   "major": 5
+  },
+  {
+   "id": "rmg_101818",
+   "template": "2SM2b",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 9,
+   "major": 6
+  },
+  {
+   "id": "rmg_100362",
+   "template": "3SM3d",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 14,
+   "major": 14
+  },
+  {
+   "id": "rmg_101584",
+   "template": "2SM2c",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100954",
+   "template": "[HotA] 2sm2c(2)",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 8,
+   "major": 6
+  },
+  {
+   "id": "rmg_101128",
+   "template": "Small Ring",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_102297",
+   "template": "2SM4d",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 9,
+   "major": 9
+  },
+  {
+   "id": "rmg_101853",
+   "template": "Reckless",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 34,
+   "major": 10
+  },
+  {
+   "id": "rmg_100831",
+   "template": "Reckless",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 40,
+   "major": 12
+  },
+  {
+   "id": "rmg_102478",
+   "template": "6LM10",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 25,
+   "expected_regions": 23,
+   "zones": 37,
+   "major": 9
+  },
+  {
+   "id": "rmg_102619",
+   "template": "Long Run M",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 15,
+   "major": 9
+  },
+  {
+   "id": "rmg_102418",
+   "template": "2SM4d(2)",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 12,
+   "major": 10
+  },
+  {
+   "id": "rmg_100116",
+   "template": "Golems Aplenty",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 20,
+   "major": 9
+  },
+  {
+   "id": "rmg_102254",
+   "template": "2SM4d(3)",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 22,
+   "major": 11
+  },
+  {
+   "id": "rmg_101941",
+   "template": "Mini Nostalgia",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 15,
+   "expected_regions": 15,
+   "zones": 36,
+   "major": 16
+  },
+  {
+   "id": "rmg_100873",
+   "template": "Small Ring",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_102387",
+   "template": "2SM2h(2)",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 7,
+   "major": 6
+  },
+  {
+   "id": "rmg_102133",
+   "template": "8XM12",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 33,
+   "expected_regions": 33,
+   "zones": 41,
+   "major": 33
+  },
+  {
+   "id": "rmg_101710",
+   "template": "Newcomers",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 26,
+   "major": 14
+  },
+  {
+   "id": "rmg_102372",
+   "template": "Mini Nostalgia",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 15,
+   "expected_regions": 15,
+   "zones": 12,
+   "major": 11
+  },
+  {
+   "id": "rmg_100898",
+   "template": "2SM2f(2)",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 7,
+   "major": 5
+  },
+  {
+   "id": "rmg_102357",
+   "template": "Clash of Dragons",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 18,
+   "expected_regions": 18,
+   "zones": 39,
+   "major": 18
+  },
+  {
+   "id": "rmg_100937",
+   "template": "2SM2i",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_102523",
+   "template": "2SM4d(2)",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 17,
+   "major": 11
+  },
+  {
+   "id": "rmg_100450",
+   "template": "Speed 1",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 13,
+   "major": 7
+  },
+  {
+   "id": "rmg_100856",
+   "template": "5SB0b",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_101971",
+   "template": "Fear",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 13,
+   "expected_regions": 1,
+   "zones": 13,
+   "major": 10
+  },
+  {
+   "id": "rmg_101625",
+   "template": "5SB0b",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_101556",
+   "template": "Dwarven Tunnels",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 18,
+   "expected_regions": 18,
+   "zones": 24,
+   "major": 14
+  },
+  {
+   "id": "rmg_100649",
+   "template": "7SB0c",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100451",
+   "template": "2SM2i",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 20,
+   "major": 8
+  },
+  {
+   "id": "rmg_102095",
+   "template": "Marathon XXL",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 23,
+   "expected_regions": 23,
+   "zones": 53,
+   "major": 18
+  },
+  {
+   "id": "rmg_100637",
+   "template": "[HotA] Black'n'Blue",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 11,
+   "expected_regions": 7,
+   "zones": 19,
+   "major": 11
+  },
+  {
+   "id": "rmg_101743",
+   "template": "6LM10a",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 25,
+   "expected_regions": 23,
+   "zones": 80,
+   "major": 22
+  },
+  {
+   "id": "rmg_101819",
+   "template": "2SM4d",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 18,
+   "major": 11
+  },
+  {
+   "id": "rmg_102234",
+   "template": "Gimlis Revenge",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 12,
+   "major": 8
+  },
+  {
+   "id": "rmg_102126",
+   "template": "Long Run XL",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 31,
+   "major": 10
+  },
+  {
+   "id": "rmg_101389",
+   "template": "2SM4d(3)",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 26,
+   "major": 12
+  },
+  {
+   "id": "rmg_102138",
+   "template": "2SM4d",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 13,
+   "major": 10
+  },
+  {
+   "id": "rmg_102139",
+   "template": "5SB0b",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 19,
+   "major": 14
+  },
+  {
+   "id": "rmg_100874",
+   "template": "2SM2h",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 4
+  },
+  {
+   "id": "rmg_102522",
+   "template": "5SB0b",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_100040",
+   "template": "2SM2a",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 4,
+   "expected_regions": 4,
+   "zones": 4,
+   "major": 4
+  },
+  {
+   "id": "rmg_101465",
+   "template": "2SM0k",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 4,
+   "zones": 9,
+   "major": 9
+  },
+  {
+   "id": "rmg_101372",
+   "template": "8MM6",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 26,
+   "expected_regions": 26,
+   "zones": 27,
+   "major": 17
+  },
+  {
+   "id": "rmg_101387",
+   "template": "6SM0b",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 18,
+   "major": 12
+  },
+  {
+   "id": "rmg_100149",
+   "template": "Long Run XL",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 25,
+   "major": 10
+  },
+  {
+   "id": "rmg_102557",
+   "template": "[HotA] Boomerang",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 18,
+   "expected_regions": 18,
+   "zones": 36,
+   "major": 19
+  },
+  {
+   "id": "rmg_101112",
+   "template": "4SM0d",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_100670",
+   "template": "Roadrunner",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 1,
+   "zones": 24,
+   "major": 6
+  },
+  {
+   "id": "rmg_101629",
+   "template": "Long Run XL",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 18,
+   "major": 9
+  },
+  {
+   "id": "rmg_101269",
+   "template": "Golems Aplenty",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 40,
+   "major": 11
+  },
+  {
+   "id": "rmg_102477",
+   "template": "6LM10",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 25,
+   "expected_regions": 23,
+   "zones": 31,
+   "major": 21
+  },
+  {
+   "id": "rmg_100286",
+   "template": "Dwarven Tunnels",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 18,
+   "expected_regions": 18,
+   "zones": 23,
+   "major": 15
+  },
+  {
+   "id": "rmg_102293",
+   "template": "Newcomers",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 27,
+   "major": 15
+  },
+  {
+   "id": "rmg_102214",
+   "template": "[HotA] Jebus Cross",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 9,
+   "major": 5
+  },
+  {
+   "id": "rmg_102483",
+   "template": "5SB0b",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 16,
+   "major": 9
+  },
+  {
+   "id": "rmg_102227",
+   "template": "6SM0d",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 4,
+   "major": 3
+  },
+  {
+   "id": "rmg_100976",
+   "template": "2SM2i",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_102626",
+   "template": "Skirmish M",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 13,
+   "major": 7
+  },
+  {
+   "id": "rmg_102363",
+   "template": "Golems Aplenty",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 12,
+   "major": 9
+  },
+  {
+   "id": "rmg_101295",
+   "template": "Poor Jebus",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 24,
+   "major": 9
+  },
+  {
+   "id": "rmg_100063",
+   "template": "Reckless",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 44,
+   "major": 11
+  },
+  {
+   "id": "rmg_102283",
+   "template": "Ready or Not",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 7,
+   "zones": 20,
+   "major": 15
+  },
+  {
+   "id": "rmg_101425",
+   "template": "4SM0d",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_100692",
+   "template": "2SM2f",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 7,
+   "major": 6
+  },
+  {
+   "id": "rmg_100639",
+   "template": "6LM10",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 25,
+   "expected_regions": 23,
+   "zones": 74,
+   "major": 17
+  },
+  {
+   "id": "rmg_101981",
+   "template": "2SM4d(3)",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 27,
+   "major": 15
+  },
+  {
+   "id": "rmg_101596",
+   "template": "Cube",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 16,
+   "major": 9
+  },
+  {
+   "id": "rmg_102166",
+   "template": "6LM10",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 25,
+   "expected_regions": 23,
+   "zones": 26,
+   "major": 6
+  },
+  {
+   "id": "rmg_101642",
+   "template": "8SM0c",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 10,
+   "zones": 14,
+   "major": 12
+  },
+  {
+   "id": "rmg_102154",
+   "template": "2SM2b",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 11,
+   "major": 7
+  },
+  {
+   "id": "rmg_100141",
+   "template": "Cube",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 34,
+   "major": 12
+  },
+  {
+   "id": "rmg_100393",
+   "template": "2SM2f(2)",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 8,
+   "major": 7
+  },
+  {
+   "id": "rmg_100329",
+   "template": "5SB0b",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_101833",
+   "template": "2SM2i(2)",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 4,
+   "major": 4
+  },
+  {
+   "id": "rmg_100894",
+   "template": "Headquarters",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 25,
+   "major": 11
+  },
+  {
+   "id": "rmg_101250",
+   "template": "2SM2i",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 8,
+   "major": 5
+  },
+  {
+   "id": "rmg_101796",
+   "template": "Schaafworld",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 3,
+   "expected_regions": 3,
+   "zones": 11,
+   "major": 3
+  },
+  {
+   "id": "rmg_102072",
+   "template": "2SM2b(2)",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_102455",
+   "template": "Spider",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 24,
+   "expected_regions": 24,
+   "zones": 58,
+   "major": 20
+  },
+  {
+   "id": "rmg_101011",
+   "template": "2SM2h(2)",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 18,
+   "major": 7
+  },
+  {
+   "id": "rmg_100084",
+   "template": "SuperSlam",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 4,
+   "zones": 8,
+   "major": 3
+  },
+  {
+   "id": "rmg_102410",
+   "template": "[HotA] Nine-day Wonder",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 8,
+   "major": 7
+  },
+  {
+   "id": "rmg_100787",
+   "template": "2SM4d",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 16,
+   "major": 11
+  },
+  {
+   "id": "rmg_102385",
+   "template": "Small Ring",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_102174",
+   "template": "4SM0d",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 32,
+   "major": 9
+  },
+  {
+   "id": "rmg_101102",
+   "template": "Golems Aplenty",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 23,
+   "major": 8
+  },
+  {
+   "id": "rmg_102552",
+   "template": "2SM2h(2)",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 6,
+   "major": 5
+  },
+  {
+   "id": "rmg_100283",
+   "template": "2SM2b",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 12,
+   "major": 9
+  },
+  {
+   "id": "rmg_102608",
+   "template": "4SM0g",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 5,
+   "zones": 1,
+   "major": 1
+  },
+  {
+   "id": "rmg_101133",
+   "template": "8XM8",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 48,
+   "expected_regions": 48,
+   "zones": 49,
+   "major": 34
+  },
+  {
+   "id": "rmg_101305",
+   "template": "Small Ring",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_101754",
+   "template": "4SM4e",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 14,
+   "major": 12
+  },
+  {
+   "id": "rmg_101651",
+   "template": "4SM4e",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 21,
+   "major": 13
+  },
+  {
+   "id": "rmg_101648",
+   "template": "2SM4d",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_102614",
+   "template": "Poor Jebus",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 14,
+   "major": 5
+  },
+  {
+   "id": "rmg_100704",
+   "template": "2SM2c",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 8,
+   "major": 7
+  },
+  {
+   "id": "rmg_100546",
+   "template": "4SM0g",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 5,
+   "zones": 3,
+   "major": 2
+  },
+  {
+   "id": "rmg_101033",
+   "template": "2SM0k",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 4,
+   "zones": 10,
+   "major": 9
+  },
+  {
+   "id": "rmg_101237",
+   "template": "Extreme II XL",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 13,
+   "major": 10
+  },
+  {
+   "id": "rmg_101440",
+   "template": "Golems Aplenty",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100239",
+   "template": "Clash of Dragons",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 18,
+   "expected_regions": 18,
+   "zones": 53,
+   "major": 18
+  },
+  {
+   "id": "rmg_100152",
+   "template": "5SB0b",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_102068",
+   "template": "Meeting in Muzgob",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 17,
+   "expected_regions": 14,
+   "zones": 18,
+   "major": 13
+  },
+  {
+   "id": "rmg_102201",
+   "template": "3SB0c",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 10,
+   "major": 10
+  },
+  {
+   "id": "rmg_100606",
+   "template": "6LM10",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 25,
+   "expected_regions": 23,
+   "zones": 50,
+   "major": 8
+  },
+  {
+   "id": "rmg_102111",
+   "template": "Reckless",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 52,
+   "major": 12
+  },
+  {
+   "id": "rmg_100353",
+   "template": "2SM4d",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 10,
+   "major": 10
+  },
+  {
+   "id": "rmg_100650",
+   "template": "5SB0a",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 11,
+   "major": 8
+  },
+  {
+   "id": "rmg_101519",
+   "template": "Clash of Dragons",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 18,
+   "expected_regions": 18,
+   "zones": 55,
+   "major": 18
+  },
+  {
+   "id": "rmg_101769",
+   "template": "3SB0c",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 11,
+   "major": 11
+  },
+  {
+   "id": "rmg_100148",
+   "template": "Extreme L",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 16,
+   "major": 10
+  },
+  {
+   "id": "rmg_102003",
+   "template": "2SM2b",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 11,
+   "major": 7
+  },
+  {
+   "id": "rmg_101662",
+   "template": "Extreme XL",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 22,
+   "major": 12
+  },
+  {
+   "id": "rmg_101973",
+   "template": "[HotA] Diamond",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 16,
+   "expected_regions": 16,
+   "zones": 17,
+   "major": 14
+  },
+  {
+   "id": "rmg_100201",
+   "template": "8SM0f",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 12,
+   "major": 12
+  },
+  {
+   "id": "rmg_102495",
+   "template": "Mini Nostalgia",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 15,
+   "expected_regions": 15,
+   "zones": 31,
+   "major": 15
+  },
+  {
+   "id": "rmg_102022",
+   "template": "Newcomers",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 24,
+   "major": 14
+  },
+  {
+   "id": "rmg_102169",
+   "template": "Small Ring",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_100083",
+   "template": "6SM0e",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 25,
+   "major": 17
+  },
+  {
+   "id": "rmg_100136",
+   "template": "2SM2b(2)",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 6,
+   "major": 5
+  },
+  {
+   "id": "rmg_100570",
+   "template": "2SM0k",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 4,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_101395",
+   "template": "2SM2h",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 14,
+   "major": 10
+  },
+  {
+   "id": "rmg_100453",
+   "template": "South of Hell",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 11,
+   "expected_regions": 8,
+   "zones": 36,
+   "major": 13
+  },
+  {
+   "id": "rmg_101491",
+   "template": "2SM4d(2)",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 19,
+   "major": 13
+  },
+  {
+   "id": "rmg_100844",
+   "template": "2SM4d(3)",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 18,
+   "major": 10
+  },
+  {
+   "id": "rmg_101647",
+   "template": "Dwarven Tunnels",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 18,
+   "expected_regions": 18,
+   "zones": 28,
+   "major": 17
+  },
+  {
+   "id": "rmg_102105",
+   "template": "2SM2b(2)",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100477",
+   "template": "Worlds at War",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 17,
+   "expected_regions": 17,
+   "zones": 19,
+   "major": 15
+  },
+  {
+   "id": "rmg_100260",
+   "template": "Headquarters",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 17,
+   "major": 9
+  },
+  {
+   "id": "rmg_102550",
+   "template": "8XM8",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 48,
+   "expected_regions": 48,
+   "zones": 56,
+   "major": 1
+  },
+  {
+   "id": "rmg_101455",
+   "template": "Coldshadow's Fantasy",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 21,
+   "expected_regions": 21,
+   "zones": 50,
+   "major": 21
+  },
+  {
+   "id": "rmg_102306",
+   "template": "Ready or Not",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 7,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_102082",
+   "template": "2SM4d(2)",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 9,
+   "major": 9
+  },
+  {
+   "id": "rmg_101469",
+   "template": "Clash of Dragons",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 18,
+   "expected_regions": 18,
+   "zones": 31,
+   "major": 17
+  },
+  {
+   "id": "rmg_101536",
+   "template": "5SB0a",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_101340",
+   "template": "Panic",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 13,
+   "zones": 18,
+   "major": 10
+  },
+  {
+   "id": "rmg_100636",
+   "template": "Long Run XL",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 21,
+   "major": 10
+  },
+  {
+   "id": "rmg_101693",
+   "template": "[HotA] Mini-Nostalgia",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 15,
+   "expected_regions": 15,
+   "zones": 32,
+   "major": 16
+  },
+  {
+   "id": "rmg_101826",
+   "template": "2SM2f",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 10,
+   "major": 6
+  },
+  {
+   "id": "rmg_100275",
+   "template": "4SM4e",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 18,
+   "major": 13
+  },
+  {
+   "id": "rmg_102305",
+   "template": "6SM0d",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_101961",
+   "template": "2SM2b",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_100838",
+   "template": "Fear",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 1,
+   "zones": 15,
+   "major": 12
+  },
+  {
+   "id": "rmg_101718",
+   "template": "8XM12",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 33,
+   "expected_regions": 33,
+   "zones": 43,
+   "major": 4
+  },
+  {
+   "id": "rmg_102640",
+   "template": "2SM2c",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_102255",
+   "template": "6LM10a",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 25,
+   "expected_regions": 23,
+   "zones": 81,
+   "major": 21
+  },
+  {
+   "id": "rmg_101603",
+   "template": "2SM2f(2)",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 9,
+   "major": 6
+  },
+  {
+   "id": "rmg_102488",
+   "template": "2SM2b",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_102057",
+   "template": "5SB0b",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_101466",
+   "template": "2SM4d",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 11,
+   "major": 10
+  },
+  {
+   "id": "rmg_102110",
+   "template": "2SM4d(2)",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 39,
+   "major": 12
+  },
+  {
+   "id": "rmg_101740",
+   "template": "Meeting in Muzgob",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 17,
+   "expected_regions": 14,
+   "zones": 17,
+   "major": 9
+  },
+  {
+   "id": "rmg_100262",
+   "template": "Meeting in Muzgob",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 17,
+   "expected_regions": 14,
+   "zones": 19,
+   "major": 12
+  },
+  {
+   "id": "rmg_101122",
+   "template": "Speed 1",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 9,
+   "major": 8
+  },
+  {
+   "id": "rmg_101849",
+   "template": "3SB0b",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_101687",
+   "template": "Spider",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 24,
+   "expected_regions": 24,
+   "zones": 42,
+   "major": 21
+  },
+  {
+   "id": "rmg_100409",
+   "template": "2SM2h",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_100079",
+   "template": "[HotA] 8mm6a",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 26,
+   "expected_regions": 26,
+   "zones": 65,
+   "major": 20
+  },
+  {
+   "id": "rmg_101680",
+   "template": "2SM2i",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100848",
+   "template": "4SM0g",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 5,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100965",
+   "template": "Reckless",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 43,
+   "major": 11
+  },
+  {
+   "id": "rmg_100804",
+   "template": "Extreme L",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 14,
+   "major": 10
+  },
+  {
+   "id": "rmg_101626",
+   "template": "[HotA] 2sm2c(2)",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 7,
+   "major": 6
+  },
+  {
+   "id": "rmg_100412",
+   "template": "SuperSlam",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 4,
+   "zones": 14,
+   "major": 7
+  },
+  {
+   "id": "rmg_100987",
+   "template": "Golems Aplenty",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 13,
+   "major": 9
+  },
+  {
+   "id": "rmg_102613",
+   "template": "8XM8",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 48,
+   "expected_regions": 48,
+   "zones": 58,
+   "major": 30
+  },
+  {
+   "id": "rmg_102330",
+   "template": "5SB0a",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 12,
+   "major": 9
+  },
+  {
+   "id": "rmg_101362",
+   "template": "8SM0f",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 13,
+   "major": 12
+  },
+  {
+   "id": "rmg_102301",
+   "template": "HyperCube",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 20,
+   "expected_regions": 20,
+   "zones": 28,
+   "major": 20
+  },
+  {
+   "id": "rmg_102326",
+   "template": "8MM6",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 26,
+   "expected_regions": 26,
+   "zones": 33,
+   "major": 13
+  },
+  {
+   "id": "rmg_100094",
+   "template": "Triad XL",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 13,
+   "zones": 37,
+   "major": 10
+  },
+  {
+   "id": "rmg_101939",
+   "template": "Ready or Not",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 7,
+   "zones": 27,
+   "major": 13
+  },
+  {
+   "id": "rmg_102146",
+   "template": "6SM0e",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 15,
+   "major": 14
+  },
+  {
+   "id": "rmg_100082",
+   "template": "2SM2h(2)",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 6,
+   "major": 5
+  },
+  {
+   "id": "rmg_102536",
+   "template": "Small Ring",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_100548",
+   "template": "2SM4d(2)",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 11,
+   "major": 10
+  },
+  {
+   "id": "rmg_102548",
+   "template": "South of Hell",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 11,
+   "expected_regions": 8,
+   "zones": 20,
+   "major": 8
+  },
+  {
+   "id": "rmg_102462",
+   "template": "Panic",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 13,
+   "zones": 22,
+   "major": 11
+  },
+  {
+   "id": "rmg_102028",
+   "template": "8MM6",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 26,
+   "expected_regions": 26,
+   "zones": 23,
+   "major": 18
+  },
+  {
+   "id": "rmg_102479",
+   "template": "Coldshadow's Fantasy",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 21,
+   "expected_regions": 21,
+   "zones": 31,
+   "major": 21
+  },
+  {
+   "id": "rmg_102342",
+   "template": "8XM12",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 33,
+   "expected_regions": 33,
+   "zones": 21,
+   "major": 18
+  },
+  {
+   "id": "rmg_101227",
+   "template": "Worlds at War",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 17,
+   "expected_regions": 17,
+   "zones": 15,
+   "major": 13
+  },
+  {
+   "id": "rmg_101233",
+   "template": "4SM0g",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 5,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_101882",
+   "template": "2SM2h",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 8,
+   "major": 7
+  },
+  {
+   "id": "rmg_100465",
+   "template": "2SM2h(2)",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_102598",
+   "template": "Extreme XL",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 20,
+   "major": 10
+  },
+  {
+   "id": "rmg_102421",
+   "template": "Extreme II XL",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 11,
+   "major": 6
+  },
+  {
+   "id": "rmg_102436",
+   "template": "8SM0c",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 10,
+   "zones": 18,
+   "major": 13
+  },
+  {
+   "id": "rmg_102460",
+   "template": "Oceans Eleven",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 11,
+   "expected_regions": 11,
+   "zones": 34,
+   "major": 5
+  },
+  {
+   "id": "rmg_102464",
+   "template": "2SM2c",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_101911",
+   "template": "Newcomers",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 43,
+   "major": 16
+  },
+  {
+   "id": "rmg_101352",
+   "template": "4SM0f",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 8,
+   "major": 8
+  },
+  {
+   "id": "rmg_101675",
+   "template": "Golems Aplenty",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 20,
+   "major": 11
+  },
+  {
+   "id": "rmg_101086",
+   "template": "Newcomers",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 21,
+   "major": 14
+  },
+  {
+   "id": "rmg_101503",
+   "template": "8XM12a",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 33,
+   "expected_regions": 33,
+   "zones": 49,
+   "major": 32
+  },
+  {
+   "id": "rmg_101132",
+   "template": "Extreme L",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 12,
+   "major": 8
+  },
+  {
+   "id": "rmg_100911",
+   "template": "Nostalgia",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 24,
+   "expected_regions": 24,
+   "zones": 56,
+   "major": 25
+  },
+  {
+   "id": "rmg_101097",
+   "template": "2SM2b",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_100655",
+   "template": "Nostalgia",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 24,
+   "expected_regions": 24,
+   "zones": 51,
+   "major": 24
+  },
+  {
+   "id": "rmg_102030",
+   "template": "8XM12",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 33,
+   "expected_regions": 33,
+   "zones": 36,
+   "major": 17
+  },
+  {
+   "id": "rmg_100245",
+   "template": "8XM8",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 48,
+   "expected_regions": 48,
+   "zones": 53,
+   "major": 32
+  },
+  {
+   "id": "rmg_100313",
+   "template": "2SM2a",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 4,
+   "expected_regions": 4,
+   "zones": 3,
+   "major": 3
+  },
+  {
+   "id": "rmg_100924",
+   "template": "Triad L",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 13,
+   "zones": 23,
+   "major": 10
+  },
+  {
+   "id": "rmg_101918",
+   "template": "Roadrunner",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 1,
+   "zones": 19,
+   "major": 3
+  },
+  {
+   "id": "rmg_101221",
+   "template": "[HotA] Apocalypse",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 14,
+   "expected_regions": 10,
+   "zones": 49,
+   "major": 14
+  },
+  {
+   "id": "rmg_100915",
+   "template": "2SM2f(2)",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 18,
+   "major": 8
+  },
+  {
+   "id": "rmg_101984",
+   "template": "7SB0b",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 11,
+   "major": 10
+  },
+  {
+   "id": "rmg_102260",
+   "template": "Reckless",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 23,
+   "major": 8
+  },
+  {
+   "id": "rmg_102010",
+   "template": "Golems Aplenty",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 12,
+   "major": 8
+  },
+  {
+   "id": "rmg_100224",
+   "template": "7SB0b",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_102401",
+   "template": "4SM4e",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 12,
+   "zones": 12,
+   "major": 12
+  },
+  {
+   "id": "rmg_100132",
+   "template": "Jebus Cross",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 8,
+   "major": 5
+  },
+  {
+   "id": "rmg_100212",
+   "template": "Poor Jebus",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 7,
+   "major": 5
+  },
+  {
+   "id": "rmg_100901",
+   "template": "8MM6",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 26,
+   "expected_regions": 26,
+   "zones": 33,
+   "major": 23
+  },
+  {
+   "id": "rmg_101663",
+   "template": "6LM10",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 25,
+   "expected_regions": 23,
+   "zones": 34,
+   "major": 20
+  },
+  {
+   "id": "rmg_100337",
+   "template": "3SB0b",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 8,
+   "expected_regions": 8,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_101579",
+   "template": "South of Hell",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 11,
+   "expected_regions": 8,
+   "zones": 14,
+   "major": 14
+  },
+  {
+   "id": "rmg_102049",
+   "template": "2SM2i(2)",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_102217",
+   "template": "6SM0b",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 10,
+   "major": 10
+  },
+  {
+   "id": "rmg_101700",
+   "template": "8MM6",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 26,
+   "expected_regions": 26,
+   "zones": 36,
+   "major": 13
+  },
+  {
+   "id": "rmg_100969",
+   "template": "2SM2i(2)",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_100935",
+   "template": "Meeting in Muzgob",
+   "size": 144,
+   "levels": 2,
+   "template_zones": 17,
+   "expected_regions": 14,
+   "zones": 39,
+   "major": 14
+  },
+  {
+   "id": "rmg_101477",
+   "template": "Balance XL",
+   "size": 108,
+   "levels": 2,
+   "template_zones": 12,
+   "expected_regions": 10,
+   "zones": 26,
+   "major": 13
+  },
+  {
+   "id": "rmg_100905",
+   "template": "3SB0c",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 10,
+   "major": 10
+  },
+  {
+   "id": "rmg_100062",
+   "template": "Extreme II XL",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 10,
+   "expected_regions": 10,
+   "zones": 14,
+   "major": 8
+  },
+  {
+   "id": "rmg_101073",
+   "template": "5SB0a",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 10,
+   "major": 10
+  },
+  {
+   "id": "rmg_101976",
+   "template": "2SM2a",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 4,
+   "expected_regions": 4,
+   "zones": 2,
+   "major": 2
+  },
+  {
+   "id": "rmg_101856",
+   "template": "2SM2i",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 5,
+   "expected_regions": 5,
+   "zones": 5,
+   "major": 5
+  },
+  {
+   "id": "rmg_100698",
+   "template": "3SM3d",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 16,
+   "major": 12
+  },
+  {
+   "id": "rmg_101554",
+   "template": "4SM0g",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 8,
+   "expected_regions": 5,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_100542",
+   "template": "Vortex",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 12,
+   "major": 6
+  },
+  {
+   "id": "rmg_100166",
+   "template": "Golems Aplenty",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 35,
+   "major": 9
+  },
+  {
+   "id": "rmg_100761",
+   "template": "5SB0b",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 7,
+   "major": 7
+  },
+  {
+   "id": "rmg_102210",
+   "template": "4SM0d",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 9,
+   "expected_regions": 9,
+   "zones": 13,
+   "major": 10
+  },
+  {
+   "id": "rmg_102123",
+   "template": "3SM3d",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 18,
+   "major": 14
+  },
+  {
+   "id": "rmg_102321",
+   "template": "2SM2b(2)",
+   "size": 36,
+   "levels": 2,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 6,
+   "major": 6
+  },
+  {
+   "id": "rmg_101488",
+   "template": "2SM2f(2)",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 6,
+   "expected_regions": 6,
+   "zones": 3,
+   "major": 3
+  },
+  {
+   "id": "rmg_102398",
+   "template": "Fear",
+   "size": 144,
+   "levels": 1,
+   "template_zones": 13,
+   "expected_regions": 1,
+   "zones": 15,
+   "major": 9
+  },
+  {
+   "id": "rmg_100747",
+   "template": "3SM3d",
+   "size": 72,
+   "levels": 2,
+   "template_zones": 14,
+   "expected_regions": 14,
+   "zones": 20,
+   "major": 15
+  },
+  {
+   "id": "rmg_100752",
+   "template": "7SB0b",
+   "size": 36,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 2,
+   "major": 2
+  },
+  {
+   "id": "rmg_100386",
+   "template": "[HotA] Skirmish(M)",
+   "size": 72,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 10,
+   "major": 8
+  },
+  {
+   "id": "rmg_100020",
+   "template": "7SB0c",
+   "size": 108,
+   "levels": 1,
+   "template_zones": 7,
+   "expected_regions": 7,
+   "zones": 13,
+   "major": 8
+  }
+ ]
+}

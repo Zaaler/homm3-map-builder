@@ -1,67 +1,116 @@
 # Feature State
 
 > Always current. Overwrite stale lines; never leave an outdated status here.
+> Feature definition: `docs/task_v4.md` (the user's task v4, copied into the repo). Where it
+> disagrees with this brain on what to build, the task wins; on process, `PROTOCOL.md` wins.
+> Operating mode: **unattended** (no questions; defaults recorded in HISTORY.md).
 
 | Field | Value |
 |---|---|
-| Feature | Learned terrain (diffusion model) and hand-made placement: roads into entrances, guarded treasure piles |
-| Slug | `learned-terrain` |
+| Feature | Learned HoMM3 map generator for HotA 1.8.0 (masked discrete diffusion, pretrain on random maps, fine-tune on classic maps, preference input) |
+| Slug | `hota-diffusion` |
 | Phase | `EXECUTE` |
-| Active step | S1-S3 done; S4-S6 held by the user |
-| Last result | H6: roads into entrances and guarded piles; dev seeds 1-2: placement in band 12/12, balance 12/12, gate 12/12, classifier 0.554 |
-| Last updated | 2026-12-04 |
+| Active step | P1a small-scale check (running); P2.R repair; P2 object models (code written) |
+| Last result | H14: Phase 0 gate PASS (classic 334/334, random 1000/1000, autotiler 74/74, sizes 6/6) |
+| Last updated | 2026-12-05 12:40 |
+
+## Status for the user (finished / running / failed / next)
+
+- **Finished:**
+  - Phase 0, gate passed (H14). Up-conversion/writer, round-trip, L1/L2 load check, autotiler,
+    sizes up to 252, zones (H9), splits, records for every map, template vocabulary,
+    `reports/phase0_audit.md`.
+  - Phase 1 code: pack (`<D>/pack/v2`, 75,513 levels), U-Net and DiT, 15% condition dropout,
+    LoRA, eval tool.
+  - Phase 2 code: object pack, grid and set models, repair pass (H13), generation pipeline.
+- **Running:** P1a, a U-Net on 72x72 surface random maps, terrain+road, 0.75 h
+  (`<D>/runs/p1a_unet72`).
+- **Failed / incidents:**
+  - B1 and B2 (GUI automation not permitted, H4).
+  - The first full round-trip deadlocked, and the name vocabulary was overwritten once (H12).
+    Both are fixed and the round-trip has been re-run.
+- **Next:**
+  - P1a eval (samples -> .h3m -> L1/L2).
+  - P1b: U-Net vs DiT, 2 h pretraining + 0.5 h fine-tuning each.
+  - Grid vs set object comparison.
 
 ## Goal
 
-The user judged the map-refinement-visual renders (2026-12-04): terrain construction is
-"average and novice"; resources and artifacts guarded by monsters are mostly not grouped as on
-hand-made maps, and monsters are sometimes in the wrong place relative to the items; roads stop
-one tile short of castle and mine entrances. They asked for these fixes and pointed to a
-diffusion model for terrain as the starting point, because hand-written rules have not captured
-how hand-made terrain is composed.
+A diffusion model that outputs valid `.h3m` maps that load in HotA 1.8.0, in the style of the
+334 hand-made maps shipped with HoMM3 Complete; pretrained on random maps, fine-tuned on the
+classic maps; finally a tool that takes selected reference maps as preference input.
 
-The feature (1) fixes roads and guarded treasure with rules, measured by
-`tools/placement_check.py` against the references, and (2) learns the terrain layer from the
-349 reference maps with a conditional diffusion model: the generator still decides the zone
-plan, towns, objects and balance; the model paints terrain, water, obstacle masses, rivers
-inside that plan; the generator then legalises the result (sprites, passability, reserved
-tiles) and runs every existing gate.
+Requirements: HotA 1.8.0 format incl. Cove, Factory, Bulwark towns and Highlands, Wasteland
+terrains; every map size the installed HotA offers (classic maps stop at 144; larger sizes per
+task 0.5).
 
-## Success criteria
+## Success criteria (priority order)
 
-All on the 12-config matrix, fresh seeds (chosen at VERIFY, never used in tuning), 24 maps:
-`bash tools/run_matrix.sh <out> <s1> <s2>`, plus `python tools/placement_check.py <out> --refs 150`.
+> **Random-map source: VCMI.** HotA's own generator could not be scripted (B1); every report states
+> that pretraining used VCMI random maps.
 
-- [ ] **Roads into entrances:** road on the town entrance tile on >= 95% of towns with a road
-      nearby (refs median 1.00, ours 0.00 at H1); `ent_road_mine` (wood and ore mines only,
-      H2) median >= 0.5 (refs 0.62, ours 0.00). No new roads to the other mines (refs: a road
-      at only ~15% of them, mostly roads passing by).
-- [ ] **Guarded treasure:** `pick_cluster`, `pick_behind_guard`, `guard_useless` inside the
-      reference p10-p90 band on >= 80% of maps; median `guard_useless` <= reference median (0.46).
-- [ ] **Learned terrain:** a patch discriminator (small CNN, trained on reference vs generated
-      64x64 terrain/obstacle patches, held-out maps) is measured on the current generator first;
-      the new terrain must lower its held-out accuracy by >= 0.10 (absolute), and the
-      design_gap classifier must stay <= 0.65 (0.649 at map-refinement-visual H8).
-- [ ] **Design gate:** >= 90% of maps pass `design_gap --check` (<= 5 of 31 out of band).
-- [ ] **Still valid and balanced:** validate 100%, `metrics --check` >= 90%, allied `--teams`
-      >= 90%, `tools/vcmi_load.py` 100% with no errors.
-- [ ] **Visual (manual, non-blocking):** the user judges renders of the new samples next to a
-      reference render (M7).
+- [ ] **1 Validity:** generated maps pass the strict parser (`h3m` re-parse) and every rule check
+      of the repair section (`python tools/repair.py --check <maps>`, P2.R).
+- [ ] **2 Loads in HotA 1.8.0:** load-check level recorded per delivered map (L1 strict re-parse
+      always; L2 VCMI headless if VCMI accepts genuine HotA 1.8 maps; L3 HotA editor if branch B2
+      works, else "not yet opened in HotA" + a one-line manual instruction).
+- [ ] **3 Preference (only after 1 and 2):** maps generated from a reference group are closer to it
+      than to a contrasting group on terrain mix, water share, object density, town count, guard
+      strength (P3 check).
+- [ ] Gates: Phase 0 (>= 98% classic and random sample round-trip + load check; new-content check;
+      autotiler test; audit), Phase 1 (fine-tune beats pretrained on classic val loss; >= 90% terrain
+      samples re-tile and load; no near-copy at default guidance), Phase 2 (>= 50% of generated maps
+      pass every validity check after repair).
+- [ ] Deliverables: `reports/` (phase0_audit, phase1-3, experiments, final_summary), 20 maps in
+      `output/` with previews, repair logs, NN distances, load level, smoke test; `codebase/README.md`;
+      brain folded in.
 
 ## Must not break
 
-- [ ] `python -m h3m.check ../reference/maps` stays at 334/334.
-- [ ] `generate` CLI options unchanged; without `--allies` maps are free-for-all. Generation
-      still works without PyTorch (the learned terrain is optional; rule terrain is the fallback).
-- [ ] `reference/` and `GOG Galaxy/` are never modified (`git status reference` clean).
+- [ ] `python -m h3m.check reference/maps` stays 334/334 (codec).
+- [ ] Game install and source map folders are read-only (`git status reference` clean; never write
+      under `GOG Galaxy/`). Work on copies.
+- [ ] Never train on classic val/test maps; never select or stop on test maps.
+- [ ] No downloads of maps/datasets; nothing pushed or published.
+
+## Hard stops (task)
+
+Map folders missing/unreadable; < 90% of classic maps round-trip after Phase 0 fallbacks; compute
+limit reached.
+
+## Compute plan (limit 72 GPU-hours of training, task default; RTX 2070 SUPER 8 GB)
+
+Ledger: every training run appends its GPU-hours to `<D>/runs/compute.jsonl` (tools/train_*.py).
+Smoke tests are listed there too and count against the limit.
+
+No single run > 7.2 h (10%). Reserve 10.8 h (15%) for the final model and deliverable maps.
+Seeds per configuration cut from 3 to 2 (cut rule 2) for the main comparisons and to 1 for
+Experiment 1 tiers beyond the first seed (cut rule 2, H1); Mamba not planned (cut rule 1:
+only if U-Net and DiT both fail at 144).
+
+| Run | Estimate (GPU-h) | Spent |
+|---|---|---|
+| P1a small-scale check (72x72 surface, terrain+road) | 1.0 | 0.75 |
+| P1b backbone comparison U-Net vs DiT (2 h pretrain + 0.5 h FT each) | 5.0 | 0 |
+| P1b main pretrain (winner) | 7.0 | 0 |
+| P1b fine-tune LoRA vs full (+ one fallback) | 2.1 | 0 |
+| E1 random-map count, 5 tiers x 2 seeds x (1 h + 0.25 h) | 12.5 | 0 |
+| E2 classic-map count, 3 sizes x 2 seeds x 0.4 h | 2.4 | 0 |
+| P2 grid vs set comparison (< 3% each) | 4.2 | 0 |
+| P2 main pretrain + fine-tune | 8.0 | 0 |
+| E3 sampling modes (inference) | 1.0 | 0 |
+| Reserve: final model + deliverables | 10.8 | 0 |
+| **Total** | **54.0 of 72** | **0** |
+
+Smoke tests before this task: ~0.05 h (not counted against the plan; recorded in H1).
 
 ## Development checks (allowed during work)
 
 | Check | Command | Last result |
 |---|---|---|
-| Placement | `python tools/placement_check.py <maps> --refs 150` | H6 (ltp/s3b, seeds 1-2): ent_road_town 1.00, ent_road_mine 1.00, pick_cluster 0.73, pick_behind_guard 0.50, guard_useless 0.30, all in band |
-| Realism dev loop | `bash tools/realism_dev.sh <out> <seeds>` | carried over (map-refinement-visual H5) |
-| Render | `python tools/render_map.py <map>` | carried over |
+| Codec | `python -m h3m.check reference/maps` (from `codebase/`) | 334/334 (carried over) |
+| Round-trip + load | `python tools/roundtrip_check.py --classic --random 1000` | 334/334, 1000/1000 (H14) |
+| Repair rules | `python tools/repair.py --check <maps>` | classic val raw 5/30, repaired 27/30 (H13) |
 
 ## Open branches
 
@@ -73,15 +122,13 @@ All on the 12-config matrix, fresh seeds (chosen at VERIFY, never used in tuning
 
 | ID | File(s) | What to check | Result |
 |---|---|---|---|
-| M2 | `samples/M_2p_underground.h3t` | Opens in `h3hota_tmpled.exe`; the random-map screen generates from it | pending (low priority, carried over) |
-| M7 | renders of the new samples | Terrain, guarded piles and roads look hand-made next to a reference render | after VERIFY |
+| | | | |
 
 ## Blockers / open questions
 
-- **For the user:** the diffusion steps S4-S6 are held (H3). They need PyTorch with CUDA
-  (about 2.5 GB from download.pytorch.org): resume them, or verify and fold in the rule fixes
-  without the learned-terrain criterion.
+- none
 
 ## Next action
 
-Waiting on the user: resume S4 (PyTorch download), or re-scope to the rule fixes and run S7 verify on fresh seeds.
+Evaluate P1a (`python tools/eval_layout.py --ckpt <D>/runs/p1a_unet72/last.pt --sizes 72 ...`), then
+start P1b pretraining (U-Net, then DiT; 2 h each).

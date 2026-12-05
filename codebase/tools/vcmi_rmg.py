@@ -325,6 +325,22 @@ class Vcmi:
             self.crt.free(gen)
         return ret[0]
 
+    def load_map(self, raw: bytes, name: str = "check", encoding: str = "CP1252") -> int:
+        """Load a map from file bytes (.h3m, gzipped or not) with VCMI's own loader, headless.
+        Returns an owned CMap* (free with free_map); raises OSError (message in self.last_error)
+        when VCMI rejects the map."""
+        if not hasattr(self, "_load_buf"):
+            self._load_buf = self.fn(
+                "?loadMap@CMapService@@UEBA?AV?$unique_ptr@VCMap@@U?$default_delete@VCMap@@@std@@@std@@"
+                "PEBEHAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@11PEAVIGameInfoCallback@@@Z",
+                C.c_void_p, C.c_void_p, C.c_void_p, C.c_char_p, C.c_int, *[C.c_void_p] * 4)
+        buf = C.create_string_buffer(raw, len(raw))
+        strs = [self.std_string(s) for s in (name, "core", encoding)]
+        ret = (C.c_void_p * 1)()
+        self.last_error = None
+        self._load_buf(self.svc, C.addressof(ret), buf, len(raw), *[C.addressof(s[0]) for s in strs], self.cb)
+        return ret[0]
+
     def save(self, cmap: int, path: Path):
         holder = (C.c_void_p * 1)(cmap)  # std::unique_ptr<CMap> is a bare pointer
         self._cb_setmap(self.cb, cmap)  # the editor does this in MapController::setMap

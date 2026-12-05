@@ -23,6 +23,8 @@ Layers, each shaped [levels, size, size] (level 0 surface, 1 underground):
                       fixed in the file (random monster or random count); 0 elsewhere
     blocked   uint8   1 where any object's footprint blocks the tile
     visit     uint8   1 where a tile is an object's entrance (visitable)
+    obstacle  uint8   1 where an object with no entrance (tree, mountain, lake, decoration) blocks
+                      the tile: the layout part of `blocked`, without mines, towns, pickups, guards
 Terrain sprite variants (view/flip) are not stored: they are rebuilt from the terrain types.
 
 Also stored: `objects` (N x 7 int32: x, y, z, token, owner, guard, template_index) so overlapping
@@ -171,7 +173,7 @@ def encode(m, vocab: Vocab, creature_ai=None):
     out = {"terrain": tiles[..., 0].copy(), "river": tiles[..., 2].copy(), "road": tiles[..., 4].copy(),
            "obj": np.zeros((L, S, S), np.uint16), "owner": np.full((L, S, S), 255, np.uint8),
            "guard": np.zeros((L, S, S), np.int32), "blocked": np.zeros((L, S, S), np.uint8),
-           "visit": np.zeros((L, S, S), np.uint8)}
+           "visit": np.zeros((L, S, S), np.uint8), "obstacle": np.zeros((L, S, S), np.uint8)}
     rows, unknown, overlaps = [], {}, 0
     anchor_vis = np.zeros((L, S, S), bool)
     for o in m["objects"]:
@@ -216,6 +218,8 @@ def encode(m, vocab: Vocab, creature_ai=None):
             if 0 <= xx < S and 0 <= yy < S:
                 if bl:
                     out["blocked"][z, yy, xx] = 1
+                    if not visitable:
+                        out["obstacle"][z, yy, xx] = 1
                 if vi:
                     out["visit"][z, yy, xx] = 1
         rows.append((x, y, z, tok, owner, guard, o["template"]))
