@@ -10,7 +10,7 @@
 | Feature | Learned HoMM3 map generator for HotA 1.8.0 (masked discrete diffusion, pretrain on random maps, fine-tune on classic maps, preference input) |
 | Slug | `hota-diffusion` |
 | Phase | `EXECUTE` |
-| Active step | Experiments: E2 (classic count) then E1 (random count), `tools/run_experiments.sh`, about 22 GPU-h, started 2026-12-06 14:40 |
+| Active step | Experiments: E2 on the desktop (`<D>/runs_e2.log`), E1 on the Thor (`thorman@100.93.101.6:~/homm3-data/runs_e1.log`), H29 |
 | Last result | H28: Phase 3 contrast check 8/10 on test; H27: Phase 2 gate PASS 16/20 |
 | Last updated | 2026-12-06 13:30 |
 
@@ -24,7 +24,7 @@
     condition dropout, LoRA, eval tool. P1a (H15) and P1a2 (H16) small-scale checks.
   - Phase 2 code: object pack, grid and set models, repair pass (H13: classic val 24/30 valid after
     repair), generation pipeline, faction reassignment of towns + dwellings (H17).
-- **Running:** E2 then E1 (`<D>/runs_e2.log`, `<D>/runs_e1.log`; scores in `<D>/eval/e1|e2/`). Phases 1-3 done (`reports/phase1.md`, `phase2.md`, `phase3.md`). Thor machine (user): waiting for access details.
+- **Running:** E2 on the desktop, E1 on the Thor (H29; Thor ledger `~/homm3-data/runs/compute.jsonl`, add to the total). Phases 1-3 done (`reports/phase1.md`, `phase2.md`, `phase3.md`).
 - **Compute:** 23.61 GPU-h logged (`<D>/runs/compute.jsonl`) of 72; reserve 15% -> about 37.6 h left for E1-E3 and final.
 - **Failed / incidents:**
   - B1 and B2 (GUI automation not permitted, H4).

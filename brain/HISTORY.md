@@ -473,3 +473,16 @@
 - **Decision:** report as is (`reports/phase3.md`). Id files are now read line by line (90 -> 88 maps,
   180 -> 175, 270 -> 259; the rest exceed the 144 size cap). E2 then E1 started (`<D>/runs_e2.log`,
   `<D>/runs_e1.log`), about 22 GPU-h.
+
+### H29 — DECISION — Second machine (Thor) runs Experiment 1
+- **When:** 2026-12-06
+- **Step / branch:** Experiments / main
+- **Action:** the user gave SSH access to `thorman@100.93.101.6` (NVIDIA Thor, aarch64, 122 GB
+  unified memory; keys installed and data copied by the user). Code synced from this checkout (tar
+  over ssh); data moved to `~/homm3-data/pack/v2`. New venv `~/homm-venv` that reads the existing
+  `act-venv` site-packages through a .pth file (torch 2.13.0+cu132), so the user's venv is not
+  modified. Smoke test: 30M DiT at 8.5-9 steps/s, 3.0 GB, the same speed as the RTX 2070 Super.
+- **Decision:** all of E1 (15 pretrains + 15 fine-tunes) runs on the Thor, so the comparison stays on
+  one machine (`~/homm3-data/runs_e1.log`); E2 stays on the desktop. A marker file
+  `<D>/e1_elsewhere` makes the desktop's E1 call a no-op. The Thor writes its own
+  `~/homm3-data/runs/compute.jsonl`; its GPU-hours are added to the same 72 h ledger.

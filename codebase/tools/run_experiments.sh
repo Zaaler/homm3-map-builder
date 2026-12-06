@@ -17,6 +17,8 @@ D=${2:-C:/Users/ZackA/homm3-data}
 R=$D/runs
 X=splits/experiments
 mkdir -p $D/eval/$E
+# a marker file <D>/<E>_elsewhere means this experiment runs on another machine (E1 on the Thor, H29)
+[ -f $D/${E}_elsewhere ] && { echo "$E runs on another machine ($D/${E}_elsewhere)"; exit 0; }
 score() { [ -f $D/eval/$E/$1.json ] || python tools/loss_eval.py --ckpt $R/$1/best.pt --out $D/eval/$E/$1.json; }
 FT="--classic-share 0.8 --lr 5e-5 --warmup 200 --eval-every 500 --early-stop 8 --select classic_val"
 if [ "$E" = e2 ]; then
