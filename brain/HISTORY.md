@@ -444,3 +444,18 @@
   fine-tune (lr 2e-4) is tried as the less overfitting option. New `tools/generate.py`
   (unconditional whole maps, gate statistics, load check). Smoke test, one 36x36 map on the CPU:
   invalid before repair (C2-C5, C7, C10), valid after, L1 + L2 load (`reports/fig/p2_smoke_36.png`).
+
+### H27 — RESULT — Object model chosen (tie), Phase 2 gate PASS (16/20 valid after repair)
+- **When:** 2026-12-06
+- **Step / branch:** Phase 2 gate / main
+- **Action:** LoRA rank-16 fine-tune of `p2_grid_pre` (lr 2e-4, 80% classic, early stop 8), then
+  `eval_objects --full` on pretrain, full FT and LoRA FT (`<D>/eval/p2_final.json`). Default object
+  model set in `default_models.json`. Gate: `tools/generate.py --out <D>/eval/p2_gate --n 20`.
+- **Check:** LoRA best at step 500, early stop at 4,500 (classic_val 5.770). Bits per object 12.585
+  (pre) / 12.580 (full FT) / 12.599 (LoRA); count ratio, JS, C2/C3, accuracy all equal within noise.
+  Specific monsters x4.5, creature banks x2.7, resources x2.3 too often; HotA terrain patches
+  (magic clouds x0.01, favorable winds x0.16) almost never. Gate: 0/20 valid before repair, 16/20
+  (0.80) after; failures C5 x3, C6 x4, in three 36x36 maps and one 72u map; load L1 20/20, L2 20/20.
+- **Decision:** default objects = full FT (`p2_grid_ft/best.pt`), lowest bits per object, the
+  criterion fixed in advance, reported as a tie. Gate passed; the repair is not changed after
+  seeing the gate (small-map town loss is a known gap). `reports/phase2.md` written.

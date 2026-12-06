@@ -10,9 +10,9 @@
 | Feature | Learned HoMM3 map generator for HotA 1.8.0 (masked discrete diffusion, pretrain on random maps, fine-tune on classic maps, preference input) |
 | Slug | `hota-diffusion` |
 | Phase | `EXECUTE` |
-| Active step | Phase 2: grid object pretrain 4.5 h -> fine-tune -> per-class eval (`<D>/runs_p2main.log`, started 06:10, about 6.5 h) |
-| Last result | H16: joint condition dropout cuts the P1a collapse (pairwise agreement 0.56 -> 0.42); H17 dwellings |
-| Last updated | 2026-12-05 13:25 |
+| Active step | Phase 3: prefgen with the real models, contrast check; then E1-E3, final evaluation, 20 maps |
+| Last result | H27: Phase 2 gate PASS, 16/20 generated maps valid after repair, 20/20 load L1+L2; object fine-tunes tie the pretrain |
+| Last updated | 2026-12-06 13:30 |
 
 ## Status for the user (finished / running / failed / next)
 
@@ -24,17 +24,18 @@
     condition dropout, LoRA, eval tool. P1a (H15) and P1a2 (H16) small-scale checks.
   - Phase 2 code: object pack, grid and set models, repair pass (H13: classic val 24/30 valid after
     repair), generation pipeline, faction reassignment of towns + dwellings (H17).
-- **Running:** nothing on GPU. Phase 1 done: `reports/phase1.md`; default layout model `p1_main_ft_full/best.pt`. Thor machine (user) available from 2026-12-06 once SSH access is set up.
-- **Compute:** 14.76 GPU-h logged (`<D>/runs/compute.jsonl`).
+- **Running:** nothing on GPU. Phase 1 done (`reports/phase1.md`), Phase 2 done (`reports/phase2.md`); default models in `codebase/mapgen/data/default_models.json`. Thor machine (user): waiting for SSH/Tailscale access details.
+- **Compute:** 23.61 GPU-h logged (`<D>/runs/compute.jsonl`) of 72; reserve 15% -> about 37.6 h left for E1-E3 and final.
 - **Failed / incidents:**
   - B1 and B2 (GUI automation not permitted, H4).
   - The first full round-trip deadlocked, and the name vocabulary was overwritten once (H12).
     Both are fixed and the round-trip has been re-run.
   - P1a sample collapse (H15), fixed by joint dropout (H16); first P1b run aborted (0.2 h).
 - **Next:**
-  - Pick the backbone by classic val loss, continue it as the main pretrain, LoRA vs full FT,
-    Phase 1 gate, `reports/phase1.md`.
-  - Grid vs set object comparison (needs the GPU after P1b).
+  - Phase 3: `prefgen` with the default models on classic val references; `contrast_check` on the
+    test groups (allowed by the task); Phase 3 report section.
+  - E1 (5 data tiers x 3 seeds), E2 (90/180/270 classic maps x seeds), E3 (guidance / remix / inpaint).
+  - Final: `evaluate --ref test`, test loss once, 20 maps in `output/`, final_summary.md, fold-in.
 
 ## Goal
 
