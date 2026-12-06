@@ -268,7 +268,7 @@ def add_lora(model, r=16, alpha=16):
                 wrap(m)
     for p in model.cond.parameters():
         p.requires_grad_(True)
-    head = model.out if hasattr(model, "out") else model.head
+    head = next(getattr(model, k) for k in ("out", "head", "heads") if hasattr(model, k))   # heads: object GridNet
     for p in head.parameters():
         p.requires_grad_(True)
     return model

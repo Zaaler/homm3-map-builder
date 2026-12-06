@@ -50,11 +50,15 @@ LAYOUT_TEMPERATURE = (0.8, 1.0, 1.0)
 
 def spec_to_h3m(spec, name="Generated map", description="", rng=None):
     """Spec -> HotA 1.8.0 map dict (autotiler + writer). Monster counts from guard values."""
-    from mapgen.writer import Obj, autotile, build_h3m
+    from mapgen.writer import Obj, autotile, build_h3m, make_template
     from mapgen.dataset import creature_ai, MONSTER
     ai = creature_ai()
     objs = []
     for it in spec.items:
+        t = it.template
+        if "terrain_menu" not in t:   # vocab templates are partial (parse_tkey): complete from the library
+            it.template = make_template(t["def"], t["block"], t["visit"], t["id"], t["subid"],
+                                        terrain_allowed=t["terrain_allowed"])
         count = 0
         if it.cls == MONSTER and it.guard > 0 and ai.get(it.sub):
             count = max(1, int(round(it.guard / ai[it.sub])))

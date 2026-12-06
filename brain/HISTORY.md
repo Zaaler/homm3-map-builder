@@ -426,3 +426,21 @@
 - **Decision:** grid, which wins on every measure. The object pretrain continues the grid run for
   4.5 h (cosine to 10%, best on random_val), then a full fine-tune (lr 5e-5, 80% classic, early
   stop 8), then `eval_objects --full` (`<D>/runs_p2main.log`). One seed each.
+
+### H26 — DISCOVERY — Object fine-tune overfits; whole-map pipeline fixes (padding token, partial templates)
+- **When:** 2026-12-06
+- **Step / branch:** Phase 2 / main
+- **Action:** grid object pretrain 4.5 h more (`p2_grid_pre`, from the comparison run, cosine to
+  10%), then a full fine-tune (lr 5e-5, 80% classic, early stop 8). Then the first whole-map runs.
+- **Check:** pretrain random_val 2.795 -> 2.667 nats; classic_val flat at 5.72-5.76 throughout.
+  The full fine-tune never improved classic_val (best 5.740 at step 3k, 5.850 at the early stop,
+  step 11k): it overfits the 446 classic levels at once. Whole-map generation failed twice:
+  (1) `grid_sample` returned padding tokens (id 2527) on padded canvases, so `eval_objects --full`
+  crashed; (2) vocab templates are partial (`parse_tkey`: no terrain_menu/group/pad16), so the
+  writer crashed on the first map with objects. `add_lora` also did not know the object model's
+  `heads`.
+- **Decision:** padding -> empty in `grid_sample`; `spec_to_h3m` completes partial templates via
+  `writer.make_template` (library template when known); `add_lora` finds `heads`. A LoRA rank-16
+  fine-tune (lr 2e-4) is tried as the less overfitting option. New `tools/generate.py`
+  (unconditional whole maps, gate statistics, load check). Smoke test, one 36x36 map on the CPU:
+  invalid before repair (C2-C5, C7, C10), valid after, L1 + L2 load (`reports/fig/p2_smoke_36.png`).

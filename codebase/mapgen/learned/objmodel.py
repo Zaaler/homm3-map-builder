@@ -142,7 +142,7 @@ def grid_sample(model, tiles, valid, coords, sketch, cond, steps=48, temperature
             p = F.softmax(lg / temperature, 1).permute(0, 2, 3, 1).reshape(-1, n)
             draw = torch.multinomial(p, 1, generator=g).view(B, H, W)
             tok[:, c] = torch.where(reveal[:, c], draw, tok[:, c])
-    return tok
+    return torch.where(valid[:, None], tok, torch.zeros_like(tok))   # padding tiles -> empty
 
 
 # ---- set model ------------------------------------------------------------------------------
