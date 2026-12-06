@@ -327,3 +327,55 @@
   `--headless` would open game windows on the desktop (too close to the GUI-automation ban, H4),
   so it is not done. Building a patched VCMI is possible but costly; revisit only if time remains.
   The smoke-test column says "unknown (VCMI headless test-map mode crashes, H19)".
+
+### H20 — DISCOVERY — Classic val rises during random-map pretraining; fine-tunes start from last.pt
+- **When:** 2026-12-05
+- **Step / branch:** P1b / main
+- **Action:** U-Net pretrain on VCMI random maps, 2 h, 33,663 steps (`<D>/runs/p1_unet_pre`).
+- **Check:** random_val (nats/tile) falls 0.885 (step 2k) -> 0.705 (end); classic_val rises
+  1.455 (step 2k) -> 2.138 (end). Pretraining has no classic-labelled levels, so the classic label
+  is unseen and the model increasingly predicts random-map structure. The rise is mostly in the
+  72 and 144 buckets (full72 1.94 -> 3.38).
+- **Decision:** `best.pt` (selected on classic_val) is the undertrained step-2k checkpoint. That
+  makes it a poor starting point for fine-tuning. The P1b chain was paused after the DiT pretrain
+  and the LoRA fine-tunes were restarted from `last.pt` (`runs_p1b_ft.log`). Backbones are
+  compared on random_val at equal hours (pretraining quality) and on classic_val after the
+  fine-tune (the target). The main pretrain uses random_val for checkpoint choice.
+
+### H21 — DECISION — Backbone: DiT (transformer) over U-Net
+- **When:** 2026-12-05
+- **Step / branch:** P1b / main
+- **Action:** each backbone had a 2 h pretrain on VCMI random maps, then a 0.5 h LoRA rank-16
+  fine-tune (80% classic / 20% random per batch, lr 5e-4, early stop 6 evals), started from `last.pt` (H20).
+- **Check (nats/tile):**
+
+  | | U-Net (30.3M) | DiT (30.0M) |
+  |---|---|---|
+  | pretrain random_val, end | 0.705 | 0.62 |
+  | pretrain speed / memory | ~5 it/s, 6.3 GB | ~8 it/s, 3.0 GB |
+  | fine-tune best classic_val | 0.826 (budget end) | 0.721 (early stop) |
+
+- **Decision:** DiT. It is better on both metrics and 1.6x faster. The main pretrain is a wider
+  DiT (d=512, 8 heads, 49.4M; 6.1 it/s, 4.1 GB), 6.5 h, cosine decay to 10%, best.pt on
+  random_val (`<D>/runs/p1_main_pre`). It is a new model, so it starts from scratch rather than
+  from the 2 h DiT. Ledger: U-Net pre 2.00, DiT pre 2.00, FTs 0.50 + 0.45, profile 0.07 GPU-h.
+
+### H22 — DECISION — Layout sampling: 256 steps, temperature terrain 0.8 / road 1.0 / river 1.0
+- **When:** 2026-12-05
+- **Step / branch:** P1b / main
+- **Action:** `eval_layout` on the DiT LoRA fine-tune (classic val reference, 8 samples per size
+  and level) with six settings.
+- **Check:**
+
+  | steps / T (terrain,road,river) | regions | water | road | river | agreement@72 |
+  |---|---|---|---|---|---|
+  | val maps | 7.69 | 0.249 | 0.036 | 0.028 | 0.171 |
+  | 64 / 1.0 | 2.47 | 0.237 | 0.061 | 0.026 | 0.147 |
+  | 256 / 1.0 | 3.25 | 0.234 | 0.052 | 0.023 | 0.171 |
+  | 256 / 0.8 | 5.09 | 0.296 | 0.009 | 0.003 | 0.216 |
+  | 256 / 0.8,1.0,1.0 | 4.59 | 0.274 | 0.049 | 0.021 | 0.221 |
+
+  At T=1 the terrain is speckled into many small patches. T=0.8 gives coherent land masses but
+  nearly removes roads and rivers.
+- **Decision:** 256 steps with temperature (0.8, 1.0, 1.0). This is the default in `pipeline.py`
+  (`LAYOUT_TEMPERATURE`), `prefgen.py` and `eval_layout.py`. Chosen on val only.

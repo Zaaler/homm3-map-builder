@@ -43,6 +43,9 @@ N_FACTIONS = 12
 FACTION_NAMES = ("castle", "rampart", "tower", "inferno", "necropolis", "dungeon", "stronghold", "fortress",
                  "conflux", "cove", "factory", "bulwark")
 DWELLING_RADIUS = 30    # a faction dwelling within this many tiles (Chebyshev) of a town follows the town's faction
+# Layout sampling temperature per channel (terrain, road, river), chosen on classic val (H22):
+# terrain 0.8 gives coherent regions; road/river stay at 1.0 (lower starves those rare channels).
+LAYOUT_TEMPERATURE = (0.8, 1.0, 1.0)
 
 
 def spec_to_h3m(spec, name="Generated map", description="", rng=None):
@@ -248,8 +251,9 @@ class Generator:
 
     # ---- whole map ----
     def generate(self, size=72, underground=False, players=None, source=1, features=None, sketch=None,
-                 known_layout=None, known_objs=None, factions=None, seed=0, steps=64, obj_steps=48,
-                 guidance=1.0, obj_guidance=1.0, temperature=1.0, name=None, do_repair=True):
+                 known_layout=None, known_objs=None, factions=None, seed=0, steps=256, obj_steps=48,
+                 guidance=1.0, obj_guidance=1.0, temperature=LAYOUT_TEMPERATURE, obj_temperature=1.0, name=None,
+                 do_repair=True):
         rng = random.Random(seed)
         L = 2 if underground else 1
         layers, extrap = [], False
@@ -267,7 +271,7 @@ class Generator:
             for z in range(L):
                 g = self.sample_objects(layers[z], z, source=source, players=players, features=features,
                                         known=None if known_objs is None else known_objs[z], steps=obj_steps,
-                                        temperature=temperature, guidance=obj_guidance, seed=seed * 10 + z)
+                                        temperature=obj_temperature, guidance=obj_guidance, seed=seed * 10 + z)
                 grids.append(g)
                 objs += grid_to_objects(g, z, self.vocab)
         items = [Item(x, y, z, self.vocab.template(tok), ow, gv, tok) for x, y, z, tok, ow, gv in objs]

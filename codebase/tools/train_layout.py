@@ -18,6 +18,7 @@ appends its GPU-hours to `<D>/runs/compute.jsonl` (the task's compute ledger).
 import argparse
 import copy
 import json
+import math
 import os
 import queue
 import sys
@@ -146,7 +147,7 @@ def main():
     ap.add_argument("--ema", type=float, default=0.999)
     ap.add_argument("--init", help="checkpoint to start from (fine-tuning; EMA weights)")
     ap.add_argument("--lora", type=int, default=0, help="LoRA rank (0 = full fine-tuning)")
-    ap.add_argument("--early-stop", type=int, default=0, help="stop after N evals without classic_val gain")
+    ap.add_argument("--early-stop", type=int, default=0, help="stop after N evals without gain in --select")
     ap.add_argument("--eval-every", type=int, default=2000)
     ap.add_argument("--sample-every", type=int, default=10000)
     ap.add_argument("--channels-only", default="", help="P1a: e.g. 'terrain,road' (others always masked out)")
@@ -154,6 +155,10 @@ def main():
     ap.add_argument("--surface-only", action="store_true")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--arch", default="", help="json overrides of the backbone config")
+    ap.add_argument("--select", default="classic_val", choices=("classic_val", "random_val"),
+                    help="validation metric for best.pt and early stopping (random_val for pretraining)")
+    ap.add_argument("--cosine", type=float, default=0.0,
+                    help="cosine-decay the learning rate over the --hours budget to this fraction of --lr (0 = constant)")
     a = ap.parse_args()
 
     run = Path(a.run)
@@ -247,6 +252,9 @@ def main():
                     if c not in keep_ch:
                         b["tiles"][:, c] = 0
             lr = a.lr * min(1.0, (step + 1) / a.warmup)
+            if a.cosine:
+                frac = min(1.0, (time.time() - t_start) / 3600 / a.hours)
+                lr *= a.cosine + (1 - a.cosine) * 0.5 * (1 + math.cos(math.pi * frac))
             for gp in opt.param_groups:
                 gp["lr"] = lr
             with torch.autocast("cuda", dtype=torch.float16):
@@ -275,7 +283,7 @@ def main():
                 acc, acc_n, t0 = np.zeros(1 + M.N_CH), 0, time.time()
                 if step % a.eval_every == 0:
                     rec["val"] = evaluate(ema, val, device)
-                    cv = rec["val"].get("classic_val")
+                    cv = rec["val"].get(a.select)
                     if cv is not None and cv < best:
                         best, bad = cv, 0
                         save(run / "best.pt")
@@ -295,7 +303,7 @@ def main():
     finally:
         stop.set()
         rec = {"step": step, "final": True, "stopped": stopped, "val": evaluate(ema, val, device)}
-        cv = rec["val"].get("classic_val")
+        cv = rec["val"].get(a.select)
         if cv is not None and cv < best:
             best, bad = cv, 0
             save(run / "best.pt")
@@ -305,7 +313,7 @@ def main():
         hours = (time.time() - t_start) / 3600
         ledger(run, hours, "train", f"{model.config['kind']} steps={step} stopped={stopped}")
         draw_samples(ema, run / "samples" / f"final_{step:07d}.png", device, step, a.kind)
-    print(f"done at step {step} ({stopped}); best classic_val {best}; {last}")
+    print(f"done at step {step} ({stopped}); best {a.select} {best}; {last}")
 
 
 def _loss_subset(model, b, keep):

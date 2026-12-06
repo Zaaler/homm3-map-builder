@@ -172,7 +172,7 @@ python tools\contrast_check.py --out <D>\eval\contrast
 | Splits | classic 270 train / 30 val / 34 test, near-duplicate groups never split | `splits/`, `tools/make_splits.py` |
 | Training size cap | levels up to 144 (12 classic maps above 144 excluded) | `LayoutSet(max_size=144)` |
 | Layers | terrain (12 classes), road (4), river (5); zone layer not generated | `mapgen/learned/data.py` |
-| Diffusion | masked (absorbing), cosine-free linear mask rate, loss in bits per masked item | `mapgen/learned/model.py` |
+| Diffusion | masked (absorbing), linear mask rate, loss in bits per masked item | `mapgen/learned/model.py` |
 | Condition dropout | 15% per condition independently + 10% all conditions jointly | H15, H16 |
 | Conditions | source, players, 21-dim features, 1/8 sketch, crop (droppable); size, underground, coords (always) | `model.py` |
 | Batches | crop64 0.4 / crop96 0.3 / full map by size bucket 0.3; base batch 32 at 64x64 | `train_layout.py --modes` |
@@ -180,7 +180,9 @@ python tools\contrast_check.py --out <D>\eval\contrast
 | Optimiser | AdamW lr 2e-4, betas (0.9, 0.99), wd 0.01, warmup 1000, EMA 0.999, fp16 autocast, grad clip 1 | `train_layout.py` |
 | Fine-tuning | LoRA rank 16, lr 5e-4, 80% classic / 20% random per batch, early stop after 6 evals without val gain | task |
 | GPU memory | allocator capped at 80% of VRAM (`MAPGEN_GPU_FRACTION`) | H18 |
-| Sampling | 64 steps (layout), 48 (objects), guidance 1.0, temperature 1.0 | `pipeline.py` |
+| Backbone | DiT (transformer), d=512, depth 12, 8 heads, patch 4 (49.4M); chosen over the U-Net | H21 |
+| Pretraining | 6.5 h, cosine lr decay to 10%, best checkpoint on random-map val (classic val rises during random-map pretraining) | H20, H21 |
+| Sampling | layout 256 steps, temperature terrain 0.8 / road 1.0 / river 1.0; objects 48 steps, temperature 1.0; guidance 1.0 | H22, `pipeline.py` |
 | Sizes > 144 | sliding window 144, overlap 48, inpainting; labelled "extrapolated" | `pipeline.py` |
 | Object vocab | (def, class, subclass) templates, 2,526 + none | `tools/build_vocab.py` |
 | Object grid | 2 token layers (interactive first) + owner + guard bucket (9); empty class loss weight 0.1, sampler adds log 10 | `objmodel.py` |

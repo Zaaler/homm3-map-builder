@@ -10,7 +10,7 @@
 | Feature | Learned HoMM3 map generator for HotA 1.8.0 (masked discrete diffusion, pretrain on random maps, fine-tune on classic maps, preference input) |
 | Slug | `hota-diffusion` |
 | Phase | `EXECUTE` |
-| Active step | P1b backbone comparison (running, ~5 h chain); Phase 2 tools in parallel on CPU |
+| Active step | P1b main pretrain (DiT 49.4M, 6.5 h, started 18:40, ends ~01:10, `<D>/runs/p1_main_pre`) |
 | Last result | H16: joint condition dropout cuts the P1a collapse (pairwise agreement 0.56 -> 0.42); H17 dwellings |
 | Last updated | 2026-12-05 13:25 |
 
@@ -24,9 +24,8 @@
     condition dropout, LoRA, eval tool. P1a (H15) and P1a2 (H16) small-scale checks.
   - Phase 2 code: object pack, grid and set models, repair pass (H13: classic val 24/30 valid after
     repair), generation pipeline, faction reassignment of towns + dwellings (H17).
-- **Running:** P1b chain (`<D>/runs_p1b.log`): U-Net pretrain 2 h -> DiT pretrain 2 h -> LoRA
-  fine-tune of each 0.5 h (`<D>/runs/p1_{unet,dit}_{pre,ft_lora}`). Started 13:20.
-- **Compute:** 1.27 GPU-h logged before P1b (`<D>/runs/compute.jsonl`); P1b adds ~5 h.
+- **Running:** main pretrain `<D>/runs_main_pre.log`. Backbone comparison done: DiT chosen (H21); layout sampling defaults chosen (H22).
+- **Compute:** about 6.6 GPU-h logged so far (`<D>/runs/compute.jsonl`); the main pretrain adds 6.5.
 - **Failed / incidents:**
   - B1 and B2 (GUI automation not permitted, H4).
   - The first full round-trip deadlocked, and the name vocabulary was overwritten once (H12).

@@ -2,7 +2,8 @@
 
     python tools/prefgen.py REF.h3m [REF2.h3m ...] --out DIR [--n 4] [--mode feature|remix|inpaint]
         [--size S] [--underground 0|1] [--players N] [--factions 9,10,11] [--noise 0.5]
-        [--per-map] [--no-sketch] [--radius 12] [--guidance 1.0] [--seed 0]
+        [--per-map] [--no-sketch] [--radius 12] [--guidance 1.0] [--seed 0] [--steps 256]
+        [--temperature 0.8,1.0,1.0]
         [--layout-ckpt PATH] [--object-ckpt PATH]
 
 Modes (all generate with the "classic" source label):
@@ -116,7 +117,8 @@ def main():
     ap.add_argument("--per-map", action="store_true")
     ap.add_argument("--no-sketch", action="store_true")
     ap.add_argument("--guidance", type=float, default=1.0)
-    ap.add_argument("--steps", type=int, default=64)
+    ap.add_argument("--steps", type=int, default=256)
+    ap.add_argument("--temperature", default="0.8,1.0,1.0", help="layout temperature: terrain,road,river")
     ap.add_argument("--obj-steps", type=int, default=48)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--prefix", default="")
@@ -165,7 +167,7 @@ def main():
             used = [ref["name"]]
         name = f"{a.prefix}{a.mode}_{S}_{i:02d}"
         res = g.generate(size=S, underground=ug, players=players, source=1, factions=factions, seed=seed,
-                         steps=a.steps, obj_steps=a.obj_steps, guidance=a.guidance, name=f"{a.mode} {S} #{i}", **kw)
+                         steps=a.steps, obj_steps=a.obj_steps, temperature=[float(x) for x in a.temperature.split(",")], guidance=a.guidance, name=f"{a.mode} {S} #{i}", **kw)
         p = out / f"{name}.h3m"
         p.write_bytes(gzip.compress(encode(res["map"]), compresslevel=9))
         if a.mode != "feature":

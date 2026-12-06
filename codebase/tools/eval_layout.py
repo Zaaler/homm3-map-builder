@@ -1,7 +1,7 @@
 """Evaluate a Phase 1 layout model: samples -> .h3m -> load check, statistics vs classic val, near-copies.
 
     python tools/eval_layout.py --ckpt <run>/best.pt --out <D>/eval/<name> [--n 8] [--sizes 36,72,108,144]
-        [--source 1] [--guidance 1.0] [--steps 64] [--temperature 1.0]
+        [--source 1] [--guidance 1.0] [--steps 256] [--temperature 0.8,1.0,1.0]
 
 For each size, n surface levels (+ n underground levels for half of them) are sampled with the
 given source label (default classic; other conditions dropped). Each map goes through the
@@ -93,13 +93,15 @@ def main():
     ap.add_argument("--sizes", default="36,72,108,144")
     ap.add_argument("--source", type=int, default=1)
     ap.add_argument("--guidance", type=float, default=1.0)
-    ap.add_argument("--steps", type=int, default=64)
-    ap.add_argument("--temperature", type=float, default=1.0)
+    ap.add_argument("--steps", type=int, default=256)
+    ap.add_argument("--temperature", default="0.8,1.0,1.0", help="one value, or terrain,road,river (default: H22)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-load", action="store_true")
     ap.add_argument("--surface-only", action="store_true")
     ap.add_argument("--fix-none", default="", help="channels held at 'none' via inpainting, e.g. river (P1a)")
     a = ap.parse_args()
+    a.temperature = [float(x) for x in a.temperature.split(",")]
+    a.temperature = a.temperature[0] if len(a.temperature) == 1 else a.temperature
     out = Path(a.out)
     (out / "maps").mkdir(parents=True, exist_ok=True)
     model, ck = load_model(a.ckpt)

@@ -23,16 +23,17 @@ TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
 
 
 def read(run, metric, x):
-    xs, ys = [], []
+    xs, ys, last_x = [], [], 0
     for ln in (Path(run) / "log.jsonl").read_text(encoding="utf-8").splitlines():
         r = json.loads(ln)
+        last_x = r.get(x, last_x)   # the final record has no "hours": keep the previous one
         v = r.get("val")
         if not v:
             continue
         y = v.get(metric, r.get(metric))
         if y is None:
             continue
-        xs.append(r[x])
+        xs.append(last_x)
         ys.append(y)
     return xs, ys
 

@@ -420,7 +420,8 @@ def sample(model, S, *, source=1, underground=0, players=None, features=None, sk
         if i == steps - 1:
             reveal = hidden
         for c in range(N_CH):
-            p = F.softmax(logits[c].float() / temperature, 1).permute(0, 2, 3, 1)
+            tc = temperature[c] if isinstance(temperature, (list, tuple)) else temperature
+            p = F.softmax(logits[c].float() / tc, 1).permute(0, 2, 3, 1)
             draw = torch.multinomial(p.reshape(-1, CLASSES[c]), 1, generator=g).view(batch, H, H)
             tokens[:, c] = torch.where(reveal[:, c], draw, tokens[:, c])
     return tokens[:, :, :S, :S]
