@@ -379,3 +379,17 @@
   nearly removes roads and rivers.
 - **Decision:** 256 steps with temperature (0.8, 1.0, 1.0). This is the default in `pipeline.py`
   (`LAYOUT_TEMPERATURE`), `prefgen.py` and `eval_layout.py`. Chosen on val only.
+
+### H23 — DECISION — Phase 1 gate PASS; LoRA vs full tied, full fine-tune is the default layout model
+- **When:** 2026-12-06
+- **Step / branch:** P1b / main
+- **Action:** LoRA rank 16 (lr 5e-4) and full fine-tune (lr 5e-5) of the main pretrain
+  (`p1_main_pre/best.pt`, step 128k), 80/20 classic/random, early stop 8 evals. Then `loss_eval`,
+  `eval_layout` and `evaluate --ref val`.
+- **Check:** classic val 0.322 (LoRA) vs 0.319 (full) bits per tile; pretrained 1.957. Loading
+  32/32 for both. Near-copies 0/32 (task threshold 0.312 from val->train; max tile agreement 0.65).
+  Samples: full has more regions (5.9 vs 3.8, val 7.7) but more water (0.33 vs 0.27, val 0.25).
+- **Decision:** gate passes. A 1% loss difference is a tie at one seed. The default is the full
+  fine-tune, by the pre-stated criterion (classic val loss), set in
+  `mapgen/data/default_models.json` (path under `~`, expanded by prefgen). Report: `reports/phase1.md`.
+  Known gaps: too much water, too few regions, too few rivers.

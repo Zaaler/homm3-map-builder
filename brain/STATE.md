@@ -10,7 +10,7 @@
 | Feature | Learned HoMM3 map generator for HotA 1.8.0 (masked discrete diffusion, pretrain on random maps, fine-tune on classic maps, preference input) |
 | Slug | `hota-diffusion` |
 | Phase | `EXECUTE` |
-| Active step | P1b main pretrain (DiT 49.4M, 6.5 h, started 18:40, ends ~01:10, `<D>/runs/p1_main_pre`) |
+| Active step | Phase 2 objects: grid vs set comparison (Phase 1 gate PASS, H23) |
 | Last result | H16: joint condition dropout cuts the P1a collapse (pairwise agreement 0.56 -> 0.42); H17 dwellings |
 | Last updated | 2026-12-05 13:25 |
 
@@ -24,8 +24,8 @@
     condition dropout, LoRA, eval tool. P1a (H15) and P1a2 (H16) small-scale checks.
   - Phase 2 code: object pack, grid and set models, repair pass (H13: classic val 24/30 valid after
     repair), generation pipeline, faction reassignment of towns + dwellings (H17).
-- **Running:** main pretrain `<D>/runs_main_pre.log`. Backbone comparison done: DiT chosen (H21); layout sampling defaults chosen (H22).
-- **Compute:** about 6.6 GPU-h logged so far (`<D>/runs/compute.jsonl`); the main pretrain adds 6.5.
+- **Running:** nothing on GPU. Phase 1 done: `reports/phase1.md`; default layout model `p1_main_ft_full/best.pt`. Thor machine (user) available from 2026-12-06 once SSH access is set up.
+- **Compute:** 14.76 GPU-h logged (`<D>/runs/compute.jsonl`).
 - **Failed / incidents:**
   - B1 and B2 (GUI automation not permitted, H4).
   - The first full round-trip deadlocked, and the name vocabulary was overwritten once (H12).

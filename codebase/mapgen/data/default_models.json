@@ -1,0 +1,2 @@
+{"layout": "~/homm3-data/runs/p1_main_ft_full/best.pt", "objects": null,
+ "note": "layout: DiT 49.4M pretrained on VCMI random maps, full fine-tune on classic train (H23)"}

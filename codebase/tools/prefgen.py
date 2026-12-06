@@ -44,7 +44,7 @@ DEFAULTS = Path(__file__).resolve().parents[1] / "mapgen" / "data" / "default_mo
 def default_ckpts():
     if DEFAULTS.exists():
         d = json.loads(DEFAULTS.read_text(encoding="utf-8"))
-        return d.get("layout"), d.get("objects")
+        return tuple(str(Path(d[k]).expanduser()) if d.get(k) else None for k in ("layout", "objects"))
     return None, None
 
 
