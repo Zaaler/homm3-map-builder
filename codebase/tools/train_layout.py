@@ -171,8 +171,8 @@ def main():
     torch.cuda.set_per_process_memory_fraction(float(os.environ.get("MAPGEN_GPU_FRACTION", "0.8")))
     sizes = [int(s) for s in a.sizes.split(",")] if a.sizes else None
     levels = [0] if a.surface_only else None
-    rids = set(Path(a.random_ids).read_text().split()) if a.random_ids else None
-    cids = set(Path(a.classic_ids).read_text().split()) if a.classic_ids else None
+    rids = {x.strip() for x in Path(a.random_ids).read_text(encoding='utf-8').splitlines() if x.strip()} if a.random_ids else None
+    cids = {x.strip() for x in Path(a.classic_ids).read_text(encoding='utf-8').splitlines() if x.strip()} if a.classic_ids else None
 
     sets, shares = [], []
     if a.classic_share < 1:

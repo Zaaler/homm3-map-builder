@@ -459,3 +459,17 @@
 - **Decision:** default objects = full FT (`p2_grid_ft/best.pt`), lowest bits per object, the
   criterion fixed in advance, reported as a tie. Gate passed; the repair is not changed after
   seeing the gate (small-map town loss is a known gap). `reports/phase2.md` written.
+
+### H28 — RESULT — Phase 3 contrast check 8/10 on test (7/10 on val); experiment id-file bug fixed
+- **When:** 2026-12-06
+- **Step / branch:** Phase 3 / main
+- **Action:** `contrast_check.py --split val` (pipeline check), then `--split test` once with the
+  default models. Prepared `tools/run_experiments.sh` (E2: 90/180/270 classic maps x 3 seeds, full FT
+  of p1_main_pre capped 0.75 h; E1: 30M DiT 0.75 h pretrain per random tier x 3 seeds + 0.5 h FT).
+- **Check:** test: terrain mix, water, objects pass for both groups; towns fail for water-heavy (0.121
+  vs 0.120), guard fails for landlocked. 8/16 test-reference maps valid after repair. While preparing
+  E2, `train_layout.py` read `--classic-ids` with `.split()`, but classic names contain spaces: every
+  subset would have matched almost nothing.
+- **Decision:** report as is (`reports/phase3.md`). Id files are now read line by line (90 -> 88 maps,
+  180 -> 175, 270 -> 259; the rest exceed the 144 size cap). E2 then E1 started (`<D>/runs_e2.log`,
+  `<D>/runs_e1.log`), about 22 GPU-h.
