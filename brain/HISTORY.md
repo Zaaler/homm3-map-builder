@@ -393,3 +393,36 @@
   fine-tune, by the pre-stated criterion (classic val loss), set in
   `mapgen/data/default_models.json` (path under `~`, expanded by prefgen). Report: `reports/phase1.md`.
   Known gaps: too much water, too few regions, too few rivers.
+
+### H24 — INCIDENT — Grid object model out of GPU memory at step ~1,000 (fixed, rerun)
+- **When:** 2026-12-06
+- **Step / branch:** Phase 2 grid vs set / main
+- **Action:** `train_objects.py --kind grid --hours 1.5` (first comparison run).
+- **Check:** CUDA OOM in `grid_loss`, which allocated a 788 MB fp32 copy of the full 2,527-class
+  logit map. Peak was 6.55 GB against the 6.4 GiB cap. Full-map batches also overshot the tile
+  budget: batch size was scaled by map size, not by the padded canvas (size 36 -> 51 levels of 40x40).
+- **Decision:** select the masked tiles before the fp32 cast, and scale whole-map batches by the
+  padded canvas (`objdata.ObjectSet.batch`). A full-map-only stress test peaks at 6.01 GB. Rerun of
+  the comparison; the failed run is kept as `p2_grid_cmp_oom` (0.11 GPU-h in the ledger under
+  `p2_grid_cmp`; the stress test is `tmp_p2_stress`, 0.04 h).
+
+### H25 — DECISION — Object representation: grid over set
+- **When:** 2026-12-06
+- **Step / branch:** Phase 2 / main
+- **Action:** grid (32.9M) and set (31.8M, 768 slots, 32x32 crops) models, each trained 1.5 h
+  (2.1% of the 72 h limit) with 20% classic maps per batch. Both `last.pt` evaluated by
+  `eval_objects.py` on the same 128 classic val 32x32 crops (36,009 real objects).
+- **Check:**
+
+  | | grid | set |
+  |---|---|---|
+  | bits per object (NLL bound) | 12.76 | 14.10 |
+  | generated / real objects | 0.82 | 1.75 |
+  | class-mix JS divergence vs real | 0.092 | 0.097 |
+  | C2 (terrain not allowed) per 100 objects | 1.4 | 7.1 |
+  | C3 (blocked entrances) per 100 objects | 5.0 | 17.8 |
+
+  The set trainer reported slots_lost = 56 (objects that did not fit in 768 slots) at the end.
+- **Decision:** grid, which wins on every measure. The object pretrain continues the grid run for
+  4.5 h (cosine to 10%, best on random_val), then a full fine-tune (lr 5e-5, 80% classic, early
+  stop 8), then `eval_objects --full` (`<D>/runs_p2main.log`). One seed each.

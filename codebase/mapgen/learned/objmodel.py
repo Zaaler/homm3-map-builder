@@ -97,7 +97,7 @@ def grid_loss(model, b, p_drop=P_DROP, t=None, drop=None, weights=(1.0, 0.5, 0.5
             if c < 2 and empty_weight != 1.0:   # imbalance: ~70-95% of anchor tiles are empty
                 w = torch.ones(model.classes[c], device=objs.device)
                 w[0] = empty_weight
-            per.append(F.cross_entropy(logits[c].float().permute(0, 2, 3, 1)[m], objs[:, c][m], weight=w))
+            per.append(F.cross_entropy(logits[c].permute(0, 2, 3, 1)[m].float(), objs[:, c][m], weight=w))
         else:
             per.append(logits[c].sum() * 0)
     return sum(w * p for w, p in zip(weights, per)), per

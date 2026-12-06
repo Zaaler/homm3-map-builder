@@ -13,6 +13,8 @@ GPU-hours are appended to `<D>/runs/compute.jsonl`.
 import argparse
 import copy
 import json
+import math
+import os
 import queue
 import sys
 import threading
@@ -119,12 +121,15 @@ def main():
     ap.add_argument("--early-stop", type=int, default=0)
     ap.add_argument("--eval-every", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--select", default="classic_val", choices=("classic_val", "random_val"))
+    ap.add_argument("--cosine", type=float, default=0.0, help="cosine-decay lr over --hours to this fraction (0 = constant)")
     a = ap.parse_args()
     run = Path(a.run)
     run.mkdir(parents=True, exist_ok=True)
     device = "cuda"
     torch.manual_seed(a.seed)
     torch.backends.cudnn.benchmark = True
+    torch.cuda.set_per_process_memory_fraction(float(os.environ.get("MAPGEN_GPU_FRACTION", "0.8")))   # H18
     V = load_vocab().size
     cids = set(Path(a.classic_ids).read_text().split()) if a.classic_ids else None
     sets, shares = [], []
@@ -190,6 +195,9 @@ def main():
             lost += raw.get("lost", 0)
             b = to_dev({k: v for k, v in raw.items() if k != "lost"}, device)
             lr = a.lr * min(1.0, (step + 1) / a.warmup)
+            if a.cosine:
+                frac = min(1.0, (time.time() - t_start) / 3600 / a.hours)
+                lr *= a.cosine + (1 - a.cosine) * 0.5 * (1 + math.cos(math.pi * frac))
             for gp in opt.param_groups:
                 gp["lr"] = lr
             with torch.autocast("cuda", dtype=torch.float16):
@@ -215,7 +223,7 @@ def main():
                 acc, acc_n, t0 = None, 0, time.time()
                 if step % a.eval_every == 0:
                     rec["val"] = evaluate(ema, val, kind, device)
-                    cv = rec["val"]["classic_val"]
+                    cv = rec["val"][a.select]
                     if cv < best:
                         best, bad = cv, 0
                         save(run / "best.pt")
@@ -233,14 +241,14 @@ def main():
     finally:
         stop.set()
         rec = {"step": step, "final": True, "stopped": stopped, "val": evaluate(ema, val, kind, device)}
-        if rec["val"]["classic_val"] < best:
-            best, bad = rec["val"]["classic_val"], 0
+        if rec["val"][a.select] < best:
+            best, bad = rec["val"][a.select], 0
             save(run / "best.pt")
         save(last)
         log.write(json.dumps(rec) + "\n")
         log.close()
         ledger(run, (time.time() - t_start) / 3600, "train", f"{kind} steps={step} stopped={stopped}")
-    print(f"done at step {step} ({stopped}); best classic_val {best}")
+    print(f"done at step {step} ({stopped}); best {a.select} {best}")
 
 
 if __name__ == "__main__":

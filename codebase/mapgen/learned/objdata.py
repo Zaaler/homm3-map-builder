@@ -170,7 +170,7 @@ class ObjectSet:
         sizes = sorted(self.by_size)
         p = np.array([len(self.by_size[s]) for s in sizes], np.float64)
         S = sizes[int(rng.choice(len(sizes), p=p / p.sum()))]
-        n = max(1, int(round(B * (64 / S) ** 2)))
+        n = max(1, int(B * (64 / canvas(S)) ** 2))   # tile budget of the padded canvas (OOM fix)
         return self.batch_items(rng.choice(self.by_size[S], n), canvas(S), rng, whole=True)
 
 

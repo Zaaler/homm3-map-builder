@@ -10,7 +10,7 @@
 | Feature | Learned HoMM3 map generator for HotA 1.8.0 (masked discrete diffusion, pretrain on random maps, fine-tune on classic maps, preference input) |
 | Slug | `hota-diffusion` |
 | Phase | `EXECUTE` |
-| Active step | Phase 2 objects: grid vs set comparison (Phase 1 gate PASS, H23) |
+| Active step | Phase 2: grid object pretrain 4.5 h -> fine-tune -> per-class eval (`<D>/runs_p2main.log`, started 06:10, about 6.5 h) |
 | Last result | H16: joint condition dropout cuts the P1a collapse (pairwise agreement 0.56 -> 0.42); H17 dwellings |
 | Last updated | 2026-12-05 13:25 |
 
