@@ -49,6 +49,7 @@ def main():
         ax.annotate(f"{y:.3f}", (x, y), xytext=(6, 6), textcoords="offset points", fontsize=8, color=TEXT)
     if a.log_x:
         ax.set_xscale("log")
+        ax.minorticks_off()
     ax.set_xticks(xs)
     ax.set_xticklabels([next((k for k, v in lab.items() if float(v) == x), f"{x:g}") for x in xs])
     ax.set_xlabel(a.xlabel, color=TEXT2, fontsize=9)

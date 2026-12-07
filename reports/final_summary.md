@@ -54,7 +54,8 @@ They have not been opened in HotA itself (load check L3 dropped with B2, H4).
 - **Guidance > 1 hurts**: validity 10/12 → 2/12 from guidance 1 to 7, terrain drifts away.
 - **Known layout gaps**: too much water (0.31 vs 0.22–0.25), fewer separate land regions (5.9 vs 7.7),
   too few rivers (1.5% vs 2.8%); HotA-only terrain patches almost never generated.
-- **E1 (random-map count)**: see `reports/e1.md`. *[pending: 3 seeds finishing on the second machine]*
+- **More random maps do not help** (E1, fixed 0.75 h pretrain): 0.370 / 0.366 / 0.365 / 0.359 / 0.369
+  bits per tile for 2k / 5k / 10k / 20k / all 48k maps, all within the seed spread.
 
 ## Branches, fallbacks and compute cuts
 
@@ -66,8 +67,8 @@ They have not been opened in HotA itself (load check L3 dropped with B2, H4).
   and 0.5 h fine-tunes; E2 fine-tunes are capped at 0.75 h.
 - E1 ran on a second machine (NVIDIA Thor, user-provided). The whole comparison stays on that
   machine (H29).
-- Compute: about *[pending]* GPU-hours of the 72 h limit (desktop 31.4, Thor *[pending]*), including
-  aborted runs and evaluation.
+- Compute: about 49.5 GPU-hours of the 72 h limit (desktop 31.4, Thor 18.1), including aborted
+  runs and evaluation; the 15% reserve was not touched and no run exceeded 7.2 h.
 
 ## Three changes most likely to improve results
 
@@ -85,4 +86,4 @@ They have not been opened in HotA itself (load check L3 dropped with B2, H4).
    reconstructing them from their neighbours.
 
 Reports: `phase0_audit.md`, `phase1.md`, `phase2.md`, `phase3.md`, `e1.md`, `e2.md`, `e3.md`.
-History of every decision: `brain/HISTORY.md` (H1–H31).
+History of every decision: `brain/archive/hota-diffusion/HISTORY.md` (H1–H33).

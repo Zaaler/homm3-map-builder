@@ -1,2 +1,2 @@
 {"layout": "~/homm3-data/runs/p1_main_ft_full/best.pt", "objects": "~/homm3-data/runs/p2_grid_ft/best.pt",
- "note": "layout: DiT 49.4M pretrained on VCMI random maps, full fine-tune on classic train (H23). objects: grid DiT pretrained on VCMI random maps, full fine-tune on classic train, lowest classic val bits per object (tied with pretrain and LoRA within 0.2%, H27)"}
+ "note": "layout: DiT 49.4M pretrained on VCMI random maps, full fine-tune on classic train (H23). objects: grid U-Net (attention at the two coarsest levels) pretrained on VCMI random maps, full fine-tune on classic train, lowest classic val bits per object (tied with pretrain and LoRA within 0.2%, H27)"}

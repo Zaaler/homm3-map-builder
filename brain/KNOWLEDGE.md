@@ -17,6 +17,11 @@ _Key files, entry points, build and test commands._
 | Random-map source for pretraining = VCMI 1.7.5 RMG + HotA mod, headless (`tools/vcmi_rmg.py`), 49,991 maps in `<D>/rmg_pretrain/v1`; label "vcmi". Not reproducible from the seed: keep the `.vmap` | `docs/rmg_dataset.md` | H2, H4 |
 | HotA map editor has its own RMG (GUI only; settings in `HotA_settings.ini` [Map Editor]) | `HotA_settings.ini` | H3 |
 | Hardware: RTX 2070 SUPER 8 GB, Ryzen 7 3700X (8 cores / 16 threads), 16 GB RAM, ~634 GB free on C:; PyTorch 2.14.1+cu126 | `nvidia-smi`, H1 | H1 |
+| Learned generator defaults: layout `runs/p1_main_ft_full/best.pt` (DiT 49.4M), objects `runs/p2_grid_ft/best.pt` (grid U-Net 32.9M); `tools/generate.py` | `codebase/mapgen/data/default_models.json` | hota-diffusion H23, H27 |
+| Learned maps are 0% valid before repair; repair brings 70-80% to valid (fails mainly on 36x36: dropped or cut-off start towns) | `reports/phase2.md` | hota-diffusion H27 |
+| Near-copy threshold for classic maps: 0.3217 shift-tolerant terrain distance (1st percentile test-to-train) | `<D>/eval/final_eval.json` | hota-diffusion H31 |
+| Classic test maps have been used once (final eval, test loss 0.300); do not reuse them for selection | `reports/final_summary.md` | hota-diffusion H31 |
+| Second machine: NVIDIA Thor `thorman@100.93.101.6`, venv `~/homm-venv` (torch via `zz_act_torch.pth` -> user's act-venv, scipy installed), data `~/homm3-data`, own ledger `~/homm3-data/runs/compute.jsonl` | H29 | hota-diffusion H29 |
 
 ## Dead ends
 
@@ -25,8 +30,10 @@ _Key files, entry points, build and test commands._
 | Route | Why it failed | Branch / entry |
 |---|---|---|
 | Scripting HotA's RMG or HotA editor (GUI automation) | Only GUI routes exist (no CLI); GUI-automation packages are refused by the session permission policy. Reopen only if the user allows desktop automation | B1, B2 / H3, H4 |
+| Guidance > 1 on the classic label; remix by scattered partial noising; feature mode with the terrain sketch for new maps | validity collapses / terrain barely changes / near-copies of the reference | hota-diffusion E3, H31 |
+| More VCMI random maps at a fixed short pretrain budget | no gain beyond seed spread (E1) | hota-diffusion H32 |
 
-## Carried over (still true; full lists in `archive/hota-mapgen/`, `archive/scenario-design/`, `archive/map-refinement-visual/` KNOWLEDGE and HISTORY)
+## Carried over (still true; full lists in `archive/hota-diffusion/`, `archive/hota-mapgen/`, `archive/scenario-design/`, `archive/map-refinement-visual/` KNOWLEDGE and HISTORY)
 
 - `.h3m` = gzip; HotA version 0x20 + subrev; write subrev 9; 124 zero-byte trailer. Codec: `codebase/h3m`.
 - Header `main_town_pos` = town anchor − (2,0,0). Object footprint: mask byte i bit j → anchor − (7−j, 5−i).

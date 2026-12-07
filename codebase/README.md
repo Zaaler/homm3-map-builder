@@ -173,7 +173,7 @@ python tools\run_e3.py --out <D>\eval\e3
 python tools\select_deliverables.py --cand <D>\eval\pool=unconditional --threshold 0.3217 --out ..\output\diffusion
 ```
 
-### Defaults chosen (all recorded in `../brain/HISTORY.md`)
+### Defaults chosen (all recorded in `../brain/archive/hota-diffusion/HISTORY.md`)
 
 | Area | Default | Why / where |
 |---|---|---|
