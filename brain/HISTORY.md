@@ -498,3 +498,20 @@
   10k 0.374.
 - **Decision:** scipy installed in `~/homm-venv` (pip, user venv only); the three runs scored by hand,
   the rest score in the loop. Compute: desktop 29.76 + Thor 4.33 = 34.09 GPU-h.
+
+### H31 — RESULT — E3, final evaluation (test, once), test loss, 20 delivered maps
+- **When:** 2026-12-06
+- **Step / branch:** Experiments / Evaluation / main
+- **Action:** `tools/run_e3.py` (140 maps: guidance 1/2/4/7, feature, remix 0.25/0.5/0.75, inpaint on 8
+  train + 8 test references <= 144). Candidate pool: `generate.py --n 24 --seed 1`, and feature mode
+  without sketch from the train references (12). `evaluate.py --ref test` once over all folders;
+  `loss_eval --split test` once on `p1_main_ft_full`. `select_deliverables.py` -> `output/diffusion`.
+- **Check:** test loss 0.300 bits per tile. Near-copy threshold 0.3217. Guidance > 1: validity 10 -> 8
+  -> 5 -> 2 of 12, terrain/water drift. Remix keeps 96-99% of terrain even at 0.75; feature mode
+  with sketch: all 12 maps from train references are near-copies (agreement 0.77); test refs 0.87.
+  Feature without sketch: median distance 0.58, 1/12 near-copy. Unconditional: classifier 0.82-0.85
+  vs ceiling 0.49-0.62; 1/12 and 2/24 near-copies (36x36). 20/20 delivered maps valid, not
+  near-copies, L2, all 12 factions, 4 modes.
+- **Decision:** reports `e2.md`, `e3.md`, draft `final_summary.md` (E1 pending on the Thor).
+  Sketch-conditioned feature maps and remix maps are not delivered (near-copies by construction).
+  Eval/generation GPU time logged as an estimate (1.65 h).

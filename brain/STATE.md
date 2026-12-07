@@ -10,9 +10,9 @@
 | Feature | Learned HoMM3 map generator for HotA 1.8.0 (masked discrete diffusion, pretrain on random maps, fine-tune on classic maps, preference input) |
 | Slug | `hota-diffusion` |
 | Phase | `EXECUTE` |
-| Active step | E1 on the Thor (`thorman@100.93.101.6:~/homm3-data/runs_e1.log`); E2 done (H30); next E3 + final evaluation on the desktop |
-| Last result | H28: Phase 3 contrast check 8/10 on test; H27: Phase 2 gate PASS 16/20 |
-| Last updated | 2026-12-06 13:30 |
+| Active step | Waiting for E1 on the Thor (seeds 1-2); then `reports/e1.md`, finish `final_summary.md`, fold-in |
+| Last result | H31: E3 done, final eval (test once), test loss 0.300, 20 maps in `output/diffusion` |
+| Last updated | 2026-12-06 21:00 |
 
 ## Status for the user (finished / running / failed / next)
 
@@ -24,18 +24,17 @@
     condition dropout, LoRA, eval tool. P1a (H15) and P1a2 (H16) small-scale checks.
   - Phase 2 code: object pack, grid and set models, repair pass (H13: classic val 24/30 valid after
     repair), generation pipeline, faction reassignment of towns + dwellings (H17).
-- **Running:** E2 on the desktop, E1 on the Thor (H29; Thor ledger `~/homm3-data/runs/compute.jsonl`, add to the total). Phases 1-3 done (`reports/phase1.md`, `phase2.md`, `phase3.md`).
-- **Compute:** 34.09 GPU-h (desktop 29.76 + Thor 4.33, H30) of 72; 61.2 usable after the 15% reserve.
+- **Running:** E1 on the Thor (`thorman@100.93.101.6:~/homm3-data/runs_e1.log`, scores `~/homm3-data/eval/e1/`). Done: Phases 0-3, E2, E3, final evaluation, deliverables (`output/diffusion`), reports except `e1.md`.
+- **Compute:** desktop 31.41 GPU-h (incl. 1.65 h eval estimate) + Thor (see its ledger) of 72.
 - **Failed / incidents:**
   - B1 and B2 (GUI automation not permitted, H4).
   - The first full round-trip deadlocked, and the name vocabulary was overwritten once (H12).
     Both are fixed and the round-trip has been re-run.
   - P1a sample collapse (H15), fixed by joint dropout (H16); first P1b run aborted (0.2 h).
 - **Next:**
-  - Phase 3: `prefgen` with the default models on classic val references; `contrast_check` on the
-    test groups (allowed by the task); Phase 3 report section.
-  - E1 (5 data tiers x 3 seeds), E2 (90/180/270 classic maps x seeds), E3 (guidance / remix / inpaint).
-  - Final: `evaluate --ref test`, test loss once, 20 maps in `output/`, final_summary.md, fold-in.
+  - When E1 finishes: copy `~/homm3-data/eval/e1/*.json` and run logs from the Thor, `plot_experiment.py`
+    for E1, write `reports/e1.md`, fill the E1 and compute lines of `reports/final_summary.md`.
+  - Fold the brain in per `brain/FOLDIN.md`; final commit (local only).
 
 ## Goal
 
