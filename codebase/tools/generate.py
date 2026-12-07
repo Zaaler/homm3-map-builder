@@ -1,7 +1,7 @@
 """Generate whole maps with the learned pipeline (layout model + object model + factions + repair + writer).
 
     python tools/generate.py --out DIR [--n 20] [--sizes 36,72,108,144] [--underground-share 0.5]
-        [--factions random|none|9,10,11] [--seed 0] [--no-load] [--layout-ckpt P] [--object-ckpt P]
+        [--factions random|none|9,10,11] [--seed 0] [--guidance 1.0] [--no-load] [--layout-ckpt P] [--object-ckpt P]
 
 Map i gets size sizes[i % len(sizes)], an underground level with probability --underground-share,
 and a player count drawn from the sizes' usual range (36: 2-4, 72: 2-6, 108 and 144: 2-8). With
@@ -49,6 +49,7 @@ def main():
     ap.add_argument("--layout-ckpt")
     ap.add_argument("--object-ckpt")
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--guidance", type=float, default=1.0, help="classifier-free guidance for the classic label (layout and objects)")
     a = ap.parse_args()
     from mapgen.pipeline import Generator
     lc, oc = default_ckpts()
@@ -73,6 +74,7 @@ def main():
         name = f"{a.prefix}_{S}{'u' if ug else ''}_{i:02d}"
         t0 = time.time()
         res = g.generate(size=S, underground=ug, players=players, source=1, factions=factions, seed=seed,
+                         guidance=a.guidance, obj_guidance=a.guidance,
                          name=f"Generated {S} #{i}")
         p = out / f"{name}.h3m"
         p.write_bytes(gzip.compress(encode(res["map"]), compresslevel=9))
@@ -105,7 +107,7 @@ def main():
         "failing_before_repair": dict(Counter(k for r in rows for k in r["failing_before"])),
         "objects_mean": round(sum(r["objects"] for r in rows) / n, 1),
         "load": load, "smoke_test": "unknown (VCMI headless test-map mode crashes, H19)",
-        "layout_ckpt": a.layout_ckpt or lc, "object_ckpt": a.object_ckpt or oc, "maps": rows}
+        "guidance": a.guidance, "layout_ckpt": a.layout_ckpt or lc, "object_ckpt": a.object_ckpt or oc, "maps": rows}
     (out / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in summary.items() if k != "maps"}, indent=1))
 
