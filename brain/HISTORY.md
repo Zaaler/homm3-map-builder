@@ -486,3 +486,15 @@
   one machine (`~/homm3-data/runs_e1.log`); E2 stays on the desktop. A marker file
   `<D>/e1_elsewhere` makes the desktop's E1 call a no-op. The Thor writes its own
   `~/homm3-data/runs/compute.jsonl`; its GPU-hours are added to the same 72 h ledger.
+
+### H30 — RESULT — Experiment 2 done; E1 scoring fixed on the Thor (scipy)
+- **When:** 2026-12-06
+- **Step / branch:** Experiments / main
+- **Action:** E2 on the desktop: 9 full fine-tunes of p1_main_pre (90/180/270 classic maps x seeds
+  0-2), each scored with `loss_eval` (classic val, 16 points). On the Thor, `loss_eval` failed for the
+  first three E1 runs: `~/homm-venv` lacked scipy (needed by `eval_layout`).
+- **Check:** classic val bits per tile, mean (range) over 3 seeds: 90 maps 0.347 (0.346-0.348),
+  180 maps 0.328 (0.327-0.329), 270 maps 0.324 (0.318-0.329). E1 seed 0 so far: 2k 0.363, 5k 0.368,
+  10k 0.374.
+- **Decision:** scipy installed in `~/homm-venv` (pip, user venv only); the three runs scored by hand,
+  the rest score in the loop. Compute: desktop 29.76 + Thor 4.33 = 34.09 GPU-h.
