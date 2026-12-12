@@ -1,0 +1,116 @@
+{
+ "map": "fns_feature_108_01.h3m",
+ "mode": "feature",
+ "references": [
+  "Meeting in Muzgob.h3m"
+ ],
+ "seed": 2001,
+ "size": 108,
+ "underground": false,
+ "players": 8,
+ "factions": null,
+ "noise": null,
+ "valid_before_repair": false,
+ "valid": true,
+ "check": {
+  "C1": {
+   "ok": true,
+   "bad_terrain": 0,
+   "road_river_off_land": 0
+  },
+  "C2": {
+   "ok": true,
+   "bad": 0,
+   "examples": []
+  },
+  "C3": {
+   "ok": true,
+   "blocked_entrances": 0
+  },
+  "C4": {
+   "ok": true,
+   "unpaired": []
+  },
+  "C5": {
+   "ok": true,
+   "players": 2,
+   "orphan_owned": 0
+  },
+  "C6": {
+   "ok": true,
+   "groups": 1
+  },
+  "C7": {
+   "ok": true,
+   "unreachable": 0
+  },
+  "C9": {
+   "ok": true,
+   "road_dead_ends": 0
+  },
+  "C10": {
+   "ok": true,
+   "border_guards_without_keymaster": 0
+  },
+  "C8": {
+   "ok": true,
+   "players": {
+    "0": {
+     "mines": 8,
+     "towns": 0,
+     "treasure": 39,
+     "guard": 0,
+     "nearest_start": 72.0
+    },
+    "1": {
+     "mines": 9,
+     "towns": 1,
+     "treasure": 53,
+     "guard": 0,
+     "nearest_start": 72.0
+    }
+   },
+   "mine_ratio": 1.12,
+   "treasure_ratio": 1.36,
+   "guard_ratio": 0.0
+  },
+  "ok": true
+ },
+ "log": [
+  "sampled: size 108, levels 1, objects 3409, seed 2001",
+  "dwellings: 8 reassigned to their nearest town's faction",
+  "factions: player 0 -> 7",
+  "C2 swapped template of 16 objects, dropped 47",
+  "C3 dropped 110 objects covering entrances",
+  "C3 dropped 6 objects covering entrances",
+  "C4 dropped 11 unpaired monoliths/gates",
+  "C5 gave town at 27,70,0 to new player 1",
+  "C5 set 4 objects of players without a town to neutral",
+  "C10 removed 4 border guards/gates without a keymaster tent",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C7 dropped 5 unreachable objects",
+  "C9 pruned 6 road tiles of dead ends"
+ ],
+ "zone_stats": {
+  "zones": 46,
+  "edges": 39,
+  "mean_degree": 1.7,
+  "start_zones": 1,
+  "guarded_edges": 37
+ },
+ "reference_zone_stats": [
+  {
+   "zones": 27,
+   "edges": 31,
+   "mean_degree": 2.3,
+   "start_zones": 8,
+   "guarded_edges": 30
+  }
+ ]
+}

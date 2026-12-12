@@ -1,0 +1,220 @@
+{
+ "map": "uncond_g2_72u_05.h3m",
+ "size": 72,
+ "underground": true,
+ "players": 4,
+ "factions": [
+  9,
+  10,
+  3,
+  8
+ ],
+ "seed": 5,
+ "objects": 1770,
+ "extrapolated": false,
+ "valid_before_repair": false,
+ "valid": true,
+ "failing_before": [
+  "C1",
+  "C10",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C6",
+  "C7",
+  "C9"
+ ],
+ "failing": [],
+ "seconds": 18.6,
+ "check_before": {
+  "C1": {
+   "ok": false,
+   "bad_terrain": 0,
+   "road_river_off_land": 2
+  },
+  "C2": {
+   "ok": false,
+   "bad": 13,
+   "examples": [
+    "avxbnk70.def: terrain 9 not allowed",
+    "avwbehx0.def: terrain 9 not allowed",
+    "avwwigx0.def: terrain 9 not allowed"
+   ]
+  },
+  "C3": {
+   "ok": false,
+   "blocked_entrances": 111
+  },
+  "C4": {
+   "ok": false,
+   "unpaired": [
+    "(45, 9)",
+    "(45, 21)",
+    "(45, 1)",
+    "(45, 10)",
+    "(44, 7)"
+   ]
+  },
+  "C5": {
+   "ok": false,
+   "players": 5,
+   "orphan_owned": 5
+  },
+  "C6": {
+   "ok": false,
+   "groups": 2
+  },
+  "C7": {
+   "ok": false,
+   "unreachable": 73
+  },
+  "C9": {
+   "ok": false,
+   "road_dead_ends": 1
+  },
+  "C10": {
+   "ok": false,
+   "border_guards_without_keymaster": 2
+  },
+  "C8": {
+   "ok": true,
+   "players": {
+    "0": {
+     "mines": 10,
+     "towns": 1,
+     "treasure": 32,
+     "guard": 0,
+     "nearest_start": 26.1
+    },
+    "3": {
+     "mines": 5,
+     "towns": 0,
+     "treasure": 12,
+     "guard": 6000,
+     "nearest_start": 48.5
+    },
+    "5": {
+     "mines": 0,
+     "towns": 0,
+     "treasure": 5,
+     "guard": 60000,
+     "nearest_start": 26.1
+    },
+    "7": {
+     "mines": 1,
+     "towns": 1,
+     "treasure": 8,
+     "guard": 1064000,
+     "nearest_start": 12.6
+    },
+    "6": {
+     "mines": 1,
+     "towns": 1,
+     "treasure": 8,
+     "guard": 1064000,
+     "nearest_start": 12.6
+    }
+   },
+   "mine_ratio": 10.0,
+   "treasure_ratio": 6.4,
+   "guard_ratio": 1064000.0
+  },
+  "ok": false
+ },
+ "check": {
+  "C1": {
+   "ok": true,
+   "bad_terrain": 0,
+   "road_river_off_land": 0
+  },
+  "C2": {
+   "ok": true,
+   "bad": 0,
+   "examples": []
+  },
+  "C3": {
+   "ok": true,
+   "blocked_entrances": 0
+  },
+  "C4": {
+   "ok": true,
+   "unpaired": []
+  },
+  "C5": {
+   "ok": true,
+   "players": 3,
+   "orphan_owned": 0
+  },
+  "C6": {
+   "ok": true,
+   "groups": 1
+  },
+  "C7": {
+   "ok": true,
+   "unreachable": 0
+  },
+  "C9": {
+   "ok": true,
+   "road_dead_ends": 0
+  },
+  "C10": {
+   "ok": true,
+   "border_guards_without_keymaster": 0
+  },
+  "C8": {
+   "ok": true,
+   "players": {
+    "0": {
+     "mines": 9,
+     "towns": 1,
+     "treasure": 44,
+     "guard": 38000,
+     "nearest_start": 26.1
+    },
+    "3": {
+     "mines": 12,
+     "towns": 0,
+     "treasure": 52,
+     "guard": 24000,
+     "nearest_start": 48.5
+    },
+    "5": {
+     "mines": 0,
+     "towns": 0,
+     "treasure": 5,
+     "guard": 60000,
+     "nearest_start": 26.1
+    }
+   },
+   "mine_ratio": 12.0,
+   "treasure_ratio": 10.4,
+   "guard_ratio": 2.5
+  },
+  "ok": true
+ },
+ "log": [
+  "sampled: size 72, levels 2, objects 1931, seed 5",
+  "dwellings: 13 reassigned to their nearest town's faction",
+  "factions: player 0 -> 9, player 3 -> 10, player 5 -> 3, player 6 -> 8, player 7 -> 9",
+  "C1 removed road/river from 2 water/rock tiles",
+  "C2 swapped template of 0 objects, dropped 13",
+  "C3 dropped 102 objects covering entrances",
+  "C3 dropped 4 objects covering entrances",
+  "C3 dropped 1 objects covering entrances",
+  "C4 dropped 8 unpaired monoliths/gates",
+  "C5 set 7 objects of players without a town to neutral",
+  "C10 removed 2 border guards/gates without a keymaster tent",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 2 obstacles on level 0",
+  "C6/C7 carve: removed 2 obstacles on level 1",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C7 dropped 22 unreachable objects",
+  "C9 pruned 4 road tiles of dead ends"
+ ],
+ "layout_ckpt": "C:\\Users\\ZackA\\homm3-data\\runs\\p1_main_ft_full\\best.pt",
+ "object_ckpt": "C:\\Users\\ZackA\\homm3-data\\runs\\p2_grid_ft\\best.pt"
+}

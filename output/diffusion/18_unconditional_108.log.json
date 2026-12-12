@@ -1,0 +1,208 @@
+{
+ "map": "uncond_108_10.h3m",
+ "size": 108,
+ "underground": false,
+ "players": 5,
+ "factions": [
+  8,
+  6,
+  9,
+  0,
+  7
+ ],
+ "seed": 1010,
+ "objects": 3919,
+ "extrapolated": false,
+ "valid_before_repair": false,
+ "valid": true,
+ "failing_before": [
+  "C1",
+  "C10",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C6",
+  "C7",
+  "C9"
+ ],
+ "failing": [],
+ "seconds": 10.2,
+ "check_before": {
+  "C1": {
+   "ok": false,
+   "bad_terrain": 0,
+   "road_river_off_land": 1
+  },
+  "C2": {
+   "ok": false,
+   "bad": 96,
+   "examples": [
+    "avwmagx0.def: terrain 8 not allowed",
+    "avwicee.def: terrain 8 not allowed",
+    "avwelmw0.def: terrain 8 not allowed"
+   ]
+  },
+  "C3": {
+   "ok": false,
+   "blocked_entrances": 221
+  },
+  "C4": {
+   "ok": false,
+   "unpaired": [
+    "(45, 1)",
+    "(45, 11)",
+    "(45, 7)",
+    "(45, 14)",
+    "(45, 0)"
+   ]
+  },
+  "C5": {
+   "ok": false,
+   "players": 4,
+   "orphan_owned": 6
+  },
+  "C6": {
+   "ok": false,
+   "groups": 2
+  },
+  "C7": {
+   "ok": false,
+   "unreachable": 59
+  },
+  "C9": {
+   "ok": false,
+   "road_dead_ends": 5
+  },
+  "C10": {
+   "ok": false,
+   "border_guards_without_keymaster": 15
+  },
+  "C8": {
+   "ok": true,
+   "players": {
+    "0": {
+     "mines": 3,
+     "towns": 1,
+     "treasure": 71,
+     "guard": 618000,
+     "nearest_start": 14.3
+    },
+    "7": {
+     "mines": 7,
+     "towns": 2,
+     "treasure": 47,
+     "guard": 152000,
+     "nearest_start": 10.3
+    },
+    "1": {
+     "mines": 5,
+     "towns": 1,
+     "treasure": 94,
+     "guard": 732000,
+     "nearest_start": 14.3
+    },
+    "3": {
+     "mines": 1,
+     "towns": 0,
+     "treasure": 1,
+     "guard": 0,
+     "nearest_start": 10.3
+    }
+   },
+   "mine_ratio": 7.0,
+   "treasure_ratio": 94.0,
+   "guard_ratio": 732000.0
+  },
+  "ok": false
+ },
+ "check": {
+  "C1": {
+   "ok": true,
+   "bad_terrain": 0,
+   "road_river_off_land": 0
+  },
+  "C2": {
+   "ok": true,
+   "bad": 0,
+   "examples": []
+  },
+  "C3": {
+   "ok": true,
+   "blocked_entrances": 0
+  },
+  "C4": {
+   "ok": true,
+   "unpaired": []
+  },
+  "C5": {
+   "ok": true,
+   "players": 2,
+   "orphan_owned": 0
+  },
+  "C6": {
+   "ok": true,
+   "groups": 1
+  },
+  "C7": {
+   "ok": true,
+   "unreachable": 0
+  },
+  "C9": {
+   "ok": true,
+   "road_dead_ends": 0
+  },
+  "C10": {
+   "ok": true,
+   "border_guards_without_keymaster": 0
+  },
+  "C8": {
+   "ok": true,
+   "players": {
+    "0": {
+     "mines": 4,
+     "towns": 0,
+     "treasure": 78,
+     "guard": 672000,
+     "nearest_start": 73.6
+    },
+    "7": {
+     "mines": 1,
+     "towns": 0,
+     "treasure": 53,
+     "guard": 780000,
+     "nearest_start": 73.6
+    }
+   },
+   "mine_ratio": 4.0,
+   "treasure_ratio": 1.47,
+   "guard_ratio": 1.16
+  },
+  "ok": true
+ },
+ "log": [
+  "sampled: size 108, levels 1, objects 4261, seed 1010",
+  "dwellings: 18 reassigned to their nearest town's faction",
+  "factions: player 0 -> 8, player 1 -> 6, player 3 -> 9, player 7 -> 0",
+  "C1 removed road/river from 1 water/rock tiles",
+  "C2 swapped template of 21 objects, dropped 75",
+  "C3 dropped 197 objects covering entrances",
+  "C3 dropped 12 objects covering entrances",
+  "C3 dropped 3 objects covering entrances",
+  "C4 dropped 15 unpaired monoliths/gates",
+  "C5 set 16 objects of players without a town to neutral",
+  "C10 removed 18 border guards/gates without a keymaster tent",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C7 dropped 14 unreachable objects",
+  "C9 pruned 11 road tiles of dead ends"
+ ],
+ "layout_ckpt": "C:\\Users\\ZackA\\homm3-data\\runs\\p1_main_ft_full\\best.pt",
+ "object_ckpt": "C:\\Users\\ZackA\\homm3-data\\runs\\p2_grid_ft\\best.pt"
+}

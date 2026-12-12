@@ -1,0 +1,117 @@
+{
+ "map": "fns_feature_144_07.h3m",
+ "mode": "feature",
+ "references": [
+  "Unholy Quest.h3m"
+ ],
+ "seed": 2007,
+ "size": 144,
+ "underground": true,
+ "players": 2,
+ "factions": null,
+ "noise": null,
+ "valid_before_repair": false,
+ "valid": true,
+ "check": {
+  "C1": {
+   "ok": true,
+   "bad_terrain": 0,
+   "road_river_off_land": 0
+  },
+  "C2": {
+   "ok": true,
+   "bad": 0,
+   "examples": []
+  },
+  "C3": {
+   "ok": true,
+   "blocked_entrances": 0
+  },
+  "C4": {
+   "ok": true,
+   "unpaired": []
+  },
+  "C5": {
+   "ok": true,
+   "players": 2,
+   "orphan_owned": 0
+  },
+  "C6": {
+   "ok": true,
+   "groups": 1
+  },
+  "C7": {
+   "ok": true,
+   "unreachable": 0
+  },
+  "C9": {
+   "ok": true,
+   "road_dead_ends": 0
+  },
+  "C10": {
+   "ok": true,
+   "border_guards_without_keymaster": 0
+  },
+  "C8": {
+   "ok": true,
+   "players": {
+    "0": {
+     "mines": 1,
+     "towns": 0,
+     "treasure": 2,
+     "guard": 0,
+     "nearest_start": null
+    },
+    "1": {
+     "mines": 0,
+     "towns": 0,
+     "treasure": 1,
+     "guard": 0,
+     "nearest_start": null
+    }
+   },
+   "mine_ratio": 1.0,
+   "treasure_ratio": 2.0,
+   "guard_ratio": 0.0
+  },
+  "ok": true
+ },
+ "log": [
+  "sampled: size 144, levels 2, objects 3860, seed 2007",
+  "dwellings: 6 reassigned to their nearest town's faction",
+  "factions: player 0 -> 2",
+  "C2 swapped template of 6 objects, dropped 8",
+  "C3 dropped 61 objects covering entrances",
+  "C3 dropped 7 objects covering entrances",
+  "C4 dropped 18 unpaired monoliths/gates",
+  "C5 gave town at 16,117,0 to new player 0",
+  "C5 gave town at 36,51,1 to new player 1",
+  "C5 set 12 objects of players without a town to neutral",
+  "C10 removed 2 border guards/gates without a keymaster tent",
+  "C6/C7 carve: removed 1 obstacles on level 1",
+  "C6/C7 carve: removed 3 obstacles on level 1",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 2 obstacles on level 1",
+  "C6/C7 carve: removed 1 obstacles on level 1",
+  "C6/C7 carve: removed 2 obstacles on level 1",
+  "C6/C7 carve: removed 1 obstacles on level 1",
+  "C7 dropped 77 unreachable objects",
+  "C9 pruned 15 road tiles of dead ends"
+ ],
+ "zone_stats": {
+  "zones": 68,
+  "edges": 19,
+  "mean_degree": 0.56,
+  "start_zones": 2,
+  "guarded_edges": 18
+ },
+ "reference_zone_stats": [
+  {
+   "zones": 23,
+   "edges": 14,
+   "mean_degree": 1.22,
+   "start_zones": 1,
+   "guarded_edges": 12
+  }
+ ]
+}

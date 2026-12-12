@@ -1,0 +1,109 @@
+{
+ "map": "fns_feature_36_05.h3m",
+ "mode": "feature",
+ "references": [
+  "Gateway.h3m"
+ ],
+ "seed": 2005,
+ "size": 36,
+ "underground": false,
+ "players": 4,
+ "factions": null,
+ "noise": null,
+ "valid_before_repair": false,
+ "valid": true,
+ "check": {
+  "C1": {
+   "ok": true,
+   "bad_terrain": 0,
+   "road_river_off_land": 0
+  },
+  "C2": {
+   "ok": true,
+   "bad": 0,
+   "examples": []
+  },
+  "C3": {
+   "ok": true,
+   "blocked_entrances": 0
+  },
+  "C4": {
+   "ok": true,
+   "unpaired": []
+  },
+  "C5": {
+   "ok": true,
+   "players": 2,
+   "orphan_owned": 0
+  },
+  "C6": {
+   "ok": true,
+   "groups": 1
+  },
+  "C7": {
+   "ok": true,
+   "unreachable": 0
+  },
+  "C9": {
+   "ok": true,
+   "road_dead_ends": 0
+  },
+  "C10": {
+   "ok": true,
+   "border_guards_without_keymaster": 0
+  },
+  "C8": {
+   "ok": true,
+   "players": {
+    "2": {
+     "mines": 1,
+     "towns": 0,
+     "treasure": 8,
+     "guard": 0,
+     "nearest_start": 21.1
+    },
+    "0": {
+     "mines": 8,
+     "towns": 0,
+     "treasure": 30,
+     "guard": 436000,
+     "nearest_start": 21.1
+    }
+   },
+   "mine_ratio": 8.0,
+   "treasure_ratio": 3.75,
+   "guard_ratio": 436000.0
+  },
+  "ok": true
+ },
+ "log": [
+  "sampled: size 36, levels 1, objects 398, seed 2005",
+  "dwellings: 3 reassigned to their nearest town's faction",
+  "factions: player 2 -> 2",
+  "C2 swapped template of 1 objects, dropped 1",
+  "C3 dropped 23 objects covering entrances",
+  "C3 dropped 5 objects covering entrances",
+  "C4 dropped 3 unpaired monoliths/gates",
+  "C5 gave town at 12,6,0 to new player 0",
+  "C5 set 1 objects of players without a town to neutral",
+  "C10 removed 3 border guards/gates without a keymaster tent",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C7 dropped 3 unreachable objects"
+ ],
+ "zone_stats": {
+  "zones": 5,
+  "edges": 3,
+  "mean_degree": 1.2,
+  "start_zones": 1,
+  "guarded_edges": 3
+ },
+ "reference_zone_stats": [
+  {
+   "zones": 6,
+   "edges": 5,
+   "mean_degree": 1.67,
+   "start_zones": 4,
+   "guarded_edges": 5
+  }
+ ]
+}

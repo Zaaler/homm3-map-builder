@@ -1,0 +1,221 @@
+{
+ "map": "uncond_g2_108u_06.h3m",
+ "size": 108,
+ "underground": true,
+ "players": 8,
+ "factions": [
+  8,
+  4,
+  0,
+  8,
+  0,
+  1,
+  11,
+  6
+ ],
+ "seed": 6,
+ "objects": 5337,
+ "extrapolated": false,
+ "valid_before_repair": false,
+ "valid": true,
+ "failing_before": [
+  "C1",
+  "C10",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C6",
+  "C7",
+  "C9"
+ ],
+ "failing": [],
+ "seconds": 29.3,
+ "check_before": {
+  "C1": {
+   "ok": false,
+   "bad_terrain": 0,
+   "road_river_off_land": 3
+  },
+  "C2": {
+   "ok": false,
+   "bad": 169,
+   "examples": [
+    "avwelmw0.def: terrain 8 not allowed",
+    "avwelmw0.def: terrain 8 not allowed",
+    "avwlizr.def: terrain 8 not allowed"
+   ]
+  },
+  "C3": {
+   "ok": false,
+   "blocked_entrances": 366
+  },
+  "C4": {
+   "ok": false,
+   "unpaired": [
+    "(45, 9)",
+    "(45, 5)",
+    "(45, 6)",
+    "(45, 8)",
+    "(45, 0)"
+   ]
+  },
+  "C5": {
+   "ok": false,
+   "players": 5,
+   "orphan_owned": 10
+  },
+  "C6": {
+   "ok": false,
+   "groups": 3
+  },
+  "C7": {
+   "ok": false,
+   "unreachable": 314
+  },
+  "C9": {
+   "ok": false,
+   "road_dead_ends": 1
+  },
+  "C10": {
+   "ok": false,
+   "border_guards_without_keymaster": 10
+  },
+  "C8": {
+   "ok": true,
+   "players": {
+    "3": {
+     "mines": 7,
+     "towns": 1,
+     "treasure": 60,
+     "guard": 572000,
+     "nearest_start": 61.7
+    },
+    "1": {
+     "mines": 2,
+     "towns": 0,
+     "treasure": 11,
+     "guard": 204000,
+     "nearest_start": 33.5
+    },
+    "0": {
+     "mines": 3,
+     "towns": 2,
+     "treasure": 17,
+     "guard": 24500,
+     "nearest_start": 33.5
+    },
+    "5": {
+     "mines": 10,
+     "towns": 3,
+     "treasure": 32,
+     "guard": 1524000,
+     "nearest_start": 23.3
+    },
+    "7": {
+     "mines": 1,
+     "towns": 0,
+     "treasure": 33,
+     "guard": 36000,
+     "nearest_start": 23.3
+    }
+   },
+   "mine_ratio": 10.0,
+   "treasure_ratio": 5.45,
+   "guard_ratio": 62.2
+  },
+  "ok": false
+ },
+ "check": {
+  "C1": {
+   "ok": true,
+   "bad_terrain": 0,
+   "road_river_off_land": 0
+  },
+  "C2": {
+   "ok": true,
+   "bad": 0,
+   "examples": []
+  },
+  "C3": {
+   "ok": true,
+   "blocked_entrances": 0
+  },
+  "C4": {
+   "ok": true,
+   "unpaired": []
+  },
+  "C5": {
+   "ok": true,
+   "players": 3,
+   "orphan_owned": 0
+  },
+  "C6": {
+   "ok": true,
+   "groups": 1
+  },
+  "C7": {
+   "ok": true,
+   "unreachable": 0
+  },
+  "C9": {
+   "ok": true,
+   "road_dead_ends": 0
+  },
+  "C10": {
+   "ok": true,
+   "border_guards_without_keymaster": 0
+  },
+  "C8": {
+   "ok": true,
+   "players": {
+    "1": {
+     "mines": 9,
+     "towns": 1,
+     "treasure": 33,
+     "guard": 49000,
+     "nearest_start": 15.0
+    },
+    "0": {
+     "mines": 5,
+     "towns": 1,
+     "treasure": 23,
+     "guard": 24500,
+     "nearest_start": 15.0
+    },
+    "5": {
+     "mines": 12,
+     "towns": 3,
+     "treasure": 58,
+     "guard": 1644000,
+     "nearest_start": null
+    }
+   },
+   "mine_ratio": 2.4,
+   "treasure_ratio": 2.52,
+   "guard_ratio": 67.1
+  },
+  "ok": true
+ },
+ "log": [
+  "sampled: size 108, levels 2, objects 6054, seed 6",
+  "dwellings: 40 reassigned to their nearest town's faction",
+  "factions: player 0 -> 8, player 1 -> 4, player 3 -> 0, player 5 -> 8, player 7 -> 0",
+  "C1 removed road/river from 3 water/rock tiles",
+  "C2 swapped template of 72 objects, dropped 97",
+  "C3 dropped 314 objects covering entrances",
+  "C3 dropped 31 objects covering entrances",
+  "C3 dropped 4 objects covering entrances",
+  "C4 dropped 14 unpaired monoliths/gates",
+  "C5 set 15 objects of players without a town to neutral",
+  "C10 removed 9 border guards/gates without a keymaster tent",
+  "C6/C7 carve: removed 1 obstacles on level 1",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 2 obstacles on level 0",
+  "C7 dropped 242 unreachable objects",
+  "C9 pruned 12 road tiles of dead ends",
+  "pass 2: C4 dropped 2 unpaired monoliths/gates"
+ ],
+ "layout_ckpt": "C:\\Users\\ZackA\\homm3-data\\runs\\p1_main_ft_full\\best.pt",
+ "object_ckpt": "C:\\Users\\ZackA\\homm3-data\\runs\\p2_grid_ft\\best.pt"
+}

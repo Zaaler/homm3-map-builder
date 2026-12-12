@@ -1,0 +1,110 @@
+{
+ "map": "inpaint_train_03_inpaint_144_00.h3m",
+ "mode": "inpaint",
+ "references": [
+  "Unholy Quest.h3m"
+ ],
+ "seed": 3000,
+ "size": 144,
+ "underground": true,
+ "players": 2,
+ "factions": null,
+ "noise": null,
+ "valid_before_repair": false,
+ "valid": true,
+ "check": {
+  "C1": {
+   "ok": true,
+   "bad_terrain": 0,
+   "road_river_off_land": 0
+  },
+  "C2": {
+   "ok": true,
+   "bad": 0,
+   "examples": []
+  },
+  "C3": {
+   "ok": true,
+   "blocked_entrances": 0
+  },
+  "C4": {
+   "ok": true,
+   "unpaired": []
+  },
+  "C5": {
+   "ok": true,
+   "players": 2,
+   "orphan_owned": 0
+  },
+  "C6": {
+   "ok": true,
+   "groups": 1
+  },
+  "C7": {
+   "ok": true,
+   "unreachable": 0
+  },
+  "C9": {
+   "ok": true,
+   "road_dead_ends": 0
+  },
+  "C10": {
+   "ok": true,
+   "border_guards_without_keymaster": 0
+  },
+  "C8": {
+   "ok": true,
+   "players": {
+    "1": {
+     "mines": 6,
+     "towns": 0,
+     "treasure": 7,
+     "guard": 16500,
+     "nearest_start": null
+    },
+    "0": {
+     "mines": 3,
+     "towns": 0,
+     "treasure": 13,
+     "guard": 0,
+     "nearest_start": null
+    }
+   },
+   "mine_ratio": 2.0,
+   "treasure_ratio": 1.86,
+   "guard_ratio": 16500.0
+  },
+  "ok": true
+ },
+ "log": [
+  "sampled: size 144, levels 2, objects 1744, seed 3000",
+  "dwellings: 5 reassigned to their nearest town's faction",
+  "factions: player 0 -> 0, player 1 -> 3, player 5 -> 7",
+  "C2 swapped template of 6 objects, dropped 9",
+  "C3 dropped 20 objects covering entrances",
+  "C3 dropped 2 objects covering entrances",
+  "C3 dropped 1 objects covering entrances",
+  "C4 dropped 1 unpaired monoliths/gates",
+  "C5 set 1 objects of players without a town to neutral",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 3 obstacles on level 1",
+  "C6/C7 carve: removed 1 obstacles on level 1",
+  "C7 dropped 56 unreachable objects"
+ ],
+ "zone_stats": {
+  "zones": 16,
+  "edges": 2,
+  "mean_degree": 0.25,
+  "start_zones": 1,
+  "guarded_edges": 2
+ },
+ "reference_zone_stats": [
+  {
+   "zones": 23,
+   "edges": 14,
+   "mean_degree": 1.22,
+   "start_zones": 1,
+   "guarded_edges": 12
+  }
+ ]
+}

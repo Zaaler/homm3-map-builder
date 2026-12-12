@@ -1,5 +1,9 @@
-# Game install copy (3.2 GB) - never committed; references are copied into reference/
+# Game install copy (3.2 GB) - never committed
 GOG Galaxy/
+
+# Game files copied from the install (classic maps, templates): copyrighted, kept local only.
+# Copy them from <HoMM 3 Complete>/Maps to reference/maps to run the codec check.
+reference/
 
 # Python
 .venv/
@@ -7,5 +11,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Generated maps and scratch output
-output/
+# Generated maps and scratch output; only the 20 delivered attempt-3 maps are published
+output/*
+!output/diffusion/

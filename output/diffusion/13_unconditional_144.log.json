@@ -1,0 +1,249 @@
+{
+ "map": "uncond_g1_144_03.h3m",
+ "size": 144,
+ "underground": false,
+ "players": 6,
+ "factions": [
+  11,
+  9,
+  2,
+  4,
+  1,
+  11
+ ],
+ "seed": 3,
+ "objects": 4757,
+ "extrapolated": false,
+ "valid_before_repair": false,
+ "valid": true,
+ "failing_before": [
+  "C1",
+  "C10",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C7",
+  "C9"
+ ],
+ "failing": [],
+ "seconds": 15.9,
+ "check_before": {
+  "C1": {
+   "ok": false,
+   "bad_terrain": 0,
+   "road_river_off_land": 2
+  },
+  "C2": {
+   "ok": false,
+   "bad": 114,
+   "examples": [
+    "avwpike.def: terrain 8 not allowed",
+    "avxbnk10.def: terrain 10 not allowed",
+    "avwicee.def: terrain 8 not allowed"
+   ]
+  },
+  "C3": {
+   "ok": false,
+   "blocked_entrances": 198
+  },
+  "C4": {
+   "ok": false,
+   "unpaired": [
+    "(45, 5)",
+    "(45, 16)",
+    "(45, 3)",
+    "(45, 1)",
+    "(43, 2)"
+   ]
+  },
+  "C5": {
+   "ok": false,
+   "players": 6,
+   "orphan_owned": 5
+  },
+  "C6": {
+   "ok": true,
+   "groups": 1
+  },
+  "C7": {
+   "ok": false,
+   "unreachable": 41
+  },
+  "C9": {
+   "ok": false,
+   "road_dead_ends": 1
+  },
+  "C10": {
+   "ok": false,
+   "border_guards_without_keymaster": 9
+  },
+  "C8": {
+   "ok": true,
+   "players": {
+    "7": {
+     "mines": 3,
+     "towns": 1,
+     "treasure": 20,
+     "guard": 1118000,
+     "nearest_start": 7.0
+    },
+    "3": {
+     "mines": 4,
+     "towns": 1,
+     "treasure": 26,
+     "guard": 1518000,
+     "nearest_start": 7.0
+    },
+    "1": {
+     "mines": 8,
+     "towns": 6,
+     "treasure": 80,
+     "guard": 1858000,
+     "nearest_start": 14.1
+    },
+    "5": {
+     "mines": 8,
+     "towns": 4,
+     "treasure": 64,
+     "guard": 1058000,
+     "nearest_start": 14.1
+    },
+    "4": {
+     "mines": 3,
+     "towns": 1,
+     "treasure": 29,
+     "guard": 520500,
+     "nearest_start": 42.1
+    },
+    "2": {
+     "mines": 4,
+     "towns": 3,
+     "treasure": 53,
+     "guard": 1776000,
+     "nearest_start": 62.3
+    }
+   },
+   "mine_ratio": 2.67,
+   "treasure_ratio": 4.0,
+   "guard_ratio": 3.57
+  },
+  "ok": false
+ },
+ "check": {
+  "C1": {
+   "ok": true,
+   "bad_terrain": 0,
+   "road_river_off_land": 0
+  },
+  "C2": {
+   "ok": true,
+   "bad": 0,
+   "examples": []
+  },
+  "C3": {
+   "ok": true,
+   "blocked_entrances": 0
+  },
+  "C4": {
+   "ok": true,
+   "unpaired": []
+  },
+  "C5": {
+   "ok": true,
+   "players": 6,
+   "orphan_owned": 0
+  },
+  "C6": {
+   "ok": true,
+   "groups": 1
+  },
+  "C7": {
+   "ok": true,
+   "unreachable": 0
+  },
+  "C9": {
+   "ok": true,
+   "road_dead_ends": 0
+  },
+  "C10": {
+   "ok": true,
+   "border_guards_without_keymaster": 0
+  },
+  "C8": {
+   "ok": true,
+   "players": {
+    "7": {
+     "mines": 6,
+     "towns": 4,
+     "treasure": 46,
+     "guard": 1358000,
+     "nearest_start": 7.0
+    },
+    "3": {
+     "mines": 5,
+     "towns": 3,
+     "treasure": 47,
+     "guard": 1818000,
+     "nearest_start": 7.0
+    },
+    "1": {
+     "mines": 9,
+     "towns": 5,
+     "treasure": 97,
+     "guard": 1858000,
+     "nearest_start": 14.1
+    },
+    "5": {
+     "mines": 8,
+     "towns": 2,
+     "treasure": 71,
+     "guard": 1058000,
+     "nearest_start": 14.1
+    },
+    "4": {
+     "mines": 2,
+     "towns": 0,
+     "treasure": 29,
+     "guard": 520500,
+     "nearest_start": 42.1
+    },
+    "2": {
+     "mines": 5,
+     "towns": 2,
+     "treasure": 51,
+     "guard": 2176000,
+     "nearest_start": 62.3
+    }
+   },
+   "mine_ratio": 4.5,
+   "treasure_ratio": 3.34,
+   "guard_ratio": 4.18
+  },
+  "ok": true
+ },
+ "log": [
+  "sampled: size 144, levels 1, objects 5075, seed 3",
+  "dwellings: 47 reassigned to their nearest town's faction",
+  "factions: player 1 -> 11, player 2 -> 9, player 3 -> 2, player 4 -> 4, player 5 -> 1, player 7 -> 11",
+  "C1 removed road/river from 2 water/rock tiles",
+  "C2 swapped template of 28 objects, dropped 86",
+  "C3 dropped 177 objects covering entrances",
+  "C3 dropped 13 objects covering entrances",
+  "C3 dropped 1 objects covering entrances",
+  "C4 dropped 16 unpaired monoliths/gates",
+  "C5 set 4 objects of players without a town to neutral",
+  "C10 removed 9 border guards/gates without a keymaster tent",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C6/C7 carve: removed 1 obstacles on level 0",
+  "C7 dropped 9 unreachable objects",
+  "C9 pruned 4 road tiles of dead ends"
+ ],
+ "layout_ckpt": "C:\\Users\\ZackA\\homm3-data\\runs\\p1_main_ft_full\\best.pt",
+ "object_ckpt": "C:\\Users\\ZackA\\homm3-data\\runs\\p2_grid_ft\\best.pt"
+}

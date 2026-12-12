@@ -1,0 +1,389 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=1pt,topsep=3pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\begin{center}
+  \vspace*{-0.55in}
+  {\LARGE Generating Heroes of Might and Magic III maps\\[2pt] with a coding agent:
+  three attempts and why they fell short\par}
+  \vspace{8pt}
+  {\large Zack Allen\par}
+  {\small\url{https://github.com/Zaaler/homm3-map-builder}\par}
+\end{center}
+
+\begin{abstract}
+I asked a coding agent (Claude Code, Claude Opus 5.5) to build a map generator for \emph{Heroes of
+Might and Magic III} (HoMM3) with the \emph{Horn of the Abyss} (HotA) 1.8.0 expansion. The harness
+is a file-based project memory and protocol (``the brain'') that forces command-checked
+done-criteria, recorded attempts, timeboxed side investigations and per-session records. Over
+three attempts the agent built a byte-exact map reader and writer, an automated load check, a
+rule-based generator, a rule-refined generator and a masked-diffusion generator. Every attempt met
+its validity and load targets; none produced maps that look hand-made, by my judgement and by
+classifiers (87\%, 65\% and 82--85\% accuracy at telling generated from classic maps). The
+same agent without the harness was not run, so this report cannot attribute any outcome to the
+harness.
+\end{abstract}
+
+\begin{figure}[!h]
+  \centering
+  \includegraphics[width=0.9\linewidth]{fig/card_classic.jpg}
+  \caption{Classic map \emph{The Challenge} ($72\times72$, surface), the target style. Left: the
+    map rendered with the game's sprites. Right: its elements. Terrain in minimap colours (dark
+    blue water, dark grey lava); roads (brown) and rivers (blue); impassable obstacles (dark
+    green); objects: towns (large squares in the owner's colour; white = unowned), monsters (red),
+    mines (yellow), other visitable objects (grey). Water is pale blue in the last three panels.
+    Every map in this report is shown the same way.}
+  \label{fig:classic}
+\end{figure}
+
+\section{Objective and scope}
+
+HoMM3 (1999) is a turn-based strategy game played on an adventure map: a square grid of 36 to 252
+tiles per side, with an optional underground level. Each tile has a terrain type and may carry a
+road or river; on top sit objects (towns, mines, monsters, treasure, dwellings) and impassable
+obstacles (mountains, forests). HotA is a community expansion with three extra towns (Cove,
+Factory, Bulwark) and its own extension of the binary \texttt{.h3m} format. The game ships with
+334 hand-made (``classic'') maps. They are \emph{designed}: balanced starts, chokepoints held by
+strong guards, treasure behind those guards, terrain that reads as a place
+(Figure~\ref{fig:classic}).
+
+\paragraph{Objective.} A generator whose maps (1) are valid and load in the HotA editor and game,
+for every size, with and without underground, including the HotA towns; and (2) look and play like
+the classic maps. Goal (1) is measurable by structural checks and engine loads. Goal (2) is a
+human judgement; each attempt turned it into measurable proxies (Section~\ref{sec:attempts}).
+\textbf{Must not break:} the game install and the source maps are read-only, and the codec stays
+byte-exact on all 334 classic maps.
+
+\paragraph{Scope.} Three attempts, each with its own written goal, success criteria and
+must-not-break list (\texttt{brain/archive/*/STATE.md}; for attempt 3 also
+\texttt{docs/task\_v4.md}). Constraints: no maps or datasets downloaded; private repository during the work; no
+desktop GUI automation, so the agent could not drive the HotA editor or HotA's own random map
+generator; attempt 3 had a budget of 72 GPU-hours.
+
+\section{The harness (contribution)}
+
+The agent is Claude Code (Claude Opus 5.5) in the Claude desktop app, working in a local git
+repository. My contribution is the harness around it, the \texttt{brain/} directory
+(\texttt{brain/README.md}, \texttt{PROTOCOL.md}):
+\begin{itemize}
+  \item \textbf{Memory files} read at the start of every session: \texttt{STATE} (goal, success
+    criteria, must-not-break, next action), \texttt{PLAN} (steps with a done-criterion a
+    \emph{command} can check), \texttt{HISTORY} (append-only log of every attempt, with the command
+    and its output), \texttt{KNOWLEDGE} (verified facts and dead ends), \texttt{TOOLS} (registry of
+    every script, so tools are reused rather than rewritten).
+  \item \textbf{Attempt loop:} write the hypothesis before changing code, run the step's
+    development check, close the entry as WORKED / PARTIAL / FAILED / ABANDONED with what was
+    learned. ``The agent's own claim of success is not evidence.''
+  \item \textbf{Branches} for uncertain side investigations, timeboxed to 60 minutes by the clock
+    or three attempts without new information, then closed and recorded as dead ends.
+  \item \textbf{Verify and fold-in:} re-run all checks together on fresh, untuned seeds or
+    held-out maps; then document, archive the brain to \texttt{brain/archive/<feature>/} and
+    reset it from templates. The final check is off-limits during development.
+  \item \textbf{Session records} (\texttt{SESSIONS.md}): time, tokens/cost, and every piece of
+    human assistance; ``unknown'' rather than a guess.
+\end{itemize}
+The agent also wrote the domain tools: a Python \texttt{.h3m}/\texttt{.h3t} codec, a validator and
+balance metrics, a ``design gap'' tool, a sprite renderer, and VCMI 1.7.5 (open-source HoMM3
+engine) run headless as a load check and as a random map generator. Hardware: a desktop with an
+RTX 2070 Super (8\,GB); for attempt 3 also an NVIDIA Thor (122\,GB unified memory).
+
+\section{Baselines and evaluation design}
+
+\paragraph{Harness baseline: not run.} The intended comparison was the same agent on the same
+request without the brain. It was not run for any attempt, because the harnessed agent never
+achieved the final task (maps that look hand-made): with no success to reproduce, a no-harness
+run could only have been compared on intermediate gates, and each run costs days of agent and GPU
+time. All five archived features ran with the harness, so no result here measures the harness's
+effect.
+
+\paragraph{Task baselines.} Each attempt was compared against a reference point on the same
+measures: attempt 2 against attempt 1's output (classifier 87\%); attempt 3 against a floor
+(VCMI random maps, standing in for HotA's random maps, which could not be generated) and a ceiling
+(classic test maps against classic training maps, classifier 49--62\%).
+
+\paragraph{Development vs.\ final checks.} During work the agent used development checks named in
+\texttt{PLAN}. Final checks were kept apart: attempts 1 and 2 verified on fresh seeds never used in
+tuning (seeds that had been looked at were dropped and replaced); attempt 3 split the classic maps
+270 / 30 / 34 (train / validation / test) and used the test maps once, for the final numbers. These
+held-out rules were enforced by the written protocol, not mechanically (Section~\ref{sec:fail}).
+
+\paragraph{Independent checks.} (a) My own visual judgement of sprite renders, and my opening the
+attempt 1/2 sample maps in the HotA editor and game (2026-12-04). (b) A classifier telling
+generated from classic maps (attempts 1--2: leave-one-out 5-nearest-neighbour on design-gap
+features against size-matched classic maps; attempt 3: logistic regression and random forest,
+5-fold, against the classic test maps; the two are not comparable). (c) For this report, a re-run
+of the validity and load checks on the 20 saved attempt 3 maps.
+
+\paragraph{Repetition.} Attempt 1: 21 untuned seeds. Attempt 2: a 12-configuration matrix (sizes S--XL,
+with and without underground, free-for-all and allied) on two fresh seeds (24 maps). Attempt 3:
+experiments E1 and E2 with 3 training seeds each; sampling-mode comparisons with 8--12 maps per
+mode; architecture and fine-tuning comparisons with one seed only (compute).
+
+\section{The three attempts}\label{sec:attempts}
+
+\subsection{Attempt 1: maps that load in the editor and the game (2026-12-02)}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{fig/card_a1.jpg}
+  \caption{Attempt 1, a $72\times72$ two-player map: two terrain blobs, a road tree of straight
+    segments, no rivers, obstacle noise, objects spread evenly.}
+  \label{fig:a1}
+\end{figure}
+\par\vspace{2pt}\noindent\textbf{Objective.} Valid, loadable maps for every size, with and without underground, including
+the HotA towns.
+\par\vspace{2pt}\noindent\textbf{Baseline.} None beyond the classic maps themselves.
+\par\vspace{2pt}\noindent\textbf{Contribution (agent).} A byte-exact \texttt{.h3m} codec and a rule-based generator: zone
+graph, zone shapes, terrain per zone, passages, objects, a path tree that keeps everything
+reachable, obstacles to fill the rest. A seed is accepted only if it passes the validator,
+balance thresholds calibrated on the classic maps, and a headless VCMI load.
+\par\vspace{2pt}\noindent\textbf{Evaluation and results.} Codec 334/334 byte-exact. On 21 untuned seeds, 20 passed every
+check (the miss was a marginal balance threshold; that map is valid and loads). Every size,
+surface/underground and all three HotA towns load in VCMI with 0 errors. I opened the samples in
+the HotA editor and game: they load and a game starts. \textbf{The objective was met.}
+\par\vspace{2pt}\noindent\textbf{Limitations: badly designed maps} (Figure~\ref{fig:a1}). Terrain is a few blobs with
+straight borders; 88\% of objects are small pickups (classic median 58\%), spread evenly, with no
+dwellings, creature banks or rivers; obstacles are ``confetti'' of small mixed sprites, often on
+the wrong terrain. The attempt 2 classifier separates these maps from classic maps with 87\%
+accuracy (50\% = indistinguishable).
+
+
+\subsection{Attempt 2: maps that look more like the classic maps (2026-12-04)}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{fig/card_a2.jpg}
+  \caption{Attempt 2, a $72\times72$ four-player map: seas, rivers, roads and obstacle clumps exist,
+    but terrain is a patchwork of zones, roads run straight and objects are still spread evenly.}
+  \label{fig:a2}
+\end{figure}
+\par\vspace{2pt}\noindent\textbf{Objective.} Keep validity and loading; make maps look and play like the classic and
+official HotA maps (349 references).
+\par\vspace{2pt}\noindent\textbf{Baseline.} Attempt 1 (classifier 87\%).
+\par\vspace{2pt}\noindent\textbf{Contribution (agent).} A design-gap tool comparing 31 statistics of a map with the
+p10--p90 band of same-size references (road and river shares, object mix, obstacle clustering,
+coast straightness, \dots) plus the classifier; then rules for each gap: seas, coasts, rivers,
+caves, a connected road network, obstacle ranges on matching terrain, a learned object mix,
+guarded treasure nooks, an optional allied setup and scenario text. Gate thresholds were chosen by
+the agent, as I delegated.
+\par\vspace{2pt}\noindent\textbf{Evaluation and results.} On 24 fresh maps: design gate 22/24,
+validation 24/24, VCMI load 24/24, classifier 0.692; after a second round of realism rules, all 7
+realism statistics in band, classifier 0.649, but balance 21/24 (below its 90\% gate; I accepted
+the miss) and VCMI load re-checked on 6 samples only. \textbf{The measured gates were met.}
+\par\vspace{2pt}\noindent\textbf{Limitations: bad map formatting and a bad representation of the classic maps}
+(Figure~\ref{fig:a2}). \emph{Formatting:} maps are still built from zone blobs, so terrain is a
+patchwork of single-terrain regions with straight roads, not geography. \emph{Representation:} the
+classic maps entered only as 31 summary statistics chosen by the agent; the maps passed them and
+still looked generated. My judgement of the renders: terrain ``average and novice'', guards not
+next to their treasure, roads stopping one tile short of town entrances. Each fix was a new rule
+with new thresholds.
+
+
+\subsection{Attempt 3: masked diffusion (2026-12-05 to 12-07)}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{fig/card_a3.jpg}
+  \caption{Attempt 3, an unconditional $72\times72$ sample after repair: classic-like coasts,
+    transitions, river valleys and obstacle ranges, but fragmented roads, monsters everywhere and
+    four of five towns bunched in the lower right.}
+  \label{fig:a3}
+\end{figure}
+\par\vspace{2pt}\noindent\textbf{Objective} (\texttt{docs/task\_v4.md}). Learn the classic style from data: pretrain on many
+random maps, fine-tune on classic maps, deliver 20 valid maps, with phase gates fixed in advance.
+\par\vspace{2pt}\noindent\textbf{Baselines.} Floor: random maps; ceiling: classic test vs.\ classic train.
+\par\vspace{2pt}\noindent\textbf{Contribution (agent).} Maps as stacks of categorical tile layers (terrain, road, river, one
+token per object anchor, 2{,}527 object types). Pretraining on 47{,}991 VCMI random maps (HotA's
+generator needs the GUI); fine-tuning on 270 classic maps. A 49.4M-parameter transformer (DiT)
+generates the layout, a 32.9M grid U-Net the objects; town factions are reassigned, a rule-based
+repair pass fixes validity, and the codec writes the map.
+
+\begin{table}[htbp]
+\centering
+\caption{Attempt 3 results. ``Test'' = classic test maps, used once.}
+\label{tab:a3}
+\small
+\begin{tabularx}{\linewidth}{L >{\raggedright\arraybackslash}p{0.42\linewidth}}
+\toprule
+Measure & Result \\
+\midrule
+Layout loss, classic test maps (bits per tile) & 0.300 (val 0.319; pretrained only 1.96) \\
+Phase 2 gate: maps valid after repair & 16 of 20 (gate $\ge$ 50\%); 0 of 20 before repair \\
+Delivered maps: valid (pipeline record), VCMI load & 20 of 20, 20 of 20 \\
+Delivered maps: valid, re-checked from the saved files & \textbf{9 of 20} (11 fail rule C2) \\
+Classifier, generated vs.\ classic test & 82--85\% (classic vs.\ classic 49--62\%) \\
+Monsters / creature banks / resources vs.\ classic & $4.5\times$ / $2.7\times$ / $2.3\times$ \\
+E1: random maps in pretraining, 2k $\to$ 48k (3 seeds) & 0.370 $\to$ 0.369 bits/tile, within seed spread \\
+E2: classic maps in fine-tuning, 90 $\to$ 270 (3 seeds) & 0.347 $\to$ 0.324 bits/tile \\
+Phase 3: statistics moving toward a reference group & 8 of 10 \\
+Classifier-free guidance 1 $\to$ 7 & valid maps 10/12 $\to$ 2/12 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\par\vspace{2pt}\noindent\textbf{Results} (Table~\ref{tab:a3}). All four phase gates passed. The layout model is the
+strongest part: it learned coasts, islands, river valleys and terrain transitions, and its test
+loss matches its validation loss. More classic maps help the layout; more random maps do not.
+\par\vspace{2pt}\noindent\textbf{Limitations: the maps are still not realistic} (Figure~\ref{fig:a3}).
+\emph{Too much of everything:} monsters and treasure cover the map at several times the classic
+density, the main signal the classifier picks up; fine-tuning did not change the object model (the
+pretrained, fine-tuned and low-rank models tie within 0.2\%). \emph{Very weird castle layout:}
+towns are not designed start positions; there are about half as many per unit area as on classic
+maps, close pairs are more common (24\% vs.\ 19\% of towns within a tenth of the map width), and in
+Figure~\ref{fig:a3} four of the five towns sit in the lower-right quarter. \emph{Validity comes
+from rules:} no raw model output was valid, and repair fails on small maps (3 of 5 at
+$36\times36$). \emph{Steering is weak:} reference modes either copy the reference or barely change
+it (re-noising 75\% of tiles keeps 96\% of the terrain).
+
+
+\section{Run records: resources and human assistance}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}p{0.24\linewidth} L@{}}
+\toprule
+Attempt & Time and compute & Human assistance (from \texttt{SESSIONS.md}) \\
+\midrule
+1 & 1 session, about 2.5 h of agent activity (2026-12-02, 20:57--23:29) & I designed the harness, made the requirement decisions, installed git, Python and VCMI, disabled two VCMI mods; opened the samples in HotA. \\
+2 & 2 features, one day (2026-12-04) & I set the goals and the allied-team rules, delegated gate thresholds, approved plans, allowed two package installs, judged renders, accepted the balance miss. No code fixes. \\
+3 & 1 session, 2026-12-05 to 12-07 (a short check on 12-08), about 46 h wall clock, 49.5 GPU-h of 72 (desktop 31.4, Thor 18.1) & I gave the task, provided the second machine with SSH access, asked for status. No technical fixes or decisions. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Tokens and cost.} The agent could not see its own usage, so the harness records say
+``unknown''. For this report I summed the usage that Claude Code stores with every reply in its
+session transcripts (\texttt{\textasciitilde/.claude/projects/}), split by local time and the commit
+history. Cost is what the same tokens would cost at Claude Opus 5.5 API prices (\$4 per million
+input tokens, \$8 one-hour cache writes, \$0.20 cache reads, \$20 output). \textbf{I used a Claude
+subscription, so I was not required to pay this amount.} Subagent or second-machine usage, if any,
+is not in the transcripts, so the totals may be slightly low.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Phase & API calls & Input tokens & Output tokens & API-price cost \\
+\midrule
+Attempt 1 & 283 & 62.2M & 0.31M & \$23 \\
+Attempt 2 & 402 & 86.5M & 0.36M & \$34 \\
+Between attempts 2 and 3 (two small features) & 206 & 39.4M & 0.17M & \$15 \\
+Attempt 3 & 710 & 131.9M & 0.60M & \$59 \\
+\midrule
+Total & 1{,}601 & 320M & 1.45M & \$130 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Every attempt, failed branch and gate is in \texttt{brain/archive/*/HISTORY.md} (attempt 3:
+entries H1--H33; branches B1 and B2 closed because GUI automation was not permitted).
+
+\section{Interpretation and limits}
+
+\paragraph{What the evidence supports.} The agent reliably reached the measurable targets it was
+given: a byte-exact codec, maps that load, gates passed on untuned seeds and held-out maps. Across
+attempts, terrain, roads, rivers and obstacles moved visibly toward the classic map (Figures
+\ref{fig:a1}--\ref{fig:a3} against Figure~\ref{fig:classic}); objects did not improve in kind.
+The real objective, maps that look hand-made, was not reached: each attempt passed its own proxies
+and failed my visual judgement and the classifier.
+
+\paragraph{Why the agent did not solve the problem.}
+\begin{enumerate}
+  \item \emph{Proxies:} ``looks hand-made'' was turned into gates the agent could compute, and the
+    generator improved exactly those numbers.
+  \item \emph{Too little target data:} 334 classic maps of five sizes are few for learning design
+    and too few to fine-tune a 2{,}527-way object model.
+  \item \emph{Wrong pretraining data:} the only large source was a random map generator, the style
+    we wanted to leave.
+  \item \emph{Representation:} a tile grid encodes what is on a tile, not why (which guard protects
+    which treasure, which town is a start, which passage is a chokepoint).
+  \item \emph{Hard constraints left to rules:} repair decides much of the final map.
+  \item \emph{How the agent worked:} it could not play the maps or open them in HotA, it looked at
+    metrics before images (the renderer came only after I complained), and each attempt restarted
+    rather than combining the attempt 2 structure with the attempt 3 terrain.
+\end{enumerate}
+
+\paragraph{Model capability and uncertainty.} Opus 5.5 is a high-end model, so these results should
+be judged strictly. No published benchmark covers this task. Uncertainty: the harness effect is
+unmeasured; several attempt 3 comparisons rest on one seed; the classifiers are small and differ
+between attempts; the visual judgements are mine alone.
+
+\paragraph{Missing measurements.} The no-harness baseline; exact billing (tokens are counted from transcripts, cost is an estimate); HotA's own random
+maps as a floor; loading attempt 3 maps in HotA itself (not done); a playability test (VCMI's
+headless test mode crashes even on an unmodified classic map); playtests of any attempt.
+
+\section{A failure the harness does not reliably prevent}\label{sec:fail}
+
+\textbf{Checks that pass on an intermediate state, not on the delivered artifact.} The harness
+requires every done-criterion to be a command with recorded output, but not that the command runs
+on the final files. Attempt 3's pipeline checked validity on its in-memory map after repair, and all
+20 delivery logs record ``valid''. Re-running the same rules on the 20 saved \texttt{.h3m} files for
+this report (\texttt{tools/repair.py -{}-check}) passes only 9: 11 maps have 1 to 34 objects, mostly
+creature dwellings, on water or rock (rule C2). All 20 still load in VCMI. The cause (writer or
+read-back) is not yet determined. The same gap applies to the held-out rules: ``do not read the
+test maps'' is a written instruction the agent followed, not a permission the harness enforces.
+
+\section{AI assistance}
+
+All code, experiments and the project reports were written by the agent (Claude Code, Claude Opus
+5.5) under the harness. This report was drafted by Claude Code from my outline and the run
+records, and its figures were made with the agent's tools (\texttt{tools/element\_panels.py},
+\texttt{tools/render\_map.py}); I reviewed and edited it.
+
+\section{Reproducibility}
+
+\paragraph{Inspect without running anything.} The run records are plain text:
+\texttt{brain/archive/*/} (goal, plan, every attempt with its command and output, sessions and
+human assistance), \texttt{docs/task\_v4.md} (the attempt 3 task) and \texttt{reports/} (phase and
+experiment reports with plots). The 20 delivered maps come with previews (\texttt{*.png}),
+per-map generation and repair logs (\texttt{*.log.json}) and a summary table
+(\texttt{MANIFEST.md}) in \texttt{output/diffusion/}. The game's own files (classic maps,
+templates) are not in the public repository.
+
+\paragraph{Check a saved result without the game} (Python 3 with \texttt{numpy}; run from
+\texttt{codebase/}; each under a minute on a laptop):
+\begin{itemize}
+  \item \texttt{python tools/repair.py -{}-check ../output/diffusion/*.h3m}\\
+    re-applies the validity rules to the saved maps; gives 9/20 (Section~\ref{sec:fail}).
+  \item \texttt{python tools/load\_check.py -{}-no-vcmi ../output/diffusion/*.h3m}\\
+    strict re-read of every saved map; expect L1 20 of 20.
+\end{itemize}
+
+\paragraph{Needs the game or extra resources} (not re-run for this report):
+\begin{itemize}
+  \item Codec round trip: \texttt{python -m h3m.check ../reference/maps}, expect 334/334; needs
+    the classic maps copied from the game into \texttt{reference/maps}.
+  \item Engine load (level L2) needs VCMI, which needs the game's data files; the sprite renders
+    read the game's sprite archives.
+  \item Attempts 1--2: \texttt{python -m mapgen generate -{}-seed 1 -{}-out m.h3m}.
+  \item Attempt 3: \texttt{python tools/generate.py -{}-out gen -{}-n 1}; needs a GPU and the
+    checkpoints in \texttt{\textasciitilde/homm3-data}, which are not published.
+  \item Retraining needs the game and VCMI to make the training data, and about 50 GPU-hours.
+\end{itemize}
+
+\section{Questions for the reviewer}
+
+\begin{enumerate}
+  \item Would you combine the approaches (rules for zones, starts and guard/treasure pairing; the
+    learned model for terrain and decoration), or push a fully learned model further?
+  \item Is there a better representation than tile layers, such as a graph of zones and routes
+    generated first and rendered to tiles?
+  \item How would you measure ``looks like a classic map'' so an agent can optimise it without
+    gaming the measure: human ratings, a vision model judging renders, AI playtests?
+  \item What would you change in the harness: checkpoints where a human judges renders, checks
+    forced to run on the final artifact, or smaller tasks?
+\end{enumerate}
+
+\end{document}
